@@ -1,0 +1,3483 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1b143b" />
+  <meta name="description" content="Free Vedic Kundli, 36 Gun Milan, Daily Panchang, Hindu Vrat & Festival Calendar (Gyaras, Purnima, Amavasya), Horoscope, AI Jyotish & Live Astrologer Consultation." />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+
+  <title>JyotishSetu — Free Kundli, Live Consultation & Founder Panel</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: #fbf7f0;
+      color: #1f1b24;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button, input, select { touch-action: manipulation; }
+    .cosmic-header {
+      background: linear-gradient(135deg, #1b143b 0%, #2d1b54 55%, #4c1d45 100%);
+    }
+    .saffron-btn {
+      background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+      color: #ffffff;
+    }
+    .saffron-btn:hover {
+      background: linear-gradient(135deg, #b45309 0%, #92400e 100%);
+    }
+    .card-vedic {
+      background: #ffffff;
+      border: 1px solid #eadcc6;
+      box-shadow: 0 4px 18px rgba(45, 27, 84, 0.05);
+    }
+    .tab-active {
+      background: #d97706;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.35);
+    }
+    .chat-scroll::-webkit-scrollbar { width: 6px; }
+    .chat-scroll::-webkit-scrollbar-thumb { background: #d6c5ad; border-radius: 999px; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-in { animation: fadeIn 0.25s ease-out; }
+    .kundli-svg text { user-select: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @media print {
+      header, nav, #toast, button, form, #savedKundliList { display: none !important; }
+      body { background: #fff !important; padding: 0 !important; }
+      .card-vedic { box-shadow: none !important; border: 1px solid #ccc !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-20 md:pb-6">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-4 right-4 z-50 hidden max-w-sm rounded-xl bg-slate-900 text-white px-4 py-3 shadow-2xl border border-amber-500/40 text-sm flex items-center gap-2">
+    <span id="toastIcon" class="text-amber-400">✨</span>
+    <span id="toastMsg">Done</span>
+  </div>
+
+  <!-- Header -->
+  <header class="cosmic-header text-white sticky top-0 z-40 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center shadow-md shrink-0">
+          <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-none truncate">JyotishSetu</h1>
+          <p class="text-[11px] text-amber-200/90 mt-0.5 truncate" data-i18n="tagline">फ्री कुंडली • लाइव चैट • फाउंडर कमीशन</p>
+        </div>
+      </div>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-1.5 bg-white/10 p-1 rounded-xl">
+        <button data-tab="kundli" class="nav-btn tab-active px-3.5 py-1.5 rounded-lg text-sm font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="sparkles" class="w-4 h-4"></i> <span data-i18n="nav_kundli">फ्री कुंडली</span>
+        </button>
+        <button data-tab="milan" class="nav-btn text-white/85 hover:bg-white/10 px-3 py-1.5 rounded-lg text-sm font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="heart" class="w-4 h-4"></i> <span data-i18n="nav_milan">कुंडली मिलान</span>
+        </button>
+        <button data-tab="panchang" class="nav-btn text-white/85 hover:bg-white/10 px-3.5 py-1.5 rounded-lg text-sm font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="sun" class="w-4 h-4"></i> <span data-i18n="nav_panchang">दैनिक पंचांग</span>
+        </button>
+        <button data-tab="calendar" class="nav-btn text-white/85 hover:bg-white/10 px-3 py-1.5 rounded-lg text-sm font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="calendar-days" class="w-4 h-4"></i> <span data-i18n="nav_calendar">हिंदू कैलेंडर</span>
+        </button>
+        <button data-tab="horoscope" class="nav-btn text-white/85 hover:bg-white/10 px-3 py-1.5 rounded-lg text-sm font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="star" class="w-4 h-4"></i> <span data-i18n="nav_horoscope">राशिफल</span>
+        </button>
+        <button data-tab="ai" class="nav-btn text-white/85 hover:bg-white/10 px-3.5 py-1.5 rounded-lg text-sm font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="bot" class="w-4 h-4"></i> <span data-i18n="nav_ai">AI ज्योतिष</span>
+        </button>
+        <button data-tab="chat" class="nav-btn text-white/85 hover:bg-white/10 px-3.5 py-1.5 rounded-lg text-sm font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="message-circle" class="w-4 h-4"></i> <span data-i18n="nav_chat">क्लाइंट चैट</span>
+          <span id="chatBadge" class="ml-0.5 bg-amber-500 text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full">1</span>
+        </button>
+        <button data-tab="astrologers" class="nav-btn text-white/85 hover:bg-white/10 px-3.5 py-1.5 rounded-lg text-sm font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="users" class="w-4 h-4"></i> <span data-i18n="nav_astro">एस्ट्रोलॉजर</span>
+        </button>
+        <button data-tab="founder" class="nav-btn text-white/85 hover:bg-white/10 px-3.5 py-1.5 rounded-lg text-sm font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="wallet" class="w-4 h-4"></i> <span data-i18n="nav_founder">फाउंडर पैनल</span>
+        </button>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2 shrink-0">
+        <select id="langSelect" aria-label="Language" class="px-2 py-1.5 rounded-lg bg-indigo-950/90 hover:bg-indigo-900 text-white text-xs font-bold border border-white/25 focus:outline-none focus:ring-2 focus:ring-amber-400 cursor-pointer">
+          <option value="hi">🇮🇳 हिंदी</option>
+          <option value="en">🇬🇧 English</option>
+          <option value="pa">🇮🇳 ਪੰਜਾਬੀ</option>
+          <option value="es">🇪🇸 Español</option>
+          <option value="fr">🇫🇷 Français</option>
+          <option value="de">🇩🇪 Deutsch</option>
+          <option value="pt">🇧🇷 Português</option>
+          <option value="ru">🇷🇺 Русский</option>
+          <option value="ar">🇸🇦 العربية</option>
+          <option value="ja">🇯🇵 日本語</option>
+          <option value="ko">🇰🇷 한국어</option>
+          <option value="zh">🇨🇳 中文</option>
+        </select>
+        <button id="openWalletModalBtn" class="flex items-center gap-1.5 bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-400/40 px-2.5 py-1 rounded-lg text-xs font-bold text-emerald-100 transition">
+          <i data-lucide="wallet" class="w-3.5 h-3.5"></i>
+          <span id="headerWalletBalance">₹500</span>
+        </button>
+        <div class="hidden sm:flex items-center gap-1.5 bg-amber-500/20 border border-amber-400/40 px-2.5 py-1 rounded-lg text-xs">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="headerCommissionLabel" class="font-semibold text-amber-200">कमीशन: 25%</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl w-full mx-auto px-4 pt-5 flex-1">
+
+    <!-- ==================== TAB 1: FREE KUNDLI ==================== -->
+    <section id="tab-kundli" class="tab-panel fade-in">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Input Form -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="card-vedic rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-base font-bold text-indigo-950 flex items-center gap-2">
+                <i data-lucide="scroll-text" class="w-5 h-5 text-amber-600"></i>
+                <span data-i18n="kundli_form_title">नई फ्री कुंडली बनाएं</span>
+              </h2>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">100% Free</span>
+            </div>
+
+            <form id="kundliForm" class="space-y-3.5">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="label_name">पूरा नाम (Full Name)</label>
+                <input id="kName" type="text" required placeholder="उदा. राहुल शर्मा" value="राहुल शर्मा"
+                  class="w-full rounded-xl border border-amber-200 bg-amber-50/30 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="label_gender">लिंग (Gender)</label>
+                  <select id="kGender" class="w-full rounded-xl border border-amber-200 bg-amber-50/30 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    <option value="Male">पुरुष (Male)</option>
+                    <option value="Female">महिला (Female)</option>
+                    <option value="Other">अन्य (Other)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="label_chart_style">चार्ट शैली</label>
+                  <select id="kStyle" class="w-full rounded-xl border border-amber-200 bg-amber-50/30 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    <option value="north">उत्तर भारतीय (North)</option>
+                    <option value="south">दक्षिण भारतीय (South)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="label_dob">जन्म तिथि (DOB)</label>
+                  <input id="kDob" type="date" required value="1998-08-15"
+                    class="w-full rounded-xl border border-amber-200 bg-amber-50/30 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="label_tob">जन्म समय (Time)</label>
+                  <input id="kTob" type="time" required value="06:30"
+                    class="w-full rounded-xl border border-amber-200 bg-amber-50/30 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="label_city">जन्म स्थान (Birth City)</label>
+                <select id="kCity" class="w-full rounded-xl border border-amber-200 bg-amber-50/30 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                  <option value="29.5349,75.0289,Sirsa (Haryana)">Sirsa, Haryana (सिरसा)</option>
+                  <option value="28.6139,77.2090,New Delhi">New Delhi (नई दिल्ली)</option>
+                  <option value="26.9124,75.7873,Jaipur (Rajasthan)">Jaipur, Rajasthan (जयपुर)</option>
+                  <option value="19.0760,72.8777,Mumbai (Maharashtra)">Mumbai, Maharashtra (मुंबई)</option>
+                  <option value="25.3176,82.9739,Varanasi (UP)">Varanasi, UP (वाराणसी)</option>
+                  <option value="26.8467,80.9462,Lucknow (UP)">Lucknow, UP (लखनऊ)</option>
+                  <option value="30.7333,76.7794,Chandigarh">Chandigarh (चंडीगढ़)</option>
+                  <option value="23.0225,72.5714,Ahmedabad (Gujarat)">Ahmedabad, Gujarat (अहमदाबाद)</option>
+                  <option value="22.5726,88.3639,Kolkata (WB)">Kolkata, WB (कोलकाता)</option>
+                  <option value="12.9716,77.5946,Bengaluru (KA)">Bengaluru, KA (बेंगलुरु)</option>
+                </select>
+              </div>
+
+              <button type="submit" class="w-full saffron-btn font-bold py-2.5 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-sm">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <span data-i18n="btn_generate">फ्री कुंडली देखें (Generate)</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Saved Kundlis -->
+          <div class="card-vedic rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-bold text-indigo-950 flex items-center gap-1.5">
+                <i data-lucide="history" class="w-4 h-4 text-amber-600"></i>
+                <span data-i18n="saved_kundlis">सेव की गई कुंडलियाँ</span>
+              </h3>
+              <span id="savedCount" class="text-xs font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full">0</span>
+            </div>
+            <div id="savedKundliList" class="space-y-2 max-h-60 overflow-y-auto chat-scroll pr-1"></div>
+          </div>
+        </div>
+
+        <!-- Chart & Details Output -->
+        <div class="lg:col-span-8 space-y-4">
+          <div class="card-vedic rounded-2xl p-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-amber-100">
+              <div>
+                <h2 id="activeKundliTitle" class="text-lg font-extrabold text-indigo-950">राहुल शर्मा की जन्म कुंडली</h2>
+                <p id="activeKundliSub" class="text-xs text-slate-500 mt-0.5">15 Aug 1998 • 06:30 • Sirsa (Haryana)</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="toggleChartStyleBtn" class="px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-semibold transition">
+                  North / South Chart
+                </button>
+                <button onclick="window.print()" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition flex items-center gap-1.5">
+                  <i data-lucide="printer" class="w-3.5 h-3.5"></i> Print / PDF
+                </button>
+                <button id="shareToChatBtn" class="px-3 py-1.5 rounded-lg bg-indigo-900 hover:bg-indigo-800 text-white text-xs font-semibold transition flex items-center gap-1.5">
+                  <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                  <span data-i18n="btn_share_chat">चैट में भेजें</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Key Astro Badges -->
+            <div id="astroSummaryGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5"></div>
+
+            <!-- Chart + Dosha -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+              <div class="md:col-span-7 flex flex-col items-center">
+                <div class="w-full max-w-[360px] aspect-square bg-[#fffaf0] rounded-xl border-2 border-amber-700/40 p-2 shadow-inner">
+                  <svg id="kundliChartSvg" viewBox="0 0 400 400" class="w-full h-full kundli-svg"></svg>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-2 text-center">
+                  *Sidereal (Lahiri Ayanamsa approx.) calculation for instant free preview
+                </p>
+              </div>
+
+              <div class="md:col-span-5 space-y-3">
+                <div class="rounded-xl bg-amber-50/70 border border-amber-200 p-3.5">
+                  <h4 class="text-xs font-bold uppercase tracking-wider text-amber-900 mb-2 flex items-center gap-1.5">
+                    <i data-lucide="shield-check" class="w-4 h-4"></i> दोष विश्लेषण (Dosha Check)
+                  </h4>
+                  <div id="doshaList" class="space-y-2 text-xs"></div>
+                </div>
+
+                <div class="rounded-xl bg-indigo-50/70 border border-indigo-200 p-3.5">
+                  <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-900 mb-2 flex items-center gap-1.5">
+                    <i data-lucide="calendar-clock" class="w-4 h-4"></i> विंशोत्तरी महादशा (Dasha)
+                  </h4>
+                  <div id="dashaList" class="space-y-1.5 text-xs"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Planet Table -->
+          <div class="card-vedic rounded-2xl p-5">
+            <h3 class="text-sm font-bold text-indigo-950 mb-3 flex items-center gap-2">
+              <i data-lucide="orbit" class="w-4 h-4 text-amber-600"></i>
+              <span data-i18n="planet_table_title">ग्रह स्थिति (Planetary Positions)</span>
+            </h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-amber-50 text-amber-950 border-b border-amber-200">
+                    <th class="py-2 px-3 font-bold">ग्रह (Planet)</th>
+                    <th class="py-2 px-3 font-bold">राशि (Sign)</th>
+                    <th class="py-2 px-3 font-bold">अंश (Degree)</th>
+                    <th class="py-2 px-3 font-bold">भाव (House)</th>
+                    <th class="py-2 px-3 font-bold">नक्षत्र (Nakshatra)</th>
+                    <th class="py-2 px-3 font-bold">स्थिति (Status)</th>
+                  </tr>
+                </thead>
+                <tbody id="planetTableBody" class="divide-y divide-amber-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 1.2: KUNDLI MATCH (ASHTAKOOTA 36 GUN MILAN) ==================== -->
+    <section id="tab-milan" class="tab-panel hidden fade-in space-y-5">
+      <div class="card-vedic rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-rose-50 via-[#fff9f2] to-amber-50 border-rose-200">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-indigo-950 flex items-center gap-2">
+              <i data-lucide="heart" class="w-5 h-5 text-rose-600"></i>
+              <span data-i18n="milan_heading">विवाह कुंडली मिलान (36 गुण मिलान)</span>
+            </h2>
+            <p class="text-xs text-slate-600 mt-0.5">वर और वधू की जन्म तिथि, समय व स्थान के अनुसार अष्टकूट गुण मिलान और मांगलिक दोष जांच।</p>
+          </div>
+          <button id="shareMilanToChatBtn" class="px-3.5 py-2 rounded-xl bg-indigo-900 hover:bg-indigo-800 text-white text-xs font-bold flex items-center gap-1.5 shadow">
+            <i data-lucide="send" class="w-3.5 h-3.5"></i> रिपोर्ट चैट में भेजें
+          </button>
+        </div>
+      </div>
+
+      <!-- Boy & Girl Input Form -->
+      <form id="milanForm" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Boy -->
+        <div class="card-vedic rounded-2xl p-5 border-indigo-200 space-y-3">
+          <h3 class="text-sm font-extrabold text-indigo-950 flex items-center gap-2 pb-2 border-b border-indigo-100">
+            <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-800 flex items-center justify-center text-xs">♂</span>
+            वर का विवरण (Boy's Details)
+          </h3>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">वर का नाम</label>
+            <input id="bName" type="text" required value="राहुल शर्मा" class="w-full rounded-xl border border-indigo-200 bg-indigo-50/20 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">जन्म तिथि</label>
+              <input id="bDob" type="date" required value="1998-08-15" class="w-full rounded-xl border border-indigo-200 bg-indigo-50/20 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">जन्म समय</label>
+              <input id="bTob" type="time" required value="06:30" class="w-full rounded-xl border border-indigo-200 bg-indigo-50/20 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">जन्म स्थान</label>
+            <select id="bCity" class="w-full rounded-xl border border-indigo-200 bg-indigo-50/20 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400">
+              <option value="29.5349,75.0289,Sirsa (Haryana)">Sirsa, Haryana</option>
+              <option value="28.6139,77.2090,New Delhi">New Delhi</option>
+              <option value="26.9124,75.7873,Jaipur">Jaipur</option>
+              <option value="19.0760,72.8777,Mumbai">Mumbai</option>
+              <option value="25.3176,82.9739,Varanasi">Varanasi</option>
+              <option value="30.7333,76.7794,Chandigarh">Chandigarh</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Girl -->
+        <div class="card-vedic rounded-2xl p-5 border-rose-200 space-y-3">
+          <h3 class="text-sm font-extrabold text-rose-950 flex items-center gap-2 pb-2 border-b border-rose-100">
+            <span class="w-6 h-6 rounded-full bg-rose-100 text-rose-800 flex items-center justify-center text-xs">♀</span>
+            वधू का विवरण (Girl's Details)
+          </h3>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">वधू का नाम</label>
+            <input id="gName" type="text" required value="प्रिया अग्रवाल" class="w-full rounded-xl border border-rose-200 bg-rose-50/20 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-rose-400" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">जन्म तिथि</label>
+              <input id="gDob" type="date" required value="2000-03-22" class="w-full rounded-xl border border-rose-200 bg-rose-50/20 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-rose-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">जन्म समय</label>
+              <input id="gTob" type="time" required value="10:15" class="w-full rounded-xl border border-rose-200 bg-rose-50/20 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-rose-400" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">जन्म स्थान</label>
+            <select id="gCity" class="w-full rounded-xl border border-rose-200 bg-rose-50/20 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-rose-400">
+              <option value="28.6139,77.2090,New Delhi">New Delhi</option>
+              <option value="29.5349,75.0289,Sirsa (Haryana)">Sirsa, Haryana</option>
+              <option value="26.9124,75.7873,Jaipur">Jaipur</option>
+              <option value="19.0760,72.8777,Mumbai">Mumbai</option>
+              <option value="25.3176,82.9739,Varanasi">Varanasi</option>
+              <option value="30.7333,76.7794,Chandigarh">Chandigarh</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="lg:col-span-2 flex justify-center">
+          <button type="submit" class="px-8 py-3 rounded-xl saffron-btn font-extrabold text-sm shadow-lg flex items-center gap-2">
+            <i data-lucide="heart-handshake" class="w-5 h-5"></i> कुंडली मिलान करें (Check Compatibility)
+          </button>
+        </div>
+      </form>
+
+      <!-- Result Section -->
+      <div id="milanResultSection" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Score Card -->
+        <div class="lg:col-span-4 card-vedic rounded-2xl p-5 flex flex-col items-center justify-center text-center space-y-3">
+          <div id="milanScoreRing" class="w-36 h-36 rounded-full border-8 border-emerald-500 bg-emerald-50 flex flex-col items-center justify-center shadow-inner">
+            <span id="milanScoreText" class="text-3xl font-extrabold text-indigo-950">28/36</span>
+            <span class="text-[11px] font-bold text-slate-500">गुण मिले</span>
+          </div>
+          <div id="milanVerdictBadge" class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">
+            उत्तम मिलान (Recommended)
+          </div>
+          <p id="milanSummaryText" class="text-xs text-slate-600 leading-relaxed"></p>
+          <div id="milanManglikBox" class="w-full rounded-xl border p-3 text-xs space-y-1.5 text-left"></div>
+        </div>
+
+        <!-- 8 Koota Table -->
+        <div class="lg:col-span-8 card-vedic rounded-2xl p-5">
+          <h3 class="text-sm font-extrabold text-indigo-950 mb-3 flex items-center gap-2">
+            <i data-lucide="table-2" class="w-4 h-4 text-amber-600"></i> अष्टकूट गुण मिलान तालिका (Ashtakoota Points)
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-amber-50 text-amber-950 border-b border-amber-200">
+                  <th class="py-2 px-3 font-bold">कूट (Koota)</th>
+                  <th class="py-2 px-3 font-bold">वर (Boy)</th>
+                  <th class="py-2 px-3 font-bold">वधू (Girl)</th>
+                  <th class="py-2 px-3 font-bold text-center">अधिकतम</th>
+                  <th class="py-2 px-3 font-bold text-center">प्राप्त</th>
+                </tr>
+              </thead>
+              <tbody id="milanTableBody" class="divide-y divide-amber-100"></tbody>
+            </table>
+          </div>
+          <div id="milanExtraBreakdown" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4 text-xs"></div>
+          <div class="mt-4 pt-4 border-t border-amber-200">
+            <h4 class="text-xs font-extrabold text-indigo-950 mb-2.5 flex items-center gap-1.5">
+              <i data-lucide="sparkles" class="w-4 h-4 text-amber-600"></i>
+              विस्तृत विवाह मिलान (दसकूट, रज्जु, वेध, सप्तम भाव और दशा संधि)
+            </h4>
+            <div id="milanExtendedChecks" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 1.5: DRIK PANCHANG STYLE DAILY PANCHANG ==================== -->
+    <section id="tab-panchang" class="tab-panel hidden fade-in space-y-5">
+      <!-- Panchang Header Controls -->
+      <div class="card-vedic rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-[#fff8ea] via-white to-[#fdf2f8]">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-indigo-950 flex items-center gap-2">
+            <i data-lucide="sun" class="w-5 h-5 text-amber-600"></i>
+            <span data-i18n="panchang_heading">दैनिक पंचांग एवं शुभ मुहूर्त</span>
+          </h2>
+          <p id="panchangSubtitle" class="text-xs text-slate-600 mt-0.5">विक्रम संवत • सूर्योदय, तिथि, नक्षत्र, राहु काल और चौघड़िया</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="pPrevDay" class="px-2.5 py-1.5 rounded-lg border border-amber-300 bg-white hover:bg-amber-50 text-xs font-bold text-amber-900">◀ कल</button>
+          <input id="pDate" type="date" value="2026-12-29" class="rounded-lg border border-amber-300 bg-white px-2.5 py-1.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          <button id="pTodayBtn" class="px-2.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold">आज</button>
+          <button id="pNextDay" class="px-2.5 py-1.5 rounded-lg border border-amber-300 bg-white hover:bg-amber-50 text-xs font-bold text-amber-900">आगामी ▶</button>
+          <select id="pCity" class="rounded-lg border border-amber-300 bg-white px-2.5 py-1.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+            <option value="29.5349,75.0289,Sirsa (Haryana)">Sirsa, Haryana</option>
+            <option value="28.6139,77.2090,New Delhi">New Delhi</option>
+            <option value="26.9124,75.7873,Jaipur">Jaipur</option>
+            <option value="19.0760,72.8777,Mumbai">Mumbai</option>
+            <option value="25.3176,82.9739,Varanasi">Varanasi</option>
+            <option value="30.7333,76.7794,Chandigarh">Chandigarh</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Sun/Moon & Core 5 Anga -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 card-vedic rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-3 pb-2 border-b border-amber-100">
+            <h3 class="text-sm font-extrabold text-indigo-950 flex items-center gap-1.5">
+              <i data-lucide="calendar" class="w-4 h-4 text-amber-600"></i> पंचांग के पाँच अंग (Today's Panchang)
+            </h3>
+            <span id="pSamvatBadge" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">विक्रम संवत 2083</span>
+          </div>
+          <div id="pAngaGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs"></div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4 pt-3 border-t border-amber-100 text-center text-xs">
+            <div class="rounded-xl bg-amber-50 border border-amber-200 p-2.5">
+              <div class="text-[10px] font-semibold text-amber-800">🌅 सूर्योदय</div>
+              <div id="pSunrise" class="font-extrabold text-indigo-950 mt-0.5">--:--</div>
+            </div>
+            <div class="rounded-xl bg-orange-50 border border-orange-200 p-2.5">
+              <div class="text-[10px] font-semibold text-orange-800">🌇 सूर्यास्त</div>
+              <div id="pSunset" class="font-extrabold text-indigo-950 mt-0.5">--:--</div>
+            </div>
+            <div class="rounded-xl bg-indigo-50 border border-indigo-200 p-2.5">
+              <div class="text-[10px] font-semibold text-indigo-800">🌙 चंद्र राशि</div>
+              <div id="pMoonSign" class="font-extrabold text-indigo-950 mt-0.5">--</div>
+            </div>
+            <div class="rounded-xl bg-yellow-50 border border-yellow-200 p-2.5">
+              <div class="text-[10px] font-semibold text-yellow-800">☀️ सूर्य राशि</div>
+              <div id="pSunSign" class="font-extrabold text-indigo-950 mt-0.5">--</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Auspicious & Inauspicious Muhurat -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="card-vedic rounded-2xl p-4 border-emerald-200 bg-emerald-50/30">
+            <h3 class="text-sm font-extrabold text-emerald-900 mb-2.5 flex items-center gap-1.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i> शुभ मुहूर्त (Auspicious Timings)
+            </h3>
+            <div id="pShubhList" class="space-y-2 text-xs"></div>
+          </div>
+          <div class="card-vedic rounded-2xl p-4 border-rose-200 bg-rose-50/30">
+            <h3 class="text-sm font-extrabold text-rose-900 mb-2.5 flex items-center gap-1.5">
+              <i data-lucide="alert-triangle" class="w-4 h-4 text-rose-600"></i> अशुभ काल (Avoid These Times)
+            </h3>
+            <div id="pAshubhList" class="space-y-2 text-xs"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Choghadiya Day & Night -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="card-vedic rounded-2xl p-5">
+          <h3 class="text-sm font-extrabold text-indigo-950 mb-3 flex items-center gap-1.5">
+            <i data-lucide="sun" class="w-4 h-4 text-amber-500"></i> दिन का चौघड़िया (Day Choghadiya)
+          </h3>
+          <div id="pDayChoghadiya" class="divide-y divide-amber-100 text-xs"></div>
+        </div>
+        <div class="card-vedic rounded-2xl p-5">
+          <h3 class="text-sm font-extrabold text-indigo-950 mb-3 flex items-center gap-1.5">
+            <i data-lucide="moon" class="w-4 h-4 text-indigo-600"></i> रात का चौघड़िया (Night Choghadiya)
+          </h3>
+          <div id="pNightChoghadiya" class="divide-y divide-indigo-100 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- Hora Table -->
+      <div class="card-vedic rounded-2xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 class="text-sm font-extrabold text-indigo-950 flex items-center gap-1.5">
+            <i data-lucide="clock" class="w-4 h-4 text-amber-600"></i> दैनिक होरा चक्र (Planetary Hora)
+          </h3>
+          <span class="text-[11px] text-slate-500">*सूर्योदय से सूर्यास्त तक 12 दिन होरा (approx.)</span>
+        </div>
+        <div id="pHoraGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5 text-xs"></div>
+      </div>
+    </section>
+
+
+    <!-- ==================== TAB 1.55: HINDU VRAT & FESTIVAL CALENDAR ==================== -->
+    <section id="tab-calendar" class="tab-panel hidden fade-in space-y-5">
+      <div class="card-vedic rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-[#fff8ea] via-white to-[#fff1f2] flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-indigo-950 flex items-center gap-2">
+            <i data-lucide="calendar-days" class="w-5 h-5 text-amber-600"></i>
+            <span data-i18n="calendar_heading">हिंदू कैलेंडर — व्रत, ग्यारस, पूर्णिमा व त्यौहार</span>
+          </h2>
+          <p class="text-xs text-slate-600 mt-0.5">तिथि, पक्ष, एकादशी (ग्यारस), पूर्णिमा, अमावस्या, प्रदोष, चतुर्थी, शिवरात्रि व सभी हिंदू त्यौहार</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="calPrevMonth" class="px-3 py-1.5 rounded-lg border border-amber-300 bg-white hover:bg-amber-50 text-xs font-bold text-amber-900">◀ पिछला</button>
+          <span id="calMonthLabel" class="px-3 py-1.5 rounded-lg bg-indigo-950 text-white text-xs font-extrabold min-w-[130px] text-center">दिसंबर 2026</span>
+          <button id="calTodayMonth" class="px-2.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold">आज</button>
+          <button id="calNextMonth" class="px-3 py-1.5 rounded-lg border border-amber-300 bg-white hover:bg-amber-50 text-xs font-bold text-amber-900">अगला ▶</button>
+        </div>
+      </div>
+
+      <!-- Filter Chips -->
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <button data-cal-filter="all" class="cal-filter-btn px-3 py-1.5 rounded-full font-bold bg-indigo-900 text-white">सभी दिन</button>
+        <button data-cal-filter="ekadashi" class="cal-filter-btn px-3 py-1.5 rounded-full font-bold bg-white border border-amber-300 text-amber-900 hover:bg-amber-50">🙏 ग्यारस / एकादशी</button>
+        <button data-cal-filter="purnima" class="cal-filter-btn px-3 py-1.5 rounded-full font-bold bg-white border border-yellow-400 text-yellow-900 hover:bg-yellow-50">🌕 पूर्णिमा</button>
+        <button data-cal-filter="amavasya" class="cal-filter-btn px-3 py-1.5 rounded-full font-bold bg-white border border-slate-400 text-slate-800 hover:bg-slate-100">🌑 अमावस्या</button>
+        <button data-cal-filter="festival" class="cal-filter-btn px-3 py-1.5 rounded-full font-bold bg-white border border-rose-300 text-rose-800 hover:bg-rose-50">🪔 त्यौहार</button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Monthly Grid -->
+        <div class="lg:col-span-8 card-vedic rounded-2xl p-4 sm:p-5">
+          <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-extrabold text-amber-900 mb-2">
+            <div class="text-rose-600">रवि</div><div>सोम</div><div>मंगल</div><div>बुध</div><div>गुरु</div><div>शुक्र</div><div>शनि</div>
+          </div>
+          <div id="calGrid" class="grid grid-cols-7 gap-1.5"></div>
+          <div class="flex flex-wrap gap-3 mt-4 pt-3 border-t border-amber-100 text-[10px] font-semibold text-slate-600">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> एकादशी (ग्यारस)</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-yellow-400 border border-yellow-600"></span> पूर्णिमा</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-800"></span> अमावस्या</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> प्रमुख त्यौहार</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span> प्रदोष / चतुर्थी / शिवरात्रि</span>
+          </div>
+        </div>
+
+        <!-- Selected Day & Month's Vrat/Festivals List -->
+        <div class="lg:col-span-4 space-y-4">
+          <div id="calSelectedCard" class="card-vedic rounded-2xl p-4 bg-gradient-to-br from-amber-50 to-white border-amber-300 space-y-2.5">
+            <div class="text-xs font-bold text-amber-800">चयनित तिथि विवरण</div>
+            <div id="calSelDate" class="text-base font-extrabold text-indigo-950">--</div>
+            <div id="calSelDetails" class="text-xs text-slate-700 space-y-1"></div>
+            <button id="calOpenPanchangBtn" class="w-full mt-2 saffron-btn py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+              <i data-lucide="sun" class="w-3.5 h-3.5"></i> इस दिन का पूरा पंचांग देखें
+            </button>
+          </div>
+
+          <div class="card-vedic rounded-2xl p-4">
+            <h3 class="text-sm font-extrabold text-indigo-950 mb-3 flex items-center gap-1.5">
+              <i data-lucide="flame" class="w-4 h-4 text-amber-600"></i> इस महीने के प्रमुख व्रत एवं त्यौहार
+            </h3>
+            <div id="calMonthEventsList" class="space-y-2 max-h-80 overflow-y-auto chat-scroll pr-1 text-xs"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 1.6: DAILY HOROSCOPE (12 RASHIS) ==================== -->
+    <section id="tab-horoscope" class="tab-panel hidden fade-in space-y-5">
+      <div class="card-vedic rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-[#1b143b] via-[#2d1b54] to-[#4c1d45] text-white border-none">
+        <h2 class="text-lg sm:text-xl font-extrabold flex items-center gap-2">
+          <i data-lucide="star" class="w-5 h-5 text-amber-400"></i>
+          आज का राशिफल (Daily Horoscope — 12 Rashis)
+        </h2>
+        <p class="text-xs text-white/75 mt-0.5">अपनी चंद्र राशि चुनें और आज का करियर, प्रेम, स्वास्थ्य, शुभ अंक व शुभ रंग जानें।</p>
+      </div>
+
+      <div id="rashiChipGrid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2.5"></div>
+      <div id="horoscopeDetailCard" class="card-vedic rounded-2xl p-5"></div>
+    </section>
+
+    <!-- ==================== TAB 1.8: AI JYOTISH ASSISTANT ==================== -->
+    <section id="tab-ai" class="tab-panel hidden fade-in space-y-5">
+      <div class="card-vedic rounded-2xl p-5 bg-gradient-to-r from-[#1b143b] via-[#2d1b54] to-[#4c1d45] text-white border-none">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/25 border border-amber-400/40 text-amber-200 mb-2">
+              ✨ Smart Kundli AI Engine
+            </span>
+            <h2 class="text-lg sm:text-xl font-extrabold">AI ज्योतिष सहायक (Instant Kundli Reading)</h2>
+            <p id="aiActiveKundliHint" class="text-xs text-white/75 mt-0.5">आपकी चुनी हुई कुंडली और आज के पंचांग के आधार पर तुरंत विश्लेषण</p>
+          </div>
+          <button id="aiGenerateFullReportBtn" class="saffron-btn px-4 py-2 rounded-xl text-xs font-bold shadow-md flex items-center gap-1.5">
+            <i data-lucide="sparkles" class="w-4 h-4"></i> पूरी AI रिपोर्ट बनाएं
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Left: AI Structured Cards -->
+        <div class="lg:col-span-6 space-y-3" id="aiInsightCards"></div>
+
+        <!-- Right: Ask AI Pandit Chatbot -->
+        <div class="lg:col-span-6 card-vedic rounded-2xl flex flex-col h-[520px] overflow-hidden">
+          <div class="px-4 py-3 border-b border-amber-100 bg-amber-50/60 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 rounded-full bg-indigo-900 text-amber-300 flex items-center justify-center font-bold text-sm">AI</div>
+              <div>
+                <h3 class="text-sm font-bold text-indigo-950">AI पंडित जी से पूछें</h3>
+                <p class="text-[10px] text-emerald-700 font-semibold">● तुरंत जवाब (Instant Reply)</p>
+              </div>
+            </div>
+            <button id="aiClearChatBtn" class="text-[11px] font-semibold text-slate-500 hover:text-rose-600">साफ़ करें</button>
+          </div>
+
+          <div id="aiChatMessages" class="flex-1 overflow-y-auto p-4 space-y-3 chat-scroll bg-[#fffcf7]"></div>
+
+          <div class="px-3 py-2 border-t border-amber-100 bg-amber-50/40 flex flex-wrap gap-1.5">
+            <button class="ai-qchip text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white border border-amber-300 text-amber-900 hover:bg-amber-100" data-q="मेरे करियर और नौकरी के योग कैसे हैं?">💼 करियर योग</button>
+            <button class="ai-qchip text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white border border-amber-300 text-amber-900 hover:bg-amber-100" data-q="मेरी शादी और प्रेम जीवन के बारे में बताएं">❤️ शादी / संबंध</button>
+            <button class="ai-qchip text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white border border-amber-300 text-amber-900 hover:bg-amber-100" data-q="मांगलिक दोष और कालसर्प दोष का उपाय बताएं">🕉️ दोष व उपाय</button>
+            <button class="ai-qchip text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white border border-amber-300 text-amber-900 hover:bg-amber-100" data-q="आज का शुभ मुहूर्त और राहु काल कब है?">🌅 आज का पंचांग</button>
+          </div>
+
+          <form id="aiChatForm" class="p-3 border-t border-amber-200 bg-white flex items-center gap-2">
+            <input id="aiChatInput" type="text" placeholder="अपना सवाल लिखें... (उदा. धन योग कब बनेगा?)" autocomplete="off"
+              class="flex-1 rounded-xl border border-amber-200 bg-amber-50/30 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            <button type="submit" class="bg-indigo-900 hover:bg-indigo-800 text-white px-4 py-2 rounded-xl font-bold text-sm shrink-0">पूछें</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: CLIENT & 3-WAY ASTROLOGER CHAT ==================== -->
+    <section id="tab-chat" class="tab-panel hidden fade-in">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Left Sidebar: Conversations & Role Switcher -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="card-vedic rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-bold text-indigo-950 flex items-center gap-1.5">
+                <i data-lucide="message-square" class="w-4 h-4 text-amber-600"></i> क्लाइंट चैट रूम
+              </h3>
+              <button id="newRoomBtn" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 hover:bg-amber-200 transition">
+                + नया रूम
+              </button>
+            </div>
+            <div id="roomList" class="space-y-2"></div>
+          </div>
+
+          <!-- Active Session Live Billing Meter -->
+          <div class="card-vedic rounded-2xl p-4 bg-gradient-to-br from-indigo-950 to-purple-950 text-white border-none">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold text-amber-300 flex items-center gap-1.5">
+                <span id="callStatusDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+                लाइव कंसल्टेशन मीटर
+              </span>
+              <span id="sessionTimer" class="font-mono text-sm font-bold text-white">00:00</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 my-3 text-center">
+              <div class="bg-white/10 rounded-lg p-2">
+                <div class="text-[10px] text-white/70">कुल बिल</div>
+                <div id="meterTotal" class="text-sm font-extrabold text-white">₹0</div>
+              </div>
+              <div class="bg-amber-500/20 border border-amber-400/30 rounded-lg p-2">
+                <div class="text-[10px] text-amber-200">फाउंडर शेयर</div>
+                <div id="meterFounder" class="text-sm font-extrabold text-amber-300">₹0</div>
+              </div>
+              <div class="bg-emerald-500/20 border border-emerald-400/30 rounded-lg p-2">
+                <div class="text-[10px] text-emerald-200">एस्ट्रोलॉजर</div>
+                <div id="meterAstro" class="text-sm font-extrabold text-emerald-300">₹0</div>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button id="toggleSessionBtn" class="flex-1 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold py-2 rounded-lg transition">
+                सेशन शुरू करें (Start)
+              </button>
+              <button id="endSessionBtn" class="px-3 bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold py-2 rounded-lg transition hidden">
+                बिल सेव करें
+              </button>
+            </div>
+            <p id="activeRateHint" class="text-[10px] text-white/65 mt-2 text-center">Rate: ₹20/min • Founder Commission: 25%</p>
+          </div>
+        </div>
+
+        <!-- Right Main Chat Area -->
+        <div class="lg:col-span-8 card-vedic rounded-2xl flex flex-col h-[620px] overflow-hidden">
+          <!-- Chat Header -->
+          <div class="px-4 py-3 border-b border-amber-100 bg-amber-50/50 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 id="activeRoomTitle" class="text-sm font-bold text-indigo-950">राहुल शर्मा — विवाह व करियर परामर्श</h3>
+              <div id="activeParticipants" class="flex flex-wrap items-center gap-1.5 mt-1"></div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="aiAutoReplyToggle" class="px-3 py-1.5 rounded-lg text-xs font-bold border transition flex items-center gap-1.5 bg-emerald-100 text-emerald-800 border-emerald-300">
+                <i data-lucide="bot" class="w-3.5 h-3.5"></i>
+                <span id="aiAutoReplyLabel">AI ऑटो-रिप्लाई: ON</span>
+              </button>
+              <button id="openAddAstroModalBtn" class="px-3 py-1.5 rounded-lg saffron-btn text-xs font-bold shadow-sm flex items-center gap-1.5">
+                <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+                दूसरा एस्ट्रोलॉजर जोड़ें
+              </button>
+            </div>
+          </div>
+
+          <!-- Sender Role Switcher -->
+          <div class="px-4 py-2 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="text-slate-600 font-semibold">किस रूप में मैसेज भेजें (Demo Role):</span>
+            <div class="flex items-center gap-1.5">
+              <button data-role="founder" class="role-btn bg-indigo-900 text-white px-2.5 py-1 rounded-md font-semibold">फाउंडर (आप)</button>
+              <button data-role="client" class="role-btn bg-white border border-slate-300 text-slate-700 px-2.5 py-1 rounded-md font-semibold">क्लाइंट</button>
+              <button data-role="astrologer" class="role-btn bg-white border border-slate-300 text-slate-700 px-2.5 py-1 rounded-md font-semibold">एस्ट्रोलॉजर</button>
+            </div>
+          </div>
+
+          <!-- Messages Feed -->
+          <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-3 chat-scroll bg-[#fffcf7]"></div>
+
+          <!-- Quick Actions -->
+          <div class="px-4 py-2 border-t border-amber-100 bg-amber-50/40 flex flex-wrap gap-1.5">
+            <button id="attachKundliBtn" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white border border-amber-300 text-amber-900 hover:bg-amber-100 transition">
+              📜 वर्तमान कुंडली शेयर करें
+            </button>
+            <button class="quick-reply text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition" data-text="नमस्ते! आपकी कुंडली देख ली है, अभी आपके मुख्य सवाल का सटीक विश्लेषण कर रहे हैं।">
+              🙏 नमस्ते जवाब
+            </button>
+            <button class="quick-reply text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition" data-text="मैंने आपकी सलाह के लिए हमारे सीनियर वैदिक एस्ट्रोलॉजर को भी इस चैट में जोड़ दिया है।">
+              🤝 एस्ट्रोलॉजर जोड़ने का मैसेज
+            </button>
+          </div>
+
+          <!-- Message Input -->
+          <form id="chatForm" class="p-3 border-t border-amber-200 bg-white flex items-center gap-2">
+            <input id="chatInput" type="text" placeholder="मैसेज लिखें... (Write message)" autocomplete="off"
+              class="flex-1 rounded-xl border border-amber-200 bg-amber-50/30 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            <button type="submit" class="saffron-btn px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-1.5 shrink-0">
+              <i data-lucide="send" class="w-4 h-4"></i> भेजें
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: ASTROLOGER NETWORK ==================== -->
+    <section id="tab-astrologers" class="tab-panel hidden fade-in space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold text-indigo-950">वेरिफाइड एस्ट्रोलॉजर नेटवर्क</h2>
+          <p class="text-xs text-slate-500">नए एस्ट्रोलॉजर जोड़ें, उनकी फीस और फाउंडर कमीशन तय करें, और किसी भी क्लाइंट चैट में सीधे जोड़ें।</p>
+        </div>
+        <button id="openNewAstroFormBtn" class="saffron-btn px-4 py-2 rounded-xl text-sm font-bold shadow flex items-center gap-1.5">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i> नया एस्ट्रोलॉजर जोड़ें
+        </button>
+      </div>
+
+      <div id="astroGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== TAB 4: FOUNDER COMMISSION & ADMIN PANEL ==================== -->
+    <section id="tab-founder" class="tab-panel hidden fade-in space-y-5">
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="card-vedic rounded-2xl p-4">
+          <div class="text-xs font-semibold text-slate-500">कुल कमाई (Gross GMV)</div>
+          <div id="kpiGmv" class="text-2xl font-extrabold text-indigo-950 mt-1">₹0</div>
+          <div class="text-[11px] text-emerald-600 font-semibold mt-1">सभी कंसल्टेशन से</div>
+        </div>
+        <div class="card-vedic rounded-2xl p-4 bg-gradient-to-br from-amber-50 to-orange-50 border-amber-300">
+          <div class="text-xs font-bold text-amber-900">आपका फाउंडर कमीशन</div>
+          <div id="kpiFounder" class="text-2xl font-extrabold text-amber-700 mt-1">₹0</div>
+          <div id="kpiFounderPct" class="text-[11px] text-amber-800 font-semibold mt-1">औसत दर: 25%</div>
+        </div>
+        <div class="card-vedic rounded-2xl p-4">
+          <div class="text-xs font-semibold text-slate-500">एस्ट्रोलॉजर पेआउट</div>
+          <div id="kpiAstro" class="text-2xl font-extrabold text-emerald-700 mt-1">₹0</div>
+          <div class="text-[11px] text-slate-500 font-semibold mt-1">सेटलमेंट हेतु</div>
+        </div>
+        <div class="card-vedic rounded-2xl p-4">
+          <div class="text-xs font-semibold text-slate-500">कुल फ्री कुंडलियाँ</div>
+          <div id="kpiKundlis" class="text-2xl font-extrabold text-purple-900 mt-1">0</div>
+          <div class="text-[11px] text-slate-500 font-semibold mt-1">प्लेटफ़ॉर्म पर जनरेटेड</div>
+        </div>
+      </div>
+
+      <!-- Commission Settings + Revenue Chart -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 card-vedic rounded-2xl p-5 space-y-4">
+          <h3 class="text-base font-bold text-indigo-950 flex items-center gap-2">
+            <i data-lucide="sliders" class="w-5 h-5 text-amber-600"></i>
+            फाउंडर कमीशन सेटिंग्स
+          </h3>
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1.5">
+              <span>डिफ़ॉल्ट फाउंडर कमीशन (%)</span>
+              <span id="commSliderValue" class="text-amber-700 text-sm">25%</span>
+            </div>
+            <input id="globalCommSlider" type="range" min="5" max="60" value="25" class="w-full accent-amber-600 cursor-pointer" />
+            <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+              <span>5%</span><span>20%</span><span>35%</span><span>50%</span><span>60%</span>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-amber-50 border border-amber-200 p-3.5 text-xs space-y-1.5">
+            <div class="font-bold text-amber-950">कमीशन उदाहरण (₹1,000 के सेशन पर):</div>
+            <div class="flex justify-between">
+              <span>क्लाइंट भुगतान:</span><span class="font-bold">₹1,000</span>
+            </div>
+            <div class="flex justify-between text-amber-800">
+              <span>आपका कमीशन (Founder Share):</span><span id="exampleFounder" class="font-extrabold">₹250</span>
+            </div>
+            <div class="flex justify-between text-emerald-700">
+              <span>एस्ट्रोलॉजर कमाई:</span><span id="exampleAstro" class="font-extrabold">₹750</span>
+            </div>
+          </div>
+
+          <button id="applyGlobalCommBtn" class="w-full saffron-btn py-2.5 rounded-xl text-sm font-bold shadow">
+            कमीशन रेट लागू करें (Save Rate)
+          </button>
+        </div>
+
+        <div class="lg:col-span-7 card-vedic rounded-2xl p-5">
+          <h3 class="text-base font-bold text-indigo-950 mb-3 flex items-center gap-2">
+            <i data-lucide="bar-chart-3" class="w-5 h-5 text-amber-600"></i>
+            कमाई का बंटवारा (Commission Split)
+          </h3>
+          <div class="relative h-64">
+            <canvas id="revenueChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ledger Table -->
+      <div class="card-vedic rounded-2xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 class="text-base font-bold text-indigo-950 flex items-center gap-2">
+            <i data-lucide="receipt" class="w-5 h-5 text-amber-600"></i>
+            ट्रांज़ैक्शन और कमीशन लेजर
+          </h3>
+          <button id="exportCsvBtn" class="text-xs font-bold px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900">
+            CSV डाउनलोड करें
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-50 text-slate-700 border-b border-slate-200">
+                <th class="py-2.5 px-3 font-bold">ID</th>
+                <th class="py-2.5 px-3 font-bold">क्लाइंट</th>
+                <th class="py-2.5 px-3 font-bold">एस्ट्रोलॉजर</th>
+                <th class="py-2.5 px-3 font-bold">समय</th>
+                <th class="py-2.5 px-3 font-bold">कुल (₹)</th>
+                <th class="py-2.5 px-3 font-bold">फाउंडर शेयर (₹)</th>
+                <th class="py-2.5 px-3 font-bold">एस्ट्रोलॉजर (₹)</th>
+                <th class="py-2.5 px-3 font-bold">स्टेटस</th>
+              </tr>
+            </thead>
+            <tbody id="ledgerBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-amber-200 z-40 flex overflow-x-auto no-scrollbar shadow-[0_-4px_15px_rgba(0,0,0,0.06)]">
+    <button data-tab="kundli" class="nav-btn-mob min-w-[64px] shrink-0 flex flex-col items-center py-2 text-[10px] font-bold text-amber-700">
+      <i data-lucide="sparkles" class="w-4 h-4 mb-0.5"></i> कुंडली
+    </button>
+    <button data-tab="milan" class="nav-btn-mob min-w-[64px] shrink-0 flex flex-col items-center py-2 text-[10px] font-semibold text-slate-500">
+      <i data-lucide="heart" class="w-4 h-4 mb-0.5"></i> मिलान
+    </button>
+    <button data-tab="panchang" class="nav-btn-mob min-w-[64px] shrink-0 flex flex-col items-center py-2 text-[10px] font-semibold text-slate-500">
+      <i data-lucide="sun" class="w-4 h-4 mb-0.5"></i> पंचांग
+    </button>
+    <button data-tab="calendar" class="nav-btn-mob min-w-[64px] shrink-0 flex flex-col items-center py-2 text-[10px] font-semibold text-slate-500">
+      <i data-lucide="calendar-days" class="w-4 h-4 mb-0.5"></i> कैलेंडर
+    </button>
+    <button data-tab="horoscope" class="nav-btn-mob min-w-[64px] shrink-0 flex flex-col items-center py-2 text-[10px] font-semibold text-slate-500">
+      <i data-lucide="star" class="w-4 h-4 mb-0.5"></i> राशिफल
+    </button>
+    <button data-tab="ai" class="nav-btn-mob min-w-[64px] shrink-0 flex flex-col items-center py-2 text-[10px] font-semibold text-slate-500">
+      <i data-lucide="bot" class="w-4 h-4 mb-0.5"></i> AI
+    </button>
+    <button data-tab="chat" class="nav-btn-mob min-w-[64px] shrink-0 flex flex-col items-center py-2 text-[10px] font-semibold text-slate-500">
+      <i data-lucide="message-circle" class="w-4 h-4 mb-0.5"></i> चैट
+    </button>
+    <button data-tab="astrologers" class="nav-btn-mob min-w-[64px] shrink-0 flex flex-col items-center py-2 text-[10px] font-semibold text-slate-500">
+      <i data-lucide="users" class="w-4 h-4 mb-0.5"></i> एस्ट्रोलॉजर
+    </button>
+    <button data-tab="founder" class="nav-btn-mob min-w-[64px] shrink-0 flex flex-col items-center py-2 text-[10px] font-semibold text-slate-500">
+      <i data-lucide="wallet" class="w-4 h-4 mb-0.5"></i> फाउंडर
+    </button>
+  </nav>
+
+  <!-- Modal: Add Astrologer to Chat -->
+  <div id="addAstroChatModal" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-indigo-950">चैट में दूसरा एस्ट्रोलॉजर जोड़ें</h3>
+        <button id="closeAddAstroChatModal" class="text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <p class="text-xs text-slate-500">नीचे से किसी भी एस्ट्रोलॉजर को चुनें ताकि वह सीधे इस 3-वे चैट में जुड़ सके।</p>
+      <div id="modalAstroPickList" class="space-y-2 max-h-64 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Add New Astrologer to Platform -->
+  <div id="newAstroModal" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-extrabold text-indigo-950">नया एस्ट्रोलॉजर रजिस्टर करें</h3>
+        <button id="closeNewAstroModal" class="text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="newAstroForm" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold mb-1">एस्ट्रोलॉजर का नाम</label>
+          <input id="aName" type="text" required placeholder="उदा. आचार्य संदीप शास्त्री" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">विशेषज्ञता (Specialty)</label>
+          <input id="aSpec" type="text" required placeholder="वैदिक ज्योतिष, कुंडली मिलान" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block text-xs font-semibold mb-1">अनुभव (साल)</label>
+            <input id="aExp" type="number" min="1" max="60" value="8" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">फीस ₹/मिनट</label>
+            <input id="aRate" type="number" min="5" max="500" value="25" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">कमीशन %</label>
+            <input id="aComm" type="number" min="5" max="60" value="25" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+        </div>
+        <button type="submit" class="w-full saffron-btn py-2.5 rounded-xl font-bold text-sm mt-2">
+          प्लेटफ़ॉर्म पर जोड़ें
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Client Wallet Recharge -->
+  <div id="walletModal" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-indigo-950 flex items-center gap-2">
+          <i data-lucide="wallet" class="w-5 h-5 text-emerald-600"></i> क्लाइंट वॉलेट रिचार्ज
+        </h3>
+        <button id="closeWalletModal" class="text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3 flex items-center justify-between">
+        <span class="text-xs font-semibold text-emerald-900">वर्तमान बैलेंस</span>
+        <span id="modalWalletBalance" class="text-xl font-extrabold text-emerald-700">₹500</span>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button data-recharge="100" class="recharge-btn p-3 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-center">
+          <div class="text-sm font-extrabold text-indigo-950">₹100</div>
+          <div class="text-[10px] font-bold text-emerald-700">+ ₹20 बोनस</div>
+        </button>
+        <button data-recharge="250" class="recharge-btn p-3 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-center">
+          <div class="text-sm font-extrabold text-indigo-950">₹250</div>
+          <div class="text-[10px] font-bold text-emerald-700">+ ₹50 बोनस</div>
+        </button>
+        <button data-recharge="500" class="recharge-btn p-3 rounded-xl border border-amber-400 bg-amber-100 hover:bg-amber-200 text-center">
+          <div class="text-sm font-extrabold text-indigo-950">₹500</div>
+          <div class="text-[10px] font-bold text-emerald-700">+ ₹100 बोनस (Popular)</div>
+        </button>
+        <button data-recharge="1000" class="recharge-btn p-3 rounded-xl border border-indigo-300 bg-indigo-50 hover:bg-indigo-100 text-center">
+          <div class="text-sm font-extrabold text-indigo-950">₹1,000</div>
+          <div class="text-[10px] font-bold text-emerald-700">+ ₹250 बोनस</div>
+        </button>
+      </div>
+      <p class="text-[10px] text-slate-500 text-center">*Demo mode — असली पेमेंट के लिए ज़िप पैकेज में दिया गया Razorpay बैकएंड जोड़ें।</p>
+    </div>
+  </div>
+
+  <script>
+    function safeIcons() {
+      try {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      } catch (e) {}
+    }
+
+    // ==================== CONSTANTS & DATA ====================
+    const RASHIS = [
+      { hi: 'मेष', en: 'Aries', lord: 'मंगल (Mars)' },
+      { hi: 'वृषभ', en: 'Taurus', lord: 'शुक्र (Venus)' },
+      { hi: 'मिथुन', en: 'Gemini', lord: 'बुध (Mercury)' },
+      { hi: 'कर्क', en: 'Cancer', lord: 'चंद्र (Moon)' },
+      { hi: 'सिंह', en: 'Leo', lord: 'सूर्य (Sun)' },
+      { hi: 'कन्या', en: 'Virgo', lord: 'बुध (Mercury)' },
+      { hi: 'तुला', en: 'Libra', lord: 'शुक्र (Venus)' },
+      { hi: 'वृश्चिक', en: 'Scorpio', lord: 'मंगल (Mars)' },
+      { hi: 'धनु', en: 'Sagittarius', lord: 'गुरु (Jupiter)' },
+      { hi: 'मकर', en: 'Capricorn', lord: 'शनि (Saturn)' },
+      { hi: 'कुंभ', en: 'Aquarius', lord: 'शनि (Saturn)' },
+      { hi: 'मीन', en: 'Pisces', lord: 'गुरु (Jupiter)' }
+    ];
+
+    const NAKSHATRAS = [
+      'अश्विनी', 'भरणी', 'कृत्तिका', 'रोहिणी', 'मृगशिरा', 'आर्द्रा',
+      'पुनर्वसु', 'पुष्य', 'आश्लेषा', 'मघा', 'पूर्वाफाल्गुनी', 'उत्तराफाल्गुनी',
+      'हस्त', 'चित्रा', 'स्वाति', 'विशाखा', 'अनुराधा', 'ज्येष्ठा',
+      'मूल', 'पूर्वाषाढ़ा', 'उत्तराषाढ़ा', 'श्रवण', 'धनिष्ठा', 'शतभिषा',
+      'पूर्वाभाद्रपद', 'उत्तराभाद्रपद', 'रेवती'
+    ];
+
+    const DASHA_LORDS = [
+      { name: 'केतु (Ketu)', years: 7 },
+      { name: 'शुक्र (Venus)', years: 20 },
+      { name: 'सूर्य (Sun)', years: 6 },
+      { name: 'चंद्र (Moon)', years: 10 },
+      { name: 'मंगल (Mars)', years: 7 },
+      { name: 'राहु (Rahu)', years: 18 },
+      { name: 'गुरु (Jupiter)', years: 16 },
+      { name: 'शनि (Saturn)', years: 19 },
+      { name: 'बुध (Mercury)', years: 17 }
+    ];
+
+    const TITHIS = [
+      'प्रतिपदा', 'द्वितीया', 'तृतीया', 'चतुर्थी', 'पंचमी', 'षष्ठी', 'सप्तमी', 'अष्टमी',
+      'नवमी', 'दशमी', 'एकादशी', 'द्वादशी', 'त्रयोदशी', 'चतुर्दशी', 'पूर्णिमा/अमावस्या'
+    ];
+
+    const DAYS_HI = ['रविवार', 'सोमवार', 'मंगलवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार'];
+
+    // ==================== STATE ====================
+    let state = {
+      lang: 'hi',
+      activeTab: 'kundli',
+      chartStyle: 'north',
+      globalCommission: 25,
+      activeRole: 'founder',
+      aiAutoReply: true,
+      clientWallet: 500,
+      savedKundlis: [],
+      activeKundliId: null,
+      astrologers: [
+        { id: 'ast1', name: 'आचार्य विवेक शर्मा', spec: 'वैदिक ज्योतिष, विवाह व करियर', exp: 14, rate: 25, comm: 25, rating: 4.9, online: true },
+        { id: 'ast2', name: 'पं. राधेश्याम जोशी', spec: 'कुंडली मिलान, वास्तु, दोष निवारण', exp: 19, rate: 30, comm: 30, rating: 4.8, online: true },
+        { id: 'ast3', name: 'डॉ. मीरा वर्मा', spec: 'अंक ज्योतिष, टैरो, रिलेशनशिप', exp: 10, rate: 20, comm: 25, rating: 4.7, online: true },
+        { id: 'ast4', name: 'आचार्य दीपक मिश्रा', spec: 'केपी ज्योतिष, व्यापार व धन योग', exp: 12, rate: 35, comm: 25, rating: 4.9, online: false },
+        { id: 'ai_ast1', name: 'आचार्य आरव शर्मा', spec: 'वैदिक ज्योतिष, करियर व धन योग', exp: 10, rate: 10, comm: 100, rating: 4.9, online: true, isAI: true, tone: 'vedic' },
+        { id: 'ai_ast2', name: 'पं. देवेंद्र शास्त्री', spec: 'विवाह, 36 गुण मिलान व मांगलिक दोष', exp: 15, rate: 10, comm: 100, rating: 4.9, online: true, isAI: true, tone: 'marriage' },
+        { id: 'ai_ast3', name: 'डॉ. अनन्या जोशी', spec: 'अंक ज्योतिष, प्रेम व रिलेशनशिप', exp: 8, rate: 10, comm: 100, rating: 4.8, online: true, isAI: true, tone: 'relationship' },
+        { id: 'ai_ast4', name: 'गुरु विक्रमादित्य', spec: 'दैनिक पंचांग, मुहूर्त, वास्तु व उपाय', exp: 18, rate: 10, comm: 100, rating: 5.0, online: true, isAI: true, tone: 'remedy' },
+        { id: 'ai_ast5', name: 'आचार्य कबीर तिवारी', spec: 'सरकारी नौकरी, शिक्षा व करियर ग्रोथ', exp: 11, rate: 10, comm: 100, rating: 4.9, online: true, isAI: true, tone: 'vedic' },
+        { id: 'ai_ast6', name: 'ज्योतिषी मीनाक्षी राव', spec: 'टैरो कार्ड, मन की शांति व रिलेशनशिप', exp: 9, rate: 10, comm: 100, rating: 4.8, online: true, isAI: true, tone: 'relationship' },
+        { id: 'ai_ast7', name: 'पं. हरिओम दुबे', spec: 'केपी ज्योतिष, व्यापार व प्रॉपर्टी योग', exp: 16, rate: 10, comm: 100, rating: 4.9, online: true, isAI: true, tone: 'vedic' },
+        { id: 'ai_ast8', name: 'डॉ. सिद्धार्थ मेहता', spec: 'विदेश यात्रा, वीज़ा व सेटलमेंट योग', exp: 13, rate: 10, comm: 100, rating: 4.9, online: true, isAI: true, tone: 'vedic' },
+        { id: 'ai_ast9', name: 'आचार्या काव्य नायर', spec: 'हस्तरेखा, अंक ज्योतिष व लकी नाम', exp: 10, rate: 10, comm: 100, rating: 4.8, online: true, isAI: true, tone: 'relationship' },
+        { id: 'ai_ast10', name: 'गुरु राघवेंद्र शास्त्री', spec: 'नवग्रह शांति, कालसर्प व मंगल उपाय', exp: 20, rate: 10, comm: 100, rating: 5.0, online: true, isAI: true, tone: 'remedy' }
+      ],
+      rooms: [
+        {
+          id: 'room1',
+          title: 'राहुल शर्मा — विवाह व करियर परामर्श',
+          clientName: 'राहुल शर्मा',
+          astroIds: ['ast1'],
+          messages: [
+            { sender: 'client', name: 'राहुल शर्मा', text: 'नमस्ते जी, मुझे अपनी शादी और करियर के बारे में पूछना था। क्या मेरी कुंडली में कोई दोष है?', time: '10:15 AM' },
+            { sender: 'founder', name: 'फाउंडर (आप)', text: 'नमस्ते राहुल जी! आपकी फ्री कुंडली तैयार है। मैं आचार्य विवेक शर्मा जी को भी जोड़ रहा हूँ ताकि आपको सटीक मार्गदर्शन मिले।', time: '10:16 AM' },
+            { sender: 'astrologer', name: 'आचार्य विवेक शर्मा', text: 'प्रणाम! कुंडली देखकर बता रहा हूँ कि गुरु की दृष्टि शुभ है। अगले 6 महीनों में करियर में अच्छी प्रगति के योग हैं।', time: '10:18 AM' }
+          ]
+        }
+      ],
+      activeRoomId: 'room1',
+      transactions: [
+        { id: 'TXN-101', client: 'प्रिया अग्रवाल', astro: 'आचार्य विवेक शर्मा', mins: 15, gross: 375, commPct: 25, founder: 94, astroShare: 281, status: 'Paid' },
+        { id: 'TXN-102', client: 'अमित कुमार', astro: 'पं. राधेश्याम जोशी', mins: 20, gross: 600, commPct: 30, founder: 180, astroShare: 420, status: 'Pending' },
+        { id: 'TXN-103', client: 'नेहा सैनी', astro: 'डॉ. मीरा वर्मा', mins: 12, gross: 240, commPct: 25, founder: 60, astroShare: 180, status: 'Paid' }
+      ],
+      sessionTimer: { running: false, seconds: 0, interval: null }
+    };
+
+    let revenueChartInstance = null;
+
+    // Storage helpers
+    function saveToStorage() {
+      try {
+        localStorage.setItem('jyotishsetu_state_v1', JSON.stringify({
+          globalCommission: state.globalCommission,
+          savedKundlis: state.savedKundlis,
+          astrologers: state.astrologers,
+          rooms: state.rooms,
+          transactions: state.transactions,
+          clientWallet: state.clientWallet
+        }));
+      } catch (e) {}
+    }
+
+    function loadFromStorage() {
+      try {
+        const raw = localStorage.getItem('jyotishsetu_state_v1');
+        if (raw) {
+          const data = JSON.parse(raw);
+          if (data.globalCommission) state.globalCommission = data.globalCommission;
+          if (Array.isArray(data.savedKundlis)) state.savedKundlis = data.savedKundlis;
+          if (Array.isArray(data.astrologers) && data.astrologers.length) {
+            const existingIds = new Set(data.astrologers.map(a => a.id));
+            const defaultAIs = state.astrologers.filter(a => a.isAI && !existingIds.has(a.id));
+            state.astrologers = [...data.astrologers, ...defaultAIs];
+          }
+          if (Array.isArray(data.rooms) && data.rooms.length) state.rooms = data.rooms;
+          if (Array.isArray(data.transactions)) state.transactions = data.transactions;
+          if (typeof data.clientWallet === 'number') state.clientWallet = data.clientWallet;
+        }
+      } catch (e) {}
+    }
+
+    // Toast notification
+    function showToast(msg, icon = '✨') {
+      const el = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      document.getElementById('toastIcon').textContent = icon;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+
+    // ==================== VEDIC KUNDLI ENGINE (SIMPLIFIED SIDEREAL) ====================
+    function normDeg(d) {
+      return ((d % 360) + 360) % 360;
+    }
+
+    function toJulianDay(year, month, day, hourUT) {
+      let y = year, m = month;
+      if (m <= 2) { y -= 1; m += 12; }
+      const A = Math.floor(y / 100);
+      const B = 2 - A + Math.floor(A / 4);
+      return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + day + hourUT / 24 + B - 1524.5;
+    }
+
+    function calculateKundli(input) {
+      const [y, mo, d] = input.dob.split('-').map(Number);
+      const [hh, mm] = input.tob.split(':').map(Number);
+      const hourLocal = hh + mm / 60;
+      const tzOffset = (typeof input.tz === "number" && !Number.isNaN(input.tz)) ? input.tz : 5.5;
+      const hourUT = hourLocal - tzOffset;
+      const jd = toJulianDay(y, mo, d, hourUT);
+      const T = (jd - 2451545.0) / 36525.0;
+      const dDays = jd - 2451545.0;
+
+      // Lahiri Ayanamsa approx (~23.85° at J2000 + ~0.01396°/yr)
+      const ayanamsa = 23.853 + (y - 2000 + (mo - 1) / 12) * 0.01396;
+
+      // Tropical mean longitudes (approx astronomical formulas)
+      const sunTrop = normDeg(280.460 + 0.9856474 * dDays + 1.915 * Math.sin(normDeg(357.528 + 0.9856003 * dDays) * Math.PI / 180));
+      const moonMean = normDeg(218.316 + 13.176396 * dDays);
+      const moonM = normDeg(134.963 + 13.064993 * dDays) * Math.PI / 180;
+      const moonTrop = normDeg(moonMean + 6.289 * Math.sin(moonM));
+
+      const mercTrop = normDeg(sunTrop + 22.0 * Math.sin(normDeg(174.79 + 4.09233 * dDays) * Math.PI / 180));
+      const venusTrop = normDeg(sunTrop + 41.0 * Math.sin(normDeg(50.41 + 1.60213 * dDays) * Math.PI / 180));
+      const marsTrop = normDeg(355.43 + 0.524033 * dDays + 10.69 * Math.sin(normDeg(19.37 + 0.52402 * dDays) * Math.PI / 180));
+      const jupTrop = normDeg(34.35 + 0.083091 * dDays + 5.55 * Math.sin(normDeg(20.02 + 0.08308 * dDays) * Math.PI / 180));
+      const satTrop = normDeg(50.07 + 0.033459 * dDays + 6.40 * Math.sin(normDeg(317.02 + 0.03344 * dDays) * Math.PI / 180));
+      const rahuTrop = normDeg(125.0445 - 0.0529537 * dDays);
+      const ketuTrop = normDeg(rahuTrop + 180);
+
+      // Local Sidereal Time -> Lagna (Ascendant)
+      const gmst = normDeg(280.46061837 + 360.98564736629 * dDays);
+      const lst = normDeg(gmst + input.lon);
+      const eps = 23.4393 * Math.PI / 180;
+      const latR = input.lat * Math.PI / 180;
+      const lstR = lst * Math.PI / 180;
+      let ascRad = Math.atan2(Math.cos(lstR), -Math.sin(lstR) * Math.cos(eps) - Math.tan(latR) * Math.sin(eps));
+      const ascTrop = normDeg(ascRad * 180 / Math.PI);
+
+      const sidereal = (deg) => normDeg(deg - ayanamsa);
+      const lagnaDeg = sidereal(ascTrop);
+      const lagnaSign = Math.floor(lagnaDeg / 30);
+
+      const rawPlanets = [
+        { code: 'Su', name: 'सूर्य (Sun)', deg: sidereal(sunTrop), retro: false },
+        { code: 'Mo', name: 'चंद्र (Moon)', deg: sidereal(moonTrop), retro: false },
+        { code: 'Ma', name: 'मंगल (Mars)', deg: sidereal(marsTrop), retro: Math.sin(dDays * 0.008) > 0.78 },
+        { code: 'Me', name: 'बुध (Mercury)', deg: sidereal(mercTrop), retro: Math.cos(dDays * 0.055) > 0.8 },
+        { code: 'Ju', name: 'गुरु (Jupiter)', deg: sidereal(jupTrop), retro: Math.sin(dDays * 0.015) > 0.72 },
+        { code: 'Ve', name: 'शुक्र (Venus)', deg: sidereal(venusTrop), retro: Math.cos(dDays * 0.011) > 0.88 },
+        { code: 'Sa', name: 'शनि (Saturn)', deg: sidereal(satTrop), retro: Math.sin(dDays * 0.0165) > 0.7 },
+        { code: 'Ra', name: 'राहु (Rahu)', deg: sidereal(rahuTrop), retro: true },
+        { code: 'Ke', name: 'केतु (Ketu)', deg: sidereal(ketuTrop), retro: true }
+      ];
+
+      const planets = rawPlanets.map(p => {
+        const sign = Math.floor(p.deg / 30);
+        const house = ((sign - lagnaSign + 12) % 12) + 1;
+        const nakIdx = Math.floor(p.deg / (360 / 27));
+        return {
+          ...p,
+          sign,
+          signDeg: (p.deg % 30).toFixed(2),
+          house,
+          nakshatra: NAKSHATRAS[nakIdx % 27]
+        };
+      });
+
+      const moonObj = planets.find(p => p.code === 'Mo');
+      const marsObj = planets.find(p => p.code === 'Ma');
+      const sunObj = planets.find(p => p.code === 'Su');
+      const rahuObj = planets.find(p => p.code === 'Ra');
+      const ketuObj = planets.find(p => p.code === 'Ke');
+
+      // Mangal Dosha check (Mars in 1, 2, 4, 7, 8, 12)
+      const isManglik = [1, 2, 4, 7, 8, 12].includes(marsObj.house);
+
+      // Simplified Kaal Sarp check (all major planets between Rahu and Ketu)
+      const nonNodes = planets.filter(p => !['Ra', 'Ke'].includes(p.code));
+      const inArc = (x, a, b) => {
+        const ab = normDeg(b - a);
+        const ax = normDeg(x - a);
+        return ax <= ab;
+      };
+      const allOneSide = nonNodes.every(p => inArc(p.deg, rahuObj.deg, ketuObj.deg)) ||
+                         nonNodes.every(p => inArc(p.deg, ketuObj.deg, rahuObj.deg));
+
+      // Tithi & Day
+      const tithiIdx = Math.floor(normDeg(moonObj.deg - sunObj.deg) / 12) % 15;
+      const dtObj = new Date(`${input.dob}T${input.tob}:00`);
+      const dayName = DAYS_HI[dtObj.getDay()] || 'रविवार';
+
+      // Vimshottari Mahadasha sequence from Moon Nakshatra
+      const moonNakIdx = Math.floor(moonObj.deg / (360 / 27));
+      const startLordIdx = moonNakIdx % 9;
+      let cursorYear = y;
+      const dashas = [];
+      for (let i = 0; i < 6; i++) {
+        const lord = DASHA_LORDS[(startLordIdx + i) % 9];
+        const endYear = cursorYear + lord.years;
+        dashas.push({ lord: lord.name, from: cursorYear, to: endYear, current: (new Date().getFullYear() >= cursorYear && new Date().getFullYear() < endYear) });
+        cursorYear = endYear;
+      }
+
+      return {
+        id: input.id || 'K-' + Date.now(),
+        name: input.name,
+        gender: input.gender,
+        dob: input.dob,
+        tob: input.tob,
+        city: input.cityName,
+        lat: input.lat,
+        lon: input.lon,
+        lagnaSign,
+        lagnaName: RASHIS[lagnaSign].hi,
+        rashiName: RASHIS[moonObj.sign].hi,
+        nakshatra: moonObj.nakshatra,
+        tithi: TITHIS[tithiIdx],
+        day: dayName,
+        isManglik,
+        kaalSarp: allOneSide,
+        planets,
+        dashas
+      };
+    }
+
+    // ==================== SVG KUNDLI RENDERERS ====================
+    function renderNorthIndianSvg(svg, k) {
+      const hPos = {
+        1: [200, 108, 200, 162],
+        2: [100, 56, 100, 82],
+        3: [50, 104, 80, 104],
+        4: [108, 200, 162, 200],
+        5: [50, 296, 80, 296],
+        6: [100, 344, 100, 318],
+        7: [200, 292, 200, 238],
+        8: [300, 344, 300, 318],
+        9: [350, 296, 320, 296],
+        10: [292, 200, 238, 200],
+        11: [350, 104, 320, 104],
+        12: [300, 56, 300, 82]
+      };
+
+      const byHouse = {};
+      for (let i = 1; i <= 12; i++) byHouse[i] = [];
+      k.planets.forEach(p => byHouse[p.house].push(p.code + (p.retro && p.code !== 'Ra' && p.code !== 'Ke' ? '*' : '')));
+
+      let html = `
+        <rect x="8" y="8" width="384" height="384" fill="#fffaf0" stroke="#92400e" stroke-width="3"/>
+        <line x1="8" y1="8" x2="392" y2="392" stroke="#b45309" stroke-width="1.8"/>
+        <line x1="392" y1="8" x2="8" y2="392" stroke="#b45309" stroke-width="1.8"/>
+        <polygon points="200,8 392,200 200,392 8,200" fill="none" stroke="#92400e" stroke-width="2.2"/>
+      `;
+
+      for (let h = 1; h <= 12; h++) {
+        const signNum = ((k.lagnaSign + h - 1) % 12) + 1;
+        const [px, py, sx, sy] = hPos[h];
+        html += `<text x="${sx}" y="${sy}" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#b45309">${signNum}</text>`;
+        const list = byHouse[h];
+        if (list.length) {
+          const line1 = list.slice(0, 3).join(' ');
+          const line2 = list.slice(3).join(' ');
+          html += `<text x="${px}" y="${line2 ? py - 8 : py}" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="800" fill="#1e1b4b">${line1}</text>`;
+          if (line2) {
+            html += `<text x="${px}" y="${py + 10}" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="800" fill="#1e1b4b">${line2}</text>`;
+          }
+        }
+      }
+      html += `<text x="200" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#d97706">लग्न (Asc)</text>`;
+      svg.innerHTML = html;
+    }
+
+    function renderSouthIndianSvg(svg, k) {
+      // Fixed signs positions (row, col)
+      const signCell = {
+        11: [0, 0], 0: [0, 1], 1: [0, 2], 2: [0, 3],
+        10: [1, 0], 3: [1, 3],
+        9: [2, 0], 4: [2, 3],
+        8: [3, 0], 7: [3, 1], 6: [3, 2], 5: [3, 3]
+      };
+      const cellSize = 96;
+      const ox = 8, oy = 8;
+
+      const bySign = {};
+      for (let i = 0; i < 12; i++) bySign[i] = [];
+      bySign[k.lagnaSign].push('Asc');
+      k.planets.forEach(p => bySign[p.sign].push(p.code));
+
+      let html = `<rect x="8" y="8" width="384" height="384" fill="#fffaf0" stroke="#92400e" stroke-width="3"/>`;
+      for (let s = 0; s < 12; s++) {
+        const [r, c] = signCell[s];
+        const x = ox + c * cellSize;
+        const y = oy + r * cellSize;
+        const isAsc = s === k.lagnaSign;
+        html += `<rect x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" fill="${isAsc ? '#fef3c7' : '#fffaf0'}" stroke="#b45309" stroke-width="1.5"/>`;
+        html += `<text x="${x + 6}" y="${y + 16}" font-size="10" font-weight="700" fill="#92400e">${RASHIS[s].hi}</text>`;
+        const items = bySign[s];
+        items.forEach((txt, idx) => {
+          const tx = x + 10 + (idx % 2) * 42;
+          const ty = y + 40 + Math.floor(idx / 2) * 18;
+          html += `<text x="${tx}" y="${ty}" font-size="12" font-weight="800" fill="${txt === 'Asc' ? '#d97706' : '#1e1b4b'}">${txt}</text>`;
+        });
+      }
+      html += `
+        <text x="200" y="188" text-anchor="middle" font-size="16" font-weight="800" fill="#1e1b4b">${k.name}</text>
+        <text x="200" y="210" text-anchor="middle" font-size="12" font-weight="600" fill="#92400e">लग्न: ${k.lagnaName} • राशि: ${k.rashiName}</text>
+        <text x="200" y="229" text-anchor="middle" font-size="11" fill="#64748b">${k.dob} | ${k.tob}</text>
+      `;
+      svg.innerHTML = html;
+    }
+
+    // ==================== RENDER FUNCTIONS ====================
+    function renderKundliView(k) {
+      if (!k) return;
+      document.getElementById('activeKundliTitle').textContent = `${k.name} की जन्म कुंडली`;
+      document.getElementById('activeKundliSub').textContent = `${k.dob} • ${k.tob} • ${k.city}`;
+
+      document.getElementById('astroSummaryGrid').innerHTML = `
+        <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-center">
+          <div class="text-[10px] font-bold text-amber-800 uppercase">लग्न (Lagna)</div>
+          <div class="text-sm font-extrabold text-indigo-950 mt-0.5">${k.lagnaName}</div>
+        </div>
+        <div class="rounded-xl bg-indigo-50 border border-indigo-200 p-3 text-center">
+          <div class="text-[10px] font-bold text-indigo-800 uppercase">चंद्र राशि (Rashi)</div>
+          <div class="text-sm font-extrabold text-indigo-950 mt-0.5">${k.rashiName}</div>
+        </div>
+        <div class="rounded-xl bg-purple-50 border border-purple-200 p-3 text-center">
+          <div class="text-[10px] font-bold text-purple-800 uppercase">नक्षत्र (Nakshatra)</div>
+          <div class="text-sm font-extrabold text-indigo-950 mt-0.5">${k.nakshatra}</div>
+        </div>
+        <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-center">
+          <div class="text-[10px] font-bold text-emerald-800 uppercase">तिथि / वार</div>
+          <div class="text-sm font-extrabold text-indigo-950 mt-0.5">${k.tithi} / ${k.day}</div>
+        </div>
+      `;
+
+      const svg = document.getElementById('kundliChartSvg');
+      if (state.chartStyle === 'north') renderNorthIndianSvg(svg, k);
+      else renderSouthIndianSvg(svg, k);
+
+      document.getElementById('doshaList').innerHTML = `
+        <div class="flex items-center justify-between bg-white p-2 rounded-lg border border-amber-100">
+          <span class="font-semibold">मांगलिक दोष (Mangal Dosha)</span>
+          <span class="font-bold px-2 py-0.5 rounded-full text-[10px] ${k.isManglik ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">
+            ${k.isManglik ? 'उपस्थित (Yes)' : 'नहीं (No)'}
+          </span>
+        </div>
+        <div class="flex items-center justify-between bg-white p-2 rounded-lg border border-amber-100">
+          <span class="font-semibold">कालसर्प दोष (Kaal Sarp)</span>
+          <span class="font-bold px-2 py-0.5 rounded-full text-[10px] ${k.kaalSarp ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-700'}">
+            ${k.kaalSarp ? 'आंशिक योग' : 'नहीं (No)'}
+          </span>
+        </div>
+      `;
+
+      document.getElementById('dashaList').innerHTML = k.dashas.map(d => `
+        <div class="flex items-center justify-between px-2 py-1.5 rounded-lg ${d.current ? 'bg-indigo-900 text-white font-bold' : 'bg-white text-slate-700 border border-indigo-100'}">
+          <span>${d.lord}</span>
+          <span>${d.from} - ${d.to} ${d.current ? '• चालू' : ''}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('planetTableBody').innerHTML = k.planets.map(p => `
+        <tr class="hover:bg-amber-50/40">
+          <td class="py-2 px-3 font-bold text-indigo-950">${p.name}</td>
+          <td class="py-2 px-3">${RASHIS[p.sign].hi} (${RASHIS[p.sign].en})</td>
+          <td class="py-2 px-3 font-mono">${p.signDeg}°</td>
+          <td class="py-2 px-3 font-semibold">${p.house}</td>
+          <td class="py-2 px-3">${p.nakshatra}</td>
+          <td class="py-2 px-3">
+            ${p.retro ? '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold text-[10px]">वक्री (R)</span>' : '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-[10px]">मार्गी</span>'}
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderSavedKundlis() {
+      const list = document.getElementById('savedKundliList');
+      document.getElementById('savedCount').textContent = state.savedKundlis.length;
+      if (!state.savedKundlis.length) {
+        list.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">अभी कोई कुंडली सेव नहीं है।</p>`;
+        return;
+      }
+      list.innerHTML = state.savedKundlis.map(k => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border ${k.id === state.activeKundliId ? 'border-amber-500 bg-amber-50' : 'border-slate-200 bg-white'} hover:border-amber-400 transition cursor-pointer" data-open-k="${k.id}">
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-indigo-950 truncate">${k.name}</div>
+            <div class="text-[10px] text-slate-500">${k.dob} • ${k.rashiName} राशि</div>
+          </div>
+          <button data-del-k="${k.id}" class="text-slate-400 hover:text-rose-600 p-1" title="Delete">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      `).join('');
+      safeIcons();
+
+      list.querySelectorAll('[data-open-k]').forEach(el => {
+        el.addEventListener('click', (e) => {
+          if (e.target.closest('[data-del-k]')) return;
+          const id = el.getAttribute('data-open-k');
+          state.activeKundliId = id;
+          const found = state.savedKundlis.find(x => x.id === id);
+          if (found) renderKundliView(found);
+          renderSavedKundlis();
+        });
+      });
+
+      list.querySelectorAll('[data-del-k]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = btn.getAttribute('data-del-k');
+          state.savedKundlis = state.savedKundlis.filter(x => x.id !== id);
+          if (state.activeKundliId === id) {
+            state.activeKundliId = state.savedKundlis[0]?.id || null;
+          }
+          saveToStorage();
+          renderSavedKundlis();
+          if (state.activeKundliId) renderKundliView(state.savedKundlis.find(x => x.id === state.activeKundliId));
+          renderFounderPanel();
+          showToast('कुंडली हटाई गई', '🗑️');
+        });
+      });
+    }
+
+    // ==================== CHAT RENDERING ====================
+    function getActiveRoom() {
+      return state.rooms.find(r => r.id === state.activeRoomId) || state.rooms[0];
+    }
+
+    function renderChat() {
+      const room = getActiveRoom();
+      if (!room) return;
+      document.getElementById('chatBadge').textContent = state.rooms.length;
+
+      // Room list
+      document.getElementById('roomList').innerHTML = state.rooms.map(r => `
+        <button data-room="${r.id}" class="w-full text-left p-3 rounded-xl border transition ${r.id === room.id ? 'border-amber-500 bg-amber-50' : 'border-slate-200 bg-white hover:bg-amber-50/40'}">
+          <div class="text-xs font-bold text-indigo-950 truncate">${r.title}</div>
+          <div class="text-[10px] text-slate-500 mt-0.5 flex items-center justify-between">
+            <span>${r.astroIds.length} एस्ट्रोलॉजर जुड़े हैं</span>
+            <span>${r.messages.length} msgs</span>
+          </div>
+        </button>
+      `).join('');
+
+      document.querySelectorAll('[data-room]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeRoomId = btn.getAttribute('data-room');
+          renderChat();
+        });
+      });
+
+      document.getElementById('activeRoomTitle').textContent = room.title;
+      const astNames = room.astroIds.map(id => state.astrologers.find(a => a.id === id)).filter(Boolean);
+      const primaryAst = astNames[0] || state.astrologers[0];
+
+      document.getElementById('activeParticipants').innerHTML = `
+        <span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-900 text-[10px] font-bold">फाउंडर (आप)</span>
+        <span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-800 text-[10px] font-bold">क्लाइंट: ${room.clientName}</span>
+        ${astNames.map(a => `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold">🧙 ${a.name}</span>`).join('')}
+      `;
+
+      document.getElementById('activeRateHint').textContent = `Rate: ₹${primaryAst.rate}/min • Founder Commission: ${primaryAst.comm}%`;
+
+      // Messages
+      const feed = document.getElementById('chatMessages');
+      feed.innerHTML = room.messages.map(m => {
+        const isFounder = m.sender === 'founder';
+        const isSystem = m.sender === 'system';
+        if (isSystem) {
+          return `<div class="text-center"><span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-[11px] font-semibold">${m.text}</span></div>`;
+        }
+        const bubbleClass = isFounder
+          ? 'bg-indigo-900 text-white rounded-br-sm'
+          : m.sender === 'astrologer'
+            ? 'bg-amber-100 text-amber-950 border border-amber-300 rounded-bl-sm'
+            : 'bg-white text-slate-800 border border-slate-200 rounded-bl-sm';
+
+        return `
+          <div class="flex flex-col ${isFounder ? 'items-end' : 'items-start'}">
+            <span class="text-[10px] font-bold text-slate-500 mb-0.5 px-1">${m.name} • ${m.time}</span>
+            <div class="max-w-[82%] px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm shadow-sm ${bubbleClass}">
+              ${m.kundliCard ? `
+                <div class="mb-1.5 p-2 rounded-lg bg-white/95 text-indigo-950 border border-amber-300 text-xs">
+                  <div class="font-extrabold">📜 ${m.kundliCard.name} की कुंडली</div>
+                  <div class="text-[11px] text-slate-600 mt-0.5">लग्न: ${m.kundliCard.lagnaName} • राशि: ${m.kundliCard.rashiName} • नक्षत्र: ${m.kundliCard.nakshatra}</div>
+                  <div class="text-[10px] text-amber-800 font-semibold mt-0.5">DOB: ${m.kundliCard.dob} | ${m.kundliCard.tob} (${m.kundliCard.city})</div>
+                </div>
+              ` : ''}
+              <div>${m.text}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function updateSessionMeter() {
+      const room = getActiveRoom();
+      const primaryAst = state.astrologers.find(a => a.id === room.astroIds[0]) || state.astrologers[0];
+      const mins = Math.max(0, state.sessionTimer.seconds / 60);
+      const total = Math.round(mins * primaryAst.rate);
+      const founder = Math.round(total * (primaryAst.comm / 100));
+      const astro = total - founder;
+
+      const mm = String(Math.floor(state.sessionTimer.seconds / 60)).padStart(2, '0');
+      const ss = String(state.sessionTimer.seconds % 60).padStart(2, '0');
+      document.getElementById('sessionTimer').textContent = `${mm}:${ss}`;
+      document.getElementById('meterTotal').textContent = `₹${total}`;
+      document.getElementById('meterFounder').textContent = `₹${founder}`;
+      document.getElementById('meterAstro').textContent = `₹${astro}`;
+    }
+
+    // ==================== ASTROLOGERS RENDERING ====================
+    function renderAstrologers() {
+      const grid = document.getElementById('astroGrid');
+      grid.innerHTML = state.astrologers.map(a => `
+        <div class="card-vedic rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <div class="w-11 h-11 rounded-full bg-gradient-to-br from-amber-500 to-indigo-900 text-white flex items-center justify-center font-extrabold text-sm shrink-0">
+                  ${a.name.replace(/आचार्य |पं\. |डॉ\. /, '').slice(0, 2)}
+                </div>
+                <div>
+                  <h3 class="text-sm font-extrabold text-indigo-950 flex flex-wrap items-center gap-1.5">${a.name} ${a.isAI ? '<span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 border border-purple-200">AI • 24×7</span>' : ''}</h3>
+                  <p class="text-[11px] text-slate-500">${a.spec}</p>
+                </div>
+              </div>
+              <button data-toggle-online="${a.id}" class="text-[10px] font-bold px-2 py-0.5 rounded-full ${a.online ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-600'}">
+                ${a.online ? '● Online' : 'Offline'}
+              </button>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 mt-4 text-center text-[11px]">
+              <div class="bg-amber-50 rounded-lg p-2 border border-amber-100">
+                <div class="text-slate-500">फीस</div>
+                <div class="font-extrabold text-indigo-950">₹${a.rate}/m</div>
+              </div>
+              <div class="bg-indigo-50 rounded-lg p-2 border border-indigo-100">
+                <div class="text-slate-500">कमीशन</div>
+                <div class="font-extrabold text-amber-700">${a.comm}%</div>
+              </div>
+              <div class="bg-slate-50 rounded-lg p-2 border border-slate-200">
+                <div class="text-slate-500">अनुभव</div>
+                <div class="font-extrabold text-slate-800">${a.exp} yr</div>
+              </div>
+            </div>
+          </div>
+
+          <button data-connect-ast="${a.id}" class="w-full py-2 rounded-xl bg-indigo-900 hover:bg-indigo-800 text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
+            <i data-lucide="user-plus" class="w-3.5 h-3.5"></i> चालू चैट में जोड़ें
+          </button>
+        </div>
+      `).join('');
+      safeIcons();
+
+      grid.querySelectorAll('[data-toggle-online]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ast = state.astrologers.find(x => x.id === btn.getAttribute('data-toggle-online'));
+          if (ast) { ast.online = !ast.online; saveToStorage(); renderAstrologers(); }
+        });
+      });
+
+      grid.querySelectorAll('[data-connect-ast]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          connectAstrologerToActiveRoom(btn.getAttribute('data-connect-ast'));
+          switchTab('chat');
+        });
+      });
+    }
+
+    function connectAstrologerToActiveRoom(astId) {
+      const room = getActiveRoom();
+      const ast = state.astrologers.find(a => a.id === astId);
+      if (!room || !ast) return;
+      if (!room.astroIds.includes(astId)) {
+        room.astroIds.push(astId);
+        room.messages.push({
+          sender: 'system',
+          name: 'System',
+          text: `🔔 फाउंडर ने ${ast.name} को इस परामर्श चैट में जोड़ा है (फीस: ₹${ast.rate}/min, कमीशन: ${ast.comm}%)`,
+          time: getNowTime()
+        });
+        saveToStorage();
+        showToast(`${ast.name} को चैट में जोड़ा गया!`, '🤝');
+      } else {
+        showToast(`${ast.name} पहले से इस चैट में जुड़े हैं`, 'ℹ️');
+      }
+      renderChat();
+    }
+
+    // ==================== FOUNDER PANEL & CHART ====================
+    function renderFounderPanel() {
+      const totalGmv = state.transactions.reduce((s, t) => s + t.gross, 0);
+      const totalFounder = state.transactions.reduce((s, t) => s + t.founder, 0);
+      const totalAstro = state.transactions.reduce((s, t) => s + t.astroShare, 0);
+      const avgPct = totalGmv > 0 ? Math.round((totalFounder / totalGmv) * 100) : state.globalCommission;
+
+      document.getElementById('kpiGmv').textContent = `₹${totalGmv.toLocaleString('en-IN')}`;
+      document.getElementById('kpiFounder').textContent = `₹${totalFounder.toLocaleString('en-IN')}`;
+      document.getElementById('kpiFounderPct').textContent = `औसत दर: ${avgPct}%`;
+      document.getElementById('kpiAstro').textContent = `₹${totalAstro.toLocaleString('en-IN')}`;
+      document.getElementById('kpiKundlis').textContent = state.savedKundlis.length;
+      document.getElementById('headerCommissionLabel').textContent = `कमीशन: ${state.globalCommission}%`;
+
+      document.getElementById('globalCommSlider').value = state.globalCommission;
+      document.getElementById('commSliderValue').textContent = `${state.globalCommission}%`;
+      document.getElementById('exampleFounder').textContent = `₹${Math.round(1000 * state.globalCommission / 100)}`;
+      document.getElementById('exampleAstro').textContent = `₹${1000 - Math.round(1000 * state.globalCommission / 100)}`;
+
+      document.getElementById('ledgerBody').innerHTML = state.transactions.map(t => `
+        <tr class="hover:bg-amber-50/30">
+          <td class="py-2.5 px-3 font-mono font-bold text-slate-600">${t.id}</td>
+          <td class="py-2.5 px-3 font-semibold">${t.client}</td>
+          <td class="py-2.5 px-3">${t.astro}</td>
+          <td class="py-2.5 px-3">${t.mins} min</td>
+          <td class="py-2.5 px-3 font-bold">₹${t.gross}</td>
+          <td class="py-2.5 px-3 font-extrabold text-amber-700">₹${t.founder} (${t.commPct}%)</td>
+          <td class="py-2.5 px-3 font-bold text-emerald-700">₹${t.astroShare}</td>
+          <td class="py-2.5 px-3">
+            <button data-toggle-txn="${t.id}" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${t.status === 'Paid' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800 hover:bg-amber-200'}">
+              ${t.status === 'Paid' ? '✓ Paid' : 'Mark Paid'}
+            </button>
+          </td>
+        </tr>
+      `).join('');
+
+      document.querySelectorAll('[data-toggle-txn]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const txn = state.transactions.find(x => x.id === btn.getAttribute('data-toggle-txn'));
+          if (txn) {
+            txn.status = txn.status === 'Paid' ? 'Pending' : 'Paid';
+            saveToStorage();
+            renderFounderPanel();
+            showToast(`${txn.id} स्टेटस अपडेट हुआ: ${txn.status}`, '💰');
+          }
+        });
+      });
+
+      // Render Chart.js
+      const ctx = document.getElementById('revenueChart');
+      if (ctx && typeof Chart !== 'undefined') {
+        if (revenueChartInstance) revenueChartInstance.destroy();
+        revenueChartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: state.transactions.map(t => t.id),
+            datasets: [
+              {
+                label: 'फाउंडर कमीशन (₹)',
+                data: state.transactions.map(t => t.founder),
+                backgroundColor: '#d97706',
+                borderRadius: 6
+              },
+              {
+                label: 'एस्ट्रोलॉजर शेयर (₹)',
+                data: state.transactions.map(t => t.astroShare),
+                backgroundColor: '#1e1b4b',
+                borderRadius: 6
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: { stacked: true },
+              y: { stacked: true, beginAtZero: true }
+            },
+            plugins: {
+              legend: { position: 'bottom' }
+            }
+          }
+        });
+      }
+    }
+
+    function getNowTime() {
+      return new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tab-${tab}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        if (b.getAttribute('data-tab') === tab) {
+          b.classList.add('tab-active');
+          b.classList.remove('text-white/85');
+        } else {
+          b.classList.remove('tab-active');
+          b.classList.add('text-white/85');
+        }
+      });
+
+      document.querySelectorAll('.nav-btn-mob').forEach(b => {
+        if (b.getAttribute('data-tab') === tab) {
+          b.classList.add('text-amber-700');
+          b.classList.remove('text-slate-500');
+        } else {
+          b.classList.remove('text-amber-700');
+          b.classList.add('text-slate-500');
+        }
+      });
+
+      if (tab === 'milan') renderMilan();
+      if (tab === 'panchang') renderPanchang();
+      if (tab === 'calendar') renderHinduCalendar();
+      if (tab === 'horoscope') renderHoroscope();
+      if (tab === 'ai') renderAiTools();
+      if (tab === 'founder') renderFounderPanel();
+      if (tab === 'astrologers') renderAstrologers();
+      if (tab === 'chat') renderChat();
+      safeIcons();
+    }
+
+    // ==================== EVENT LISTENERS ====================
+    document.querySelectorAll('.nav-btn, .nav-btn-mob').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+    });
+
+    // ==================== 12-LANGUAGE I18N SUPPORT ====================
+    const I18N = {
+      hi: {
+        tagline: 'फ्री कुंडली • लाइव चैट • फाउंडर कमीशन',
+        nav_kundli: 'फ्री कुंडली', nav_milan: 'कुंडली मिलान', nav_panchang: 'दैनिक पंचांग', nav_horoscope: 'राशिफल',
+        nav_ai: 'AI ज्योतिष', nav_chat: 'क्लाइंट चैट', nav_astro: 'एस्ट्रोलॉजर', nav_founder: 'फाउंडर पैनल',
+        kundli_form_title: 'नई फ्री कुंडली बनाएं', btn_generate: 'फ्री कुंडली देखें (Generate)',
+        saved_kundlis: 'सेव की गई कुंडलियाँ', btn_share_chat: 'चैट में भेजें', planet_table_title: 'ग्रह स्थिति (Planetary Positions)',
+        panchang_heading: 'दैनिक पंचांग एवं शुभ मुहूर्त', milan_heading: 'विवाह कुंडली मिलान (36 गुण मिलान)',
+        label_name: 'पूरा नाम (Full Name)', label_gender: 'लिंग (Gender)', label_chart_style: 'चार्ट शैली',
+        label_dob: 'जन्म तिथि (DOB)', label_tob: 'जन्म समय (Time)', label_city: 'जन्म स्थान (Birth City)'
+      },
+      en: {
+        tagline: 'Free Kundli • Live Chat • Founder Commission',
+        nav_kundli: 'Free Kundli', nav_milan: 'Kundli Match', nav_panchang: 'Panchang', nav_horoscope: 'Horoscope',
+        nav_ai: 'AI Jyotish', nav_chat: 'Client Chat', nav_astro: 'Astrologers', nav_founder: 'Founder Panel',
+        kundli_form_title: 'Create Free Kundli', btn_generate: 'Generate Free Kundli',
+        saved_kundlis: 'Saved Kundlis', btn_share_chat: 'Share to Chat', planet_table_title: 'Planetary Positions',
+        panchang_heading: 'Daily Panchang & Shubh Muhurat', milan_heading: 'Marriage Kundli Match (36 Gun Milan)',
+        label_name: 'Full Name', label_gender: 'Gender', label_chart_style: 'Chart Style',
+        label_dob: 'Date of Birth', label_tob: 'Time of Birth', label_city: 'Birth City / Country'
+      },
+      pa: {
+        tagline: 'ਮੁਫ਼ਤ ਕੁੰਡਲੀ • ਲਾਈਵ ਚੈਟ • ਫਾਊਂਡਰ ਕਮਿਸ਼ਨ',
+        nav_kundli: 'ਮੁਫ਼ਤ ਕੁੰਡਲੀ', nav_milan: 'ਕੁੰਡਲੀ ਮਿਲਾਨ', nav_panchang: 'ਪੰਚਾਂਗ', nav_horoscope: 'ਰਾਸ਼ੀਫਲ',
+        nav_ai: 'AI ਜੋਤਿਸ਼', nav_chat: 'ਕਲਾਇੰਟ ਚੈਟ', nav_astro: 'ਜੋਤਸ਼ੀ', nav_founder: 'ਫਾਊਂਡਰ ਪੈਨਲ',
+        kundli_form_title: 'ਨਵੀਂ ਮੁਫ਼ਤ ਕੁੰਡਲੀ ਬਣਾਓ', btn_generate: 'ਕੁੰਡਲੀ ਦੇਖੋ',
+        saved_kundlis: 'ਸੇਵ ਕੁੰਡਲੀਆਂ', btn_share_chat: 'ਚੈਟ ਵਿੱਚ ਭੇਜੋ', planet_table_title: 'ਗ੍ਰਹਿ ਸਥਿਤੀ',
+        panchang_heading: 'ਰੋਜ਼ਾਨਾ ਪੰਚਾਂਗ ਅਤੇ ਸ਼ੁਭ ਮਹੂਰਤ', milan_heading: 'ਵਿਆਹ ਕੁੰਡਲੀ ਮਿਲਾਨ (36 ਗੁਣ)',
+        label_name: 'ਪੂਰਾ ਨਾਮ', label_gender: 'ਲਿੰਗ', label_chart_style: 'ਚਾਰਟ ਸ਼ੈਲੀ',
+        label_dob: 'ਜਨਮ ਮਿਤੀ', label_tob: 'ਜਨਮ ਸਮਾਂ', label_city: 'ਜਨਮ ਸਥਾਨ'
+      },
+      es: {
+        tagline: 'Carta Natal Gratis • Chat en Vivo • Comisión',
+        nav_kundli: 'Carta Natal', nav_milan: 'Compatibilidad', nav_panchang: 'Panchang', nav_horoscope: 'Horóscopo',
+        nav_ai: 'IA Astrología', nav_chat: 'Chat Cliente', nav_astro: 'Astrólogos', nav_founder: 'Panel Fundador',
+        kundli_form_title: 'Crear Carta Natal Gratis', btn_generate: 'Generar Carta Natal',
+        saved_kundlis: 'Cartas Guardadas', btn_share_chat: 'Enviar al Chat', planet_table_title: 'Posiciones Planetarias',
+        panchang_heading: 'Panchang Diario y Horarios', milan_heading: 'Compatibilidad Matrimonial (36 Gun)',
+        label_name: 'Nombre Completo', label_gender: 'Género', label_chart_style: 'Estilo de Carta',
+        label_dob: 'Fecha de Nacimiento', label_tob: 'Hora de Nacimiento', label_city: 'Ciudad de Nacimiento'
+      },
+      fr: {
+        tagline: 'Thème Natal Gratuit • Chat • Commission',
+        nav_kundli: 'Thème Natal', nav_milan: 'Compatibilité', nav_panchang: 'Panchang', nav_horoscope: 'Horoscope',
+        nav_ai: 'IA Astrologie', nav_chat: 'Chat Client', nav_astro: 'Astrologues', nav_founder: 'Espace Fondateur',
+        kundli_form_title: 'Créer un Thème Gratuit', btn_generate: 'Générer le Thème',
+        saved_kundlis: 'Thèmes Enregistrés', btn_share_chat: 'Partager au Chat', planet_table_title: 'Positions Planétaires',
+        panchang_heading: 'Panchang Quotidien', milan_heading: 'Compatibilité Mariage (36 Gun)',
+        label_name: 'Nom Complet', label_gender: 'Genre', label_chart_style: 'Style de Carte',
+        label_dob: 'Date de Naissance', label_tob: 'Heure de Naissance', label_city: 'Ville de Naissance'
+      },
+      de: {
+        tagline: 'Kostenloses Horoskop • Live-Chat • Provision',
+        nav_kundli: 'Geburtshoroskop', nav_milan: 'Partnercheck', nav_panchang: 'Panchang', nav_horoscope: 'Tageshoroskop',
+        nav_ai: 'KI Astrologie', nav_chat: 'Kundenchat', nav_astro: 'Astrologen', nav_founder: 'Gründer-Panel',
+        kundli_form_title: 'Kostenloses Horoskop erstellen', btn_generate: 'Horoskop berechnen',
+        saved_kundlis: 'Gespeichert', btn_share_chat: 'Im Chat teilen', planet_table_title: 'Planetenpositionen',
+        panchang_heading: 'Täglicher Panchang', milan_heading: 'Ehe-Kompatibilität (36 Gun)',
+        label_name: 'Vollständiger Name', label_gender: 'Geschlecht', label_chart_style: 'Diagrammstil',
+        label_dob: 'Geburtsdatum', label_tob: 'Geburtszeit', label_city: 'Geburtsort'
+      },
+      pt: {
+        tagline: 'Mapa Astral Grátis • Chat • Comissão',
+        nav_kundli: 'Mapa Astral', nav_milan: 'Compatibilidade', nav_panchang: 'Panchang', nav_horoscope: 'Horóscopo',
+        nav_ai: 'IA Astrologia', nav_chat: 'Chat Cliente', nav_astro: 'Astrólogos', nav_founder: 'Painel Fundador',
+        kundli_form_title: 'Gerar Mapa Astral Grátis', btn_generate: 'Gerar Mapa',
+        saved_kundlis: 'Mapas Salvos', btn_share_chat: 'Enviar ao Chat', planet_table_title: 'Posições Planetárias',
+        panchang_heading: 'Panchang Diário', milan_heading: 'Compatibilidade de Casamento (36 Gun)',
+        label_name: 'Nome Completo', label_gender: 'Gênero', label_chart_style: 'Estilo do Mapa',
+        label_dob: 'Data de Nascimento', label_tob: 'Hora de Nascimento', label_city: 'Cidade de Nascimento'
+      },
+      ru: {
+        tagline: 'Бесплатный Гороскоп • Чат • Комиссия',
+        nav_kundli: 'Натальная карта', nav_milan: 'Совместимость', nav_panchang: 'Панчанг', nav_horoscope: 'Гороскоп',
+        nav_ai: 'ИИ Астролог', nav_chat: 'Чат', nav_astro: 'Астрологи', nav_founder: 'Панель',
+        kundli_form_title: 'Создать бесплатную карту', btn_generate: 'Рассчитать карту',
+        saved_kundlis: 'Сохранённые', btn_share_chat: 'Отправить в чат', planet_table_title: 'Положения планет',
+        panchang_heading: 'Ежедневный Панчанг', milan_heading: 'Совместимость для брака (36 Гун)',
+        label_name: 'Полное имя', label_gender: 'Пол', label_chart_style: 'Стиль карты',
+        label_dob: 'Дата рождения', label_tob: 'Время рождения', label_city: 'Город рождения'
+      },
+      ar: {
+        tagline: 'خريطة فلكية مجانية • محادثة • عمولة',
+        nav_kundli: 'الخريطة الفلكية', nav_milan: 'توافق الزواج', nav_panchang: 'بانشانغ', nav_horoscope: 'الأبراج',
+        nav_ai: 'ذكاء اصطناعي', nav_chat: 'دردشة العميل', nav_astro: 'المنجمون', nav_founder: 'لوحة المؤسس',
+        kundli_form_title: 'إنشاء خريطة مجانية', btn_generate: 'إنشاء الخريطة',
+        saved_kundlis: 'المحفوظات', btn_share_chat: 'إرسال للدردشة', planet_table_title: 'مواقع الكواكب',
+        panchang_heading: 'التقويم اليومي والأوقات المباركة', milan_heading: 'توافق الزواج (36 نقطة)',
+        label_name: 'الاسم الكامل', label_gender: 'الجنس', label_chart_style: 'نمط الخريطة',
+        label_dob: 'تاريخ الميلاد', label_tob: 'وقت الميلاد', label_city: 'مدينة الميلاد'
+      },
+      ja: {
+        tagline: '無料ホロスコープ • チャット • 手数料管理',
+        nav_kundli: '無料クンドリ', nav_milan: '相性診断', nav_panchang: 'パンチャンガ', nav_horoscope: '今日の運勢',
+        nav_ai: 'AI占星術', nav_chat: 'チャット', nav_astro: '占星術師', nav_founder: '管理者画面',
+        kundli_form_title: '無料クンドリ作成', btn_generate: 'ホロスコープ作成',
+        saved_kundlis: '保存済み', btn_share_chat: 'チャットに送信', planet_table_title: '惑星の配置',
+        panchang_heading: '毎日のパンチャンガ', milan_heading: '結婚相性診断 (36グナ)',
+        label_name: '氏名', label_gender: '性別', label_chart_style: 'チャート形式',
+        label_dob: '生年月日', label_tob: '出生時刻', label_city: '出生地'
+      },
+      ko: {
+        tagline: '무료 쿤들리 • 실시간 채팅 • 수수료 관리',
+        nav_kundli: '무료 쿤들리', nav_milan: '궁합 보기', nav_panchang: '판창', nav_horoscope: '오늘의 운세',
+        nav_ai: 'AI 점성술', nav_chat: '고객 채팅', nav_astro: '점성가', nav_founder: '관리자 패널',
+        kundli_form_title: '무료 쿤들리 만들기', btn_generate: '차트 생성하기',
+        saved_kundlis: '저장된 차트', btn_share_chat: '채팅으로 공유', planet_table_title: '행성 위치',
+        panchang_heading: '오늘의 판창 및 길일', milan_heading: '결혼 궁합 (36 구나)',
+        label_name: '이름', label_gender: '성별', label_chart_style: '차트 스타일',
+        label_dob: '생년월일', label_tob: '출생 시간', label_city: '출생 도시'
+      },
+      zh: {
+        tagline: '免费星盘 • 实时咨询 • 创始人佣金',
+        nav_kundli: '免费星盘', nav_milan: '婚配合盘', nav_panchang: '每日历法', nav_horoscope: '今日运势',
+        nav_ai: 'AI占星', nav_chat: '客户聊天', nav_astro: '占星师', nav_founder: '管理后台',
+        kundli_form_title: '生成免费出生星盘', btn_generate: '生成星盘',
+        saved_kundlis: '已保存', btn_share_chat: '发送到聊天', planet_table_title: '行星位置',
+        panchang_heading: '每日吉时与历法', milan_heading: '婚姻合盘 (36分)',
+        label_name: '姓名', label_gender: '性别', label_chart_style: '星盘样式',
+        label_dob: '出生日期', label_tob: '出生时间', label_city: '出生城市'
+      }
+    };
+
+    function applyLanguage(code) {
+      state.lang = code;
+      const d = I18N[code] || I18N.en;
+      document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (d[key]) el.textContent = d[key];
+      });
+      const sel = document.getElementById('langSelect');
+      if (sel && sel.value !== code) sel.value = code;
+    }
+
+    document.getElementById('langSelect').addEventListener('change', (e) => {
+      const code = e.target.value;
+      applyLanguage(code);
+      const label = e.target.options[e.target.selectedIndex].text;
+      showToast(`Language: ${label}`, '🌐');
+    });
+
+    // Kundli Form Submit
+    document.getElementById('kundliForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const [lat, lon, cityName, tzStr] = document.getElementById('kCity').value.split(',');
+      state.chartStyle = document.getElementById('kStyle').value;
+      const k = calculateKundli({
+        name: document.getElementById('kName').value.trim(),
+        gender: document.getElementById('kGender').value,
+        dob: document.getElementById('kDob').value,
+        tob: document.getElementById('kTob').value,
+        lat: parseFloat(lat),
+        lon: parseFloat(lon),
+        tz: tzStr !== undefined ? parseFloat(tzStr) : 5.5,
+        cityName
+      });
+      state.savedKundlis.unshift(k);
+      state.activeKundliId = k.id;
+      saveToStorage();
+      renderSavedKundlis();
+      renderKundliView(k);
+      renderFounderPanel();
+      showToast(`${k.name} की फ्री कुंडली तैयार है!`, '📜');
+    });
+
+    document.getElementById('toggleChartStyleBtn').addEventListener('click', () => {
+      state.chartStyle = state.chartStyle === 'north' ? 'south' : 'north';
+      const k = state.savedKundlis.find(x => x.id === state.activeKundliId);
+      if (k) renderKundliView(k);
+    });
+
+    document.getElementById('shareToChatBtn').addEventListener('click', () => {
+      const k = state.savedKundlis.find(x => x.id === state.activeKundliId);
+      const room = getActiveRoom();
+      if (!k || !room) return;
+      room.messages.push({
+        sender: 'founder',
+        name: 'फाउंडर (आप)',
+        text: `मैंने ${k.name} की जन्म कुंडली इस चैट में शेयर की है। कृपया देखें और मार्गदर्शन करें।`,
+        kundliCard: {
+          name: k.name, lagnaName: k.lagnaName, rashiName: k.rashiName,
+          nakshatra: k.nakshatra, dob: k.dob, tob: k.tob, city: k.city
+        },
+        time: getNowTime()
+      });
+      saveToStorage();
+      switchTab('chat');
+      showToast('कुंडली चैट रूम में भेज दी गई!', '✅');
+    });
+
+
+    // AI Auto-Reply Toggle for Client Chat (when Founder is unavailable)
+    function updateAiAutoReplyBtn() {
+      const btn = document.getElementById('aiAutoReplyToggle');
+      const lbl = document.getElementById('aiAutoReplyLabel');
+      if (!btn || !lbl) return;
+      if (state.aiAutoReply) {
+        btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold border transition flex items-center gap-1.5 bg-emerald-100 text-emerald-800 border-emerald-300';
+        lbl.textContent = 'AI ऑटो-रिप्लाई: ON';
+      } else {
+        btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold border transition flex items-center gap-1.5 bg-slate-100 text-slate-600 border-slate-300';
+        lbl.textContent = 'AI ऑटो-रिप्लाई: OFF';
+      }
+    }
+
+    document.getElementById('aiAutoReplyToggle').addEventListener('click', () => {
+      state.aiAutoReply = !state.aiAutoReply;
+      updateAiAutoReplyBtn();
+      showToast(
+        state.aiAutoReply
+          ? 'AI ऑटो-रिप्लाई चालू! अब आपकी जगह AI क्लाइंट को जवाब देगा।'
+          : 'AI ऑटो-रिप्लाई बंद (अब आप खुद जवाब देंगे)।',
+        state.aiAutoReply ? '🤖' : '👤'
+      );
+    });
+
+    // Role Switcher in Chat
+    document.querySelectorAll('.role-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.activeRole = btn.getAttribute('data-role');
+        document.querySelectorAll('.role-btn').forEach(b => {
+          b.className = 'role-btn bg-white border border-slate-300 text-slate-700 px-2.5 py-1 rounded-md font-semibold';
+        });
+        btn.className = 'role-btn bg-indigo-900 text-white px-2.5 py-1 rounded-md font-semibold';
+      });
+    });
+
+    // Send Chat Message
+    document.getElementById('chatForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+      const room = getActiveRoom();
+      const ast = state.astrologers.find(a => a.id === room.astroIds[0]) || state.astrologers[0];
+      const name = state.activeRole === 'founder' ? 'फाउंडर (आप)' : state.activeRole === 'client' ? room.clientName : ast.name;
+      const sentRole = state.activeRole;
+      room.messages.push({ sender: sentRole, name, text, time: getNowTime() });
+      input.value = '';
+      saveToStorage();
+      renderChat();
+
+      // When Founder is away (AI Auto-Reply ON) and Client sends a message, AI answers automatically!
+      if (sentRole === 'client' && state.aiAutoReply) {
+        const targetRoomId = room.id;
+        setTimeout(() => {
+          const r = state.rooms.find(x => x.id === targetRoomId);
+          if (!r) return;
+          const joinedAI = r.astroIds.map(id => state.astrologers.find(a => a.id === id && a.isAI)).filter(Boolean);
+          const aiAst = joinedAI[joinedAI.length - 1] || state.astrologers.find(a => a.isAI) || { name: 'AI सहायक', tone: 'vedic', isAI: true };
+          const rawAns = answerAiQuestion(text).replace(/\*\*(.*?)\*\*/g, '$1');
+          const prefixMap = {
+            vedic: '🙏 नमस्ते! आपकी कुंडली की ग्रह स्थिति देखकर बता रहा हूँ — ',
+            marriage: '💍 शुभ प्रणाम! विवाह व गुण मिलान की दृष्टि से देखें तो — ',
+            relationship: '✨ नमस्ते जी, आपके सवाल को समझ रहा हूँ — ',
+            remedy: '🕉️ कल्याण हो! पंचांग व ज्योतिषीय उपाय के अनुसार — '
+          };
+          const replyText = (prefixMap[aiAst.tone] || '') + rawAns;
+          r.messages.push({
+            sender: 'astrologer',
+            name: `${aiAst.name} (AI • 24×7)`,
+            text: replyText,
+            time: getNowTime()
+          });
+          saveToStorage();
+          renderChat();
+          showToast('आपकी जगह AI ने क्लाइंट को जवाब दिया!', '🤖');
+        }, 650);
+      }
+    });
+
+    document.querySelectorAll('.quick-reply').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('chatInput').value = btn.getAttribute('data-text');
+        document.getElementById('chatInput').focus();
+      });
+    });
+
+    document.getElementById('attachKundliBtn').addEventListener('click', () => {
+      const k = state.savedKundlis.find(x => x.id === state.activeKundliId);
+      const room = getActiveRoom();
+      if (!k || !room) return;
+      room.messages.push({
+        sender: state.activeRole,
+        name: state.activeRole === 'founder' ? 'फाउंडर (आप)' : room.clientName,
+        text: 'कुंडली विवरण संलग्न है।',
+        kundliCard: {
+          name: k.name, lagnaName: k.lagnaName, rashiName: k.rashiName,
+          nakshatra: k.nakshatra, dob: k.dob, tob: k.tob, city: k.city
+        },
+        time: getNowTime()
+      });
+      saveToStorage();
+      renderChat();
+    });
+
+    document.getElementById('newRoomBtn').addEventListener('click', () => {
+      const k = state.savedKundlis.find(x => x.id === state.activeKundliId);
+      const cName = k ? k.name : 'नया क्लाइंट #' + (state.rooms.length + 1);
+      const newRoom = {
+        id: 'room_' + Date.now(),
+        title: `${cName} — नई कुंडली परामर्श`,
+        clientName: cName,
+        astroIds: [state.astrologers[0].id],
+        messages: [
+          { sender: 'system', name: 'System', text: `नया कंसल्टेशन रूम शुरू हुआ। आप कभी भी दूसरे एस्ट्रोलॉजर को जोड़ सकते हैं।`, time: getNowTime() }
+        ]
+      };
+      state.rooms.unshift(newRoom);
+      state.activeRoomId = newRoom.id;
+      saveToStorage();
+      renderChat();
+      showToast('नया चैट रूम बन गया!', '💬');
+    });
+
+    // Consultation Timer Controls
+    document.getElementById('toggleSessionBtn').addEventListener('click', () => {
+      const btn = document.getElementById('toggleSessionBtn');
+      const endBtn = document.getElementById('endSessionBtn');
+      const dot = document.getElementById('callStatusDot');
+      if (!state.sessionTimer.running) {
+        state.sessionTimer.running = true;
+        btn.textContent = 'पॉज़ करें (Pause)';
+        btn.className = 'flex-1 bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold py-2 rounded-lg transition';
+        endBtn.classList.remove('hidden');
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+        clearInterval(state.sessionTimer.interval);
+        state.sessionTimer.interval = setInterval(() => {
+          state.sessionTimer.seconds += 15; // Fast demo tick: 15s per sec so user sees billing live
+          updateSessionMeter();
+        }, 1000);
+        showToast('लाइव बिलिंग सेशन शुरू हो गया (Demo: fast meter)', '⏱️');
+      } else {
+        state.sessionTimer.running = false;
+        clearInterval(state.sessionTimer.interval);
+        btn.textContent = 'दोबारा शुरू करें';
+        btn.className = 'flex-1 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold py-2 rounded-lg transition';
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+      }
+    });
+
+    document.getElementById('endSessionBtn').addEventListener('click', () => {
+      clearInterval(state.sessionTimer.interval);
+      state.sessionTimer.running = false;
+      const room = getActiveRoom();
+      const ast = state.astrologers.find(a => a.id === room.astroIds[0]) || state.astrologers[0];
+      const mins = Math.max(1, Math.round(state.sessionTimer.seconds / 60));
+      const gross = mins * ast.rate;
+      const founder = Math.round(gross * (ast.comm / 100));
+      const astroShare = gross - founder;
+
+      state.clientWallet = Math.max(0, state.clientWallet - gross);
+      updateWalletUI();
+      state.transactions.unshift({
+        id: 'TXN-' + (101 + state.transactions.length),
+        client: room.clientName,
+        astro: ast.name,
+        mins, gross, commPct: ast.comm, founder, astroShare, status: 'Paid'
+      });
+
+      state.sessionTimer.seconds = 0;
+      updateSessionMeter();
+      document.getElementById('toggleSessionBtn').textContent = 'सेशन शुरू करें (Start)';
+      document.getElementById('toggleSessionBtn').className = 'flex-1 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold py-2 rounded-lg transition';
+      document.getElementById('endSessionBtn').classList.add('hidden');
+      document.getElementById('callStatusDot').className = 'w-2 h-2 rounded-full bg-slate-400';
+
+      saveToStorage();
+      renderFounderPanel();
+      showToast(`बिल सेव हुआ! आपका कमीशन: ₹${founder}`, '💰');
+    });
+
+    // Modals: Add Astro to Chat
+    const addAstroChatModal = document.getElementById('addAstroChatModal');
+    document.getElementById('openAddAstroModalBtn').addEventListener('click', () => {
+      const room = getActiveRoom();
+      document.getElementById('modalAstroPickList').innerHTML = state.astrologers.map(a => {
+        const joined = room.astroIds.includes(a.id);
+        return `
+          <div class="flex items-center justify-between p-3 rounded-xl border ${joined ? 'border-emerald-300 bg-emerald-50' : 'border-slate-200 bg-white'}">
+            <div>
+              <div class="text-xs font-bold text-indigo-950">${a.name}</div>
+              <div class="text-[10px] text-slate-500">₹${a.rate}/min • कमीशन: ${a.comm}% • ${a.online ? 'Online' : 'Offline'}</div>
+            </div>
+            <button data-pick-ast="${a.id}" class="px-3 py-1 rounded-lg text-xs font-bold ${joined ? 'bg-emerald-600 text-white' : 'bg-indigo-900 hover:bg-indigo-800 text-white'}">
+              ${joined ? 'जुड़े हैं ✓' : 'जोड़ें'}
+            </button>
+          </div>
+        `;
+      }).join('');
+      addAstroChatModal.classList.remove('hidden');
+      addAstroChatModal.classList.add('flex');
+
+      document.querySelectorAll('[data-pick-ast]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          connectAstrologerToActiveRoom(btn.getAttribute('data-pick-ast'));
+          addAstroChatModal.classList.add('hidden');
+          addAstroChatModal.classList.remove('flex');
+        });
+      });
+    });
+
+    document.getElementById('closeAddAstroChatModal').addEventListener('click', () => {
+      addAstroChatModal.classList.add('hidden');
+      addAstroChatModal.classList.remove('flex');
+    });
+
+    // Modals: Register New Astrologer
+    const newAstroModal = document.getElementById('newAstroModal');
+    document.getElementById('openNewAstroFormBtn').addEventListener('click', () => {
+      newAstroModal.classList.remove('hidden');
+      newAstroModal.classList.add('flex');
+    });
+    document.getElementById('closeNewAstroModal').addEventListener('click', () => {
+      newAstroModal.classList.add('hidden');
+      newAstroModal.classList.remove('flex');
+    });
+    document.getElementById('newAstroForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const newAst = {
+        id: 'ast_' + Date.now(),
+        name: document.getElementById('aName').value.trim(),
+        spec: document.getElementById('aSpec').value.trim(),
+        exp: parseInt(document.getElementById('aExp').value, 10) || 5,
+        rate: parseInt(document.getElementById('aRate').value, 10) || 25,
+        comm: parseInt(document.getElementById('aComm').value, 10) || state.globalCommission,
+        rating: 5.0,
+        online: true
+      };
+      state.astrologers.unshift(newAst);
+      saveToStorage();
+      renderAstrologers();
+      newAstroModal.classList.add('hidden');
+      newAstroModal.classList.remove('flex');
+      e.target.reset();
+      showToast(`${newAst.name} प्लेटफ़ॉर्म पर जुड़ गए!`, '🎉');
+    });
+
+    // Global Commission Controls
+    document.getElementById('globalCommSlider').addEventListener('input', (e) => {
+      const val = parseInt(e.target.value, 10);
+      document.getElementById('commSliderValue').textContent = `${val}%`;
+      document.getElementById('exampleFounder').textContent = `₹${Math.round(1000 * val / 100)}`;
+      document.getElementById('exampleAstro').textContent = `₹${1000 - Math.round(1000 * val / 100)}`;
+    });
+
+    document.getElementById('applyGlobalCommBtn').addEventListener('click', () => {
+      const val = parseInt(document.getElementById('globalCommSlider').value, 10);
+      state.globalCommission = val;
+      state.astrologers.forEach(a => a.comm = val);
+      saveToStorage();
+      renderFounderPanel();
+      renderAstrologers();
+      renderChat();
+      showToast(`सभी एस्ट्रोलॉजर्स पर ${val}% फाउंडर कमीशन लागू हुआ!`, '✅');
+    });
+
+    // CSV Export
+    document.getElementById('exportCsvBtn').addEventListener('click', () => {
+      const rows = [['ID', 'Client', 'Astrologer', 'Minutes', 'Gross (INR)', 'Commission %', 'Founder Share (INR)', 'Astrologer Share (INR)', 'Status']];
+      state.transactions.forEach(t => rows.push([t.id, t.client, t.astro, t.mins, t.gross, t.commPct, t.founder, t.astroShare, t.status]));
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'jyotishsetu_founder_commission.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('कमीशन रिपोर्ट CSV डाउनलोड हुई!', '📥');
+    });
+
+
+    // ==================== DRIK PANCHANG ENGINE ====================
+    const YOGAS_HI = [
+      'विष्कुम्भ', 'प्रीति', 'आयुष्मान', 'सौभाग्य', 'शोभन', 'अतिगण्ड', 'सुकर्मा', 'धृति', 'शूल',
+      'गण्ड', 'वृद्धि', 'ध्रुव', 'व्याघात', 'हर्षण', 'वज्र', 'सिद्धि', 'व्यतीपात', 'वरीयान',
+      'परिघ', 'शिव', 'सिद्ध', 'साध्य', 'शुभ', 'शुक्ल', 'ब्रह्म', 'ऐन्द्र', 'वैधृति'
+    ];
+    const KARANAS_HI = ['बव', 'बालव', 'कौलव', 'तैतिल', 'गर', 'वणिज', 'विष्टि (भद्रा)', 'शकुनि', 'चतुष्पद', 'नाग', 'किंस्तुघ्न'];
+
+    const CHOGHADIYA_META = {
+      'अमृत': { tag: 'सर्वोत्तम', cls: 'bg-emerald-100 text-emerald-800 border-emerald-200' },
+      'शुभ': { tag: 'शुभ', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+      'लाभ': { tag: 'लाभकारी', cls: 'bg-teal-50 text-teal-800 border-teal-200' },
+      'चर': { tag: 'सामान्य', cls: 'bg-amber-50 text-amber-800 border-amber-200' },
+      'उद्वेग': { tag: 'अशुभ', cls: 'bg-rose-50 text-rose-700 border-rose-200' },
+      'काल': { tag: 'अशुभ', cls: 'bg-rose-100 text-rose-800 border-rose-200' },
+      'रोग': { tag: 'अशुभ', cls: 'bg-red-50 text-red-700 border-red-200' }
+    };
+    const CHOGHADIYA_SEQ = ['उद्वेग', 'चर', 'लाभ', 'अमृत', 'काल', 'शुभ', 'रोग']; // Sun start order
+    const DAY_LORD_INDEX = [0, 3, 2, 5, 4, 6, 1]; // Sun,Mon,Tue,Wed,Thu,Fri,Sat -> offset in CHOGHADIYA_SEQ
+    const NIGHT_LORD_INDEX = [2, 1, 0, 6, 5, 4, 3];
+    const RAHU_SLOT = [8, 2, 7, 5, 6, 4, 3]; // 1..8 segment of day
+    const GULIK_SLOT = [7, 6, 5, 4, 3, 2, 1];
+    const YAMAGANDA_SLOT = [5, 4, 3, 2, 1, 7, 6];
+    const HORA_ORDER = ['सूर्य (Sun)', 'शुक्र (Ven)', 'बुध (Mer)', 'चंद्र (Mon)', 'शनि (Sat)', 'गुरु (Jup)', 'मंगल (Mar)'];
+    const DAY_TO_HORA_START = [0, 3, 6, 2, 5, 1, 4];
+
+    function fmtMinToTime(totalMin) {
+      let m = ((Math.round(totalMin) % 1440) + 1440) % 1440;
+      let hh = Math.floor(m / 60);
+      const mm = String(m % 60).padStart(2, '0');
+      const ampm = hh >= 12 ? 'PM' : 'AM';
+      hh = hh % 12 || 12;
+      return `${String(hh).padStart(2, '0')}:${mm} ${ampm}`;
+    }
+
+    function calcSunriseSunsetMin(year, month, day, lat, lon) {
+      const start = new Date(Date.UTC(year, 0, 0));
+      const cur = new Date(Date.UTC(year, month - 1, day));
+      const doy = Math.floor((cur - start) / 86400000);
+      const decl = 23.44 * Math.sin((2 * Math.PI * (doy - 81)) / 365);
+      const latR = lat * Math.PI / 180;
+      const declR = decl * Math.PI / 180;
+      const cosH = Math.max(-0.99, Math.min(0.99, -Math.tan(latR) * Math.tan(declR)));
+      const halfDayMin = (Math.acos(cosH) * 180 / Math.PI) * 4;
+      const eot = 9.87 * Math.sin(2 * (2 * Math.PI * (doy - 81) / 365)) - 7.53 * Math.cos(2 * Math.PI * (doy - 81) / 365) - 1.5 * Math.sin(2 * Math.PI * (doy - 81) / 365);
+      const solarNoonMin = 720 + (82.5 - lon) * 4 - eot; // IST ref meridian 82.5°E
+      return { sunrise: solarNoonMin - halfDayMin, sunset: solarNoonMin + halfDayMin };
+    }
+
+    function renderPanchang() {
+      const dateStr = document.getElementById('pDate').value || '2026-12-29';
+      const [latStr, lonStr, cityName] = document.getElementById('pCity').value.split(',');
+      const lat = parseFloat(latStr), lon = parseFloat(lonStr);
+      const [y, mo, d] = dateStr.split('-').map(Number);
+
+      const { sunrise, sunset } = calcSunriseSunsetMin(y, mo, d, lat, lon);
+      const dayDur = sunset - sunrise;
+      const nightDur = 1440 - dayDur;
+      const dt = new Date(`${dateStr}T12:00:00`);
+      const wd = dt.getDay();
+
+      // Use kundli sidereal engine at sunrise
+      const srHour = Math.floor(sunrise / 60);
+      const srMin = Math.floor(sunrise % 60);
+      const tob = `${String(srHour).padStart(2,'0')}:${String(srMin).padStart(2,'0')}`;
+      const k = calculateKundli({ name: 'Panchang', gender: 'Male', dob: dateStr, tob, lat, lon, cityName });
+      const sunDeg = k.planets.find(p => p.code === 'Su').deg;
+      const moonDeg = k.planets.find(p => p.code === 'Mo').deg;
+      const diff = normDeg(moonDeg - sunDeg);
+      const tithiNum = Math.floor(diff / 12) + 1;
+      const paksha = tithiNum <= 15 ? 'शुक्ल पक्ष' : 'कृष्ण पक्ष';
+      const tithiName = `${paksha} ${TITHIS[(tithiNum - 1) % 15]}`;
+      const yogaIdx = Math.floor(normDeg(sunDeg + moonDeg) / (360 / 27)) % 27;
+      const karanaIdx = Math.floor(diff / 6) % 11;
+
+      const vikramSamvat = mo >= 4 ? y + 57 : y + 56;
+      const shakaSamvat = mo >= 4 ? y - 78 : y - 79;
+
+      document.getElementById('panchangSubtitle').textContent = `${dateStr} • ${DAYS_HI[wd]} • ${cityName}`;
+      document.getElementById('pSamvatBadge').textContent = `विक्रम संवत ${vikramSamvat} • शक ${shakaSamvat}`;
+      document.getElementById('pSunrise').textContent = fmtMinToTime(sunrise);
+      document.getElementById('pSunset').textContent = fmtMinToTime(sunset);
+      document.getElementById('pMoonSign').textContent = k.rashiName;
+      document.getElementById('pSunSign').textContent = RASHIS[Math.floor(sunDeg / 30)].hi;
+
+      document.getElementById('pAngaGrid').innerHTML = [
+        { label: 'तिथि (Tithi)', val: tithiName },
+        { label: 'वार (Day)', val: DAYS_HI[wd] },
+        { label: 'नक्षत्र (Nakshatra)', val: k.nakshatra },
+        { label: 'योग (Yoga)', val: YOGAS_HI[yogaIdx] },
+        { label: 'करण (Karana)', val: KARANAS_HI[karanaIdx] },
+        { label: 'पक्ष (Paksha)', val: paksha }
+      ].map(item => `
+        <div class="rounded-xl bg-[#fffaf0] border border-amber-200 p-3">
+          <div class="text-[10px] font-bold text-amber-800 uppercase">${item.label}</div>
+          <div class="text-sm font-extrabold text-indigo-950 mt-0.5">${item.val}</div>
+        </div>
+      `).join('');
+
+      // Auspicious & Inauspicious timings
+      const seg = dayDur / 8;
+      const noon = sunrise + dayDur / 2;
+      const abhijitStart = noon - (dayDur / 30);
+      const abhijitEnd = noon + (dayDur / 30);
+      const brahmaStart = sunrise - 96;
+      const brahmaEnd = sunrise - 48;
+      const vijayaStart = sunrise + dayDur * (10 / 15);
+      const vijayaEnd = sunrise + dayDur * (11 / 15);
+
+      document.getElementById('pShubhList').innerHTML = [
+        ['ब्रह्म मुहूर्त', `${fmtMinToTime(brahmaStart)} – ${fmtMinToTime(brahmaEnd)}`],
+        ['अभिजीत मुहूर्त', wd === 3 ? 'बुधवार को वर्ज्य (Avoided)' : `${fmtMinToTime(abhijitStart)} – ${fmtMinToTime(abhijitEnd)}`],
+        ['विजय मुहूर्त', `${fmtMinToTime(vijayaStart)} – ${fmtMinToTime(vijayaEnd)}`]
+      ].map(([l, v]) => `
+        <div class="flex items-center justify-between bg-white px-3 py-2 rounded-lg border border-emerald-200">
+          <span class="font-semibold text-emerald-950">${l}</span>
+          <span class="font-bold text-emerald-700">${v}</span>
+        </div>
+      `).join('');
+
+      const rS = RAHU_SLOT[wd] - 1, gS = GULIK_SLOT[wd] - 1, yS = YAMAGANDA_SLOT[wd] - 1;
+      document.getElementById('pAshubhList').innerHTML = [
+        ['राहु काल (Rahu Kaal)', `${fmtMinToTime(sunrise + rS * seg)} – ${fmtMinToTime(sunrise + (rS + 1) * seg)}`],
+        ['यमगण्ड काल (Yamaganda)', `${fmtMinToTime(sunrise + yS * seg)} – ${fmtMinToTime(sunrise + (yS + 1) * seg)}`],
+        ['गुलिक काल (Gulik Kaal)', `${fmtMinToTime(sunrise + gS * seg)} – ${fmtMinToTime(sunrise + (gS + 1) * seg)}`]
+      ].map(([l, v]) => `
+        <div class="flex items-center justify-between bg-white px-3 py-2 rounded-lg border border-rose-200">
+          <span class="font-semibold text-rose-950">${l}</span>
+          <span class="font-bold text-rose-700">${v}</span>
+        </div>
+      `).join('');
+
+      // Day Choghadiya
+      const dStartIdx = DAY_LORD_INDEX[wd];
+      document.getElementById('pDayChoghadiya').innerHTML = Array.from({ length: 8 }, (_, i) => {
+        const name = CHOGHADIYA_SEQ[(dStartIdx + i) % 7];
+        const meta = CHOGHADIYA_META[name];
+        const t1 = fmtMinToTime(sunrise + i * seg);
+        const t2 = fmtMinToTime(sunrise + (i + 1) * seg);
+        return `
+          <div class="flex items-center justify-between py-2 gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md border font-bold text-[11px] ${meta.cls}">${name}</span>
+              <span class="text-[10px] text-slate-500">${meta.tag}</span>
+            </div>
+            <span class="font-mono font-semibold text-slate-700">${t1} – ${t2}</span>
+          </div>`;
+      }).join('');
+
+      // Night Choghadiya
+      const nSeg = nightDur / 8;
+      const nStartIdx = NIGHT_LORD_INDEX[wd];
+      document.getElementById('pNightChoghadiya').innerHTML = Array.from({ length: 8 }, (_, i) => {
+        const name = CHOGHADIYA_SEQ[(nStartIdx + i) % 7];
+        const meta = CHOGHADIYA_META[name];
+        const t1 = fmtMinToTime(sunset + i * nSeg);
+        const t2 = fmtMinToTime(sunset + (i + 1) * nSeg);
+        return `
+          <div class="flex items-center justify-between py-2 gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md border font-bold text-[11px] ${meta.cls}">${name}</span>
+              <span class="text-[10px] text-slate-500">${meta.tag}</span>
+            </div>
+            <span class="font-mono font-semibold text-slate-700">${t1} – ${t2}</span>
+          </div>`;
+      }).join('');
+
+      // Day Planetary Hora (12 slots)
+      const hSeg = dayDur / 12;
+      const hStart = DAY_TO_HORA_START[wd];
+      document.getElementById('pHoraGrid').innerHTML = Array.from({ length: 12 }, (_, i) => {
+        const lord = HORA_ORDER[(hStart + i) % 7];
+        const t1 = fmtMinToTime(sunrise + i * hSeg);
+        const t2 = fmtMinToTime(sunrise + (i + 1) * hSeg);
+        return `
+          <div class="rounded-xl border border-amber-200 bg-amber-50/40 p-2.5 text-center">
+            <div class="font-extrabold text-indigo-950 text-[11px]">${lord}</div>
+            <div class="text-[10px] text-slate-600 font-mono mt-0.5">${t1} – ${t2}</div>
+          </div>`;
+      }).join('');
+    }
+
+    function shiftPanchangDate(delta) {
+      const el = document.getElementById('pDate');
+      const d = new Date(`${el.value || '2026-12-29'}T12:00:00`);
+      d.setDate(d.getDate() + delta);
+      el.value = d.toISOString().slice(0, 10);
+      document.getElementById('pDate').value = new Date().toISOString().slice(0, 10);
+      renderPanchang();
+      renderHinduCalendar();
+    }
+
+    document.getElementById('pDate').addEventListener('change', renderPanchang);
+    document.getElementById('pCity').addEventListener('change', renderPanchang);
+    document.getElementById('pPrevDay').addEventListener('click', () => shiftPanchangDate(-1));
+    document.getElementById('pNextDay').addEventListener('click', () => shiftPanchangDate(1));
+    document.getElementById('pTodayBtn').addEventListener('click', () => {
+      document.getElementById('pDate').value = new Date().toISOString().slice(0, 10);
+      renderPanchang();
+    });
+
+
+    // ==================== AI JYOTISH ASSISTANT ENGINE ====================
+    let aiMessages = [
+      { role: 'ai', text: 'प्रणाम! मैं आपका AI ज्योतिष सहायक हूँ। अपनी कुंडली के करियर, विवाह, धन योग, दोष, उपाय या आज के पंचांग के बारे में कुछ भी पूछें।' }
+    ];
+
+    function getActiveKundliObj() {
+      return state.savedKundlis.find(x => x.id === state.activeKundliId) || state.savedKundlis[0];
+    }
+
+    function buildAiInsights(k) {
+      if (!k) return [];
+      const curDasha = k.dashas.find(d => d.current) || k.dashas[0];
+      const sat = k.planets.find(p => p.code === 'Sa');
+      const jup = k.planets.find(p => p.code === 'Ju');
+      const ven = k.planets.find(p => p.code === 'Ve');
+      const sun = k.planets.find(p => p.code === 'Su');
+      const luckyDays = ['रविवार', 'मंगलवार', 'गुरुवार', 'बुधवार'];
+      const luckyDay = luckyDays[k.lagnaSign % luckyDays.length];
+      const luckyColors = ['केसरिया / पीला', 'सफेद / क्रीम', 'लाल / नारंगी', 'हरा / हल्का नीला'];
+      const luckyColor = luckyColors[k.lagnaSign % luckyColors.length];
+
+      return [
+        {
+          title: '💼 करियर और धन योग',
+          color: 'bg-indigo-50 border-indigo-200 text-indigo-950',
+          body: `${k.lagnaName} लग्न और ${k.rashiName} राशि वाले जातकों के लिए सूर्य (${sun.house}वें भाव) और शनि (${sat.house}वें भाव) का प्रभाव मेहनत से स्थायी सफलता दिखाता है। वर्तमान ${curDasha.lord} महादशा (${curDasha.from}–${curDasha.to}) में नए कौशल व निर्णय से आर्थिक लाभ बढ़ सकता है।`
+        },
+        {
+          title: '❤️ विवाह और संबंध',
+          color: 'bg-rose-50 border-rose-200 text-rose-950',
+          body: `शुक्र ${ven.house}वें भाव में और गुरु ${jup.house}वें भाव में स्थित है। ${k.isManglik ? 'कुंडली में मांगलिक दोष का संकेत है — विवाह से पहले गुण मिलान और मंगल शांति उपाय अवश्य करें।' : 'मांगलिक दोष नहीं होने से वैवाहिक सामंजस्य के लिए यह शुभ संकेत है।'}`
+        },
+        {
+          title: '🛡️ दोष व महादशा सारांश',
+          color: 'bg-amber-50 border-amber-200 text-amber-950',
+          body: `मांगलिक स्थिति: ${k.isManglik ? 'उपस्थित (उपाय योग्य)' : 'नहीं'} • कालसर्प योग: ${k.kaalSarp ? 'आंशिक योग' : 'नहीं'}। चालू दशा: ${curDasha.lord} (${curDasha.from} से ${curDasha.to} तक)।`
+        },
+        {
+          title: '🕉️ शुभ उपाय व लकी टिप्स',
+          color: 'bg-emerald-50 border-emerald-200 text-emerald-950',
+          body: `शुभ वार: ${luckyDay} • शुभ रंग: ${luckyColor} • सरल उपाय: प्रतिदिन सुबह सूर्य को जल अर्पित करें और अपने इष्ट देव का स्मरण करें। गहन परामर्श के लिए नीचे से असली एस्ट्रोलॉजर को चैट में जोड़ सकते हैं।`
+        }
+      ];
+    }
+
+    function answerAiQuestion(q) {
+      const k = getActiveKundliObj();
+      const ql = q.toLowerCase();
+      const curDasha = k ? (k.dashas.find(d => d.current) || k.dashas[0]) : null;
+      const panSub = document.getElementById('panchangSubtitle')?.textContent || 'आज का पंचांग';
+      const rahuText = document.getElementById('pAshubhList')?.innerText || '';
+
+      if (ql.includes('करियर') || ql.includes('नौकरी') || ql.includes('job') || ql.includes('career') || ql.includes('धन') || ql.includes('पैसा') || ql.includes('व्यापार')) {
+        return `💼 **${k.name} के लिए करियर विश्लेषण:** आपका लग्न **${k.lagnaName}** और चंद्र राशि **${k.rashiName}** है। अभी **${curDasha.lord}** महादशा (${curDasha.from}–${curDasha.to}) चल रही है। धैर्य और सही रणनीति से नौकरी/व्यापार में प्रगति के अच्छे योग हैं। गुरुवार को केले के वृक्ष की पूजा या पीले वस्त्र पहनना शुभ रहेगा।`;
+      }
+      if (ql.includes('शादी') || ql.includes('विवाह') || ql.includes('प्रेम') || ql.includes('love') || ql.includes('marriage') || ql.includes('संबंध')) {
+        const ven = k.planets.find(p => p.code === 'Ve');
+        return `❤️ **विवाह व संबंध मार्गदर्शन:** आपकी कुंडली में शुक्र **${ven.house}वें भाव** में है। ${k.isManglik ? 'मांगलिक दोष उपस्थित है, इसलिए विवाह पूर्व कुंडली मिलान और मंगल उपाय (हनुमान चालीसा पाठ/मंगलवार व्रत) लाभदायक रहेगा।' : 'मांगलिक दोष नहीं है — संबंधों में मधुरता और सहयोग के अच्छे योग हैं।'}`;
+      }
+      if (ql.includes('दोष') || ql.includes('मांगलिक') || ql.includes('कालसर्प') || ql.includes('उपाय') || ql.includes('dosha') || ql.includes('remedy')) {
+        return `🕉️ **दोष व उपाय:** आपकी कुंडली (${k.name}) में मांगलिक दोष: **${k.isManglik ? 'उपस्थित' : 'नहीं'}**, और कालसर्प योग: **${k.kaalSarp ? 'आंशिक योग' : 'नहीं'}** है। प्रतिदिन ॐ नमः शिवाय का जप और मंगलवार/शनिवार को जरूरतमंदों को दान करने से नकारात्मक प्रभाव कम होते हैं।`;
+      }
+      if (ql.includes('पंचांग') || ql.includes('राहु') || ql.includes('मुहूर्त') || ql.includes('समय') || ql.includes('चौघड़िया') || ql.includes('panchang')) {
+        const sr = document.getElementById('pSunrise')?.textContent || '--';
+        const ss = document.getElementById('pSunset')?.textContent || '--';
+        return `🌅 **पंचांग सारांश (${panSub}):** सूर्योदय ${sr}, सूर्यास्त ${ss}। ${rahuText ? 'मुख्य अशुभ काल — ' + rahuText.replace(/\n+/g, ' | ') : 'सटीक मुहूर्त देखने के लिए ऊपर दैनिक पंचांग टैब खोलें।'}`;
+      }
+      return `✨ **${k.name} (${k.rashiName} राशि, ${k.nakshatra} नक्षत्र):** आपके सवाल "${q}" के लिए अभी **${curDasha.lord}** महादशा (${curDasha.from}–${curDasha.to}) सबसे महत्वपूर्ण है। आप चाहें तो करियर, विवाह, दोष या आज के पंचांग पर सीधे पूछ सकते हैं, या **"क्लाइंट चैट"** में किसी अनुभवी एस्ट्रोलॉजर को जोड़कर विस्तृत चर्चा कर सकते हैं।`;
+    }
+
+    function renderAiTools() {
+      const k = getActiveKundliObj();
+      if (k) {
+        document.getElementById('aiActiveKundliHint').textContent = `सक्रिय कुंडली: ${k.name} (${k.lagnaName} लग्न • ${k.rashiName} राशि • ${k.nakshatra} नक्षत्र)`;
+      }
+      const cards = buildAiInsights(k);
+      document.getElementById('aiInsightCards').innerHTML = cards.map(c => `
+        <div class="rounded-2xl border p-4 shadow-sm ${c.color}">
+          <h4 class="text-sm font-extrabold mb-1.5">${c.title}</h4>
+          <p class="text-xs leading-relaxed opacity-90">${c.body}</p>
+        </div>
+      `).join('');
+
+      const feed = document.getElementById('aiChatMessages');
+      feed.innerHTML = aiMessages.map(m => {
+        const isUser = m.role === 'user';
+        return `
+          <div class="flex ${isUser ? 'justify-end' : 'justify-start'}">
+            <div class="max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm shadow-sm ${isUser ? 'bg-indigo-900 text-white rounded-br-sm' : 'bg-white border border-amber-200 text-slate-800 rounded-bl-sm'}">
+              ${m.text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')}
+            </div>
+          </div>`;
+      }).join('');
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    document.getElementById('aiChatForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('aiChatInput');
+      const q = input.value.trim();
+      if (!q) return;
+      aiMessages.push({ role: 'user', text: q });
+      aiMessages.push({ role: 'ai', text: answerAiQuestion(q) });
+      input.value = '';
+      renderAiTools();
+    });
+
+    document.querySelectorAll('.ai-qchip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const q = btn.getAttribute('data-q');
+        aiMessages.push({ role: 'user', text: q });
+        aiMessages.push({ role: 'ai', text: answerAiQuestion(q) });
+        renderAiTools();
+      });
+    });
+
+    document.getElementById('aiGenerateFullReportBtn').addEventListener('click', () => {
+      const k = getActiveKundliObj();
+      if (!k) return;
+      aiMessages.push({
+        role: 'ai',
+        text: `📜 **${k.name} की त्वरित AI रिपोर्ट तैयार है:** लग्न **${k.lagnaName}**, राशि **${k.rashiName}**, नक्षत्र **${k.nakshatra}**, तिथि **${k.tithi}** (${k.day})। बाईं ओर चारों मुख्य कार्ड्स में करियर, विवाह, दोष और शुभ उपाय अपडेट कर दिए गए हैं।`
+      });
+      renderAiTools();
+      showToast('AI कुंडली रिपोर्ट अपडेट हो गई!', '✨');
+    });
+
+    document.getElementById('aiClearChatBtn').addEventListener('click', () => {
+      aiMessages = [{ role: 'ai', text: 'चैट साफ़ कर दी गई है। आप नया सवाल पूछ सकते हैं!' }];
+      renderAiTools();
+    });
+
+
+    // ==================== ASHTAKOOTA KUNDLI MATCH (36 GUN MILAN) ====================
+    let lastMilanResult = null;
+    const VARNA_BY_RASHI = ['क्षत्रिय', 'वैश्य', 'शूद्र', 'ब्राह्मण', 'क्षत्रिय', 'वैश्य', 'शूद्र', 'ब्राह्मण', 'क्षत्रिय', 'वैश्य', 'शूद्र', 'ब्राह्मण'];
+    const VARNA_RANK = { 'शूद्र': 1, 'वैश्य': 2, 'क्षत्रिय': 3, 'ब्राह्मण': 4 };
+    const VASHYA_BY_RASHI = ['चतुष्पद', 'चतुष्पद', 'मानव', 'जलचर', 'वनचर', 'मानव', 'मानव', 'कीट', 'मानव', 'जलचर', 'मानव', 'जलचर'];
+    const GANA_BY_NAK = [
+      'देव','मनुष्य','राक्षस','मनुष्य','देव','मनुष्य','देव','देव','राक्षस',
+      'राक्षस','मनुष्य','मनुष्य','देव','राक्षस','देव','राक्षस','देव','राक्षस',
+      'राक्षस','मनुष्य','मनुष्य','देव','राक्षस','राक्षस','मनुष्य','मनुष्य','देव'
+    ];
+    const NADI_NAMES = ['आदि', 'मध्य', 'अंत्य'];
+    const RASHI_LORD = ['Ma', 'Ve', 'Me', 'Mo', 'Su', 'Me', 'Ve', 'Ma', 'Ju', 'Sa', 'Sa', 'Ju'];
+    const YONI_ANIMALS = ['अश्व','गज','मेष','सर्प','सर्प','श्वान','मार्जार','मेष','मार्जार','मूषक','मूषक','गौ','महिष','व्याघ्र','महिष','व्याघ्र','मृग','मृग','श्वान','वानर','नकुल','वानर','सिंह','अश्व','सिंह','गौ','गज'];
+
+    function calcAshtakoota(boy, girl) {
+      const bMoon = boy.planets.find(p => p.code === 'Mo');
+      const gMoon = girl.planets.find(p => p.code === 'Mo');
+      const bR = bMoon.sign, gR = gMoon.sign;
+      const bN = Math.floor(bMoon.deg / (360 / 27)) % 27;
+      const gN = Math.floor(gMoon.deg / (360 / 27)) % 27;
+
+      // 1. Varna (1)
+      const bVarna = VARNA_BY_RASHI[bR], gVarna = VARNA_BY_RASHI[gR];
+      const varnaPts = VARNA_RANK[bVarna] >= VARNA_RANK[gVarna] ? 1 : 0;
+
+      // 2. Vashya (2)
+      const bVashya = VASHYA_BY_RASHI[bR], gVashya = VASHYA_BY_RASHI[gR];
+      const vashyaPts = bVashya === gVashya ? 2 : (Math.abs(bR - gR) <= 4 ? 1 : 0.5);
+
+      // 3. Tara (3)
+      const tDiff = ((gN - bN + 27) % 27) % 9;
+      const taraPts = [0, 1, 3, 5, 7].includes(tDiff) ? 3 : 1.5;
+
+      // 4. Yoni (4)
+      const bYoni = YONI_ANIMALS[bN], gYoni = YONI_ANIMALS[gN];
+      const yoniPts = bYoni === gYoni ? 4 : ((bN + gN) % 3 === 0 ? 3 : 2);
+
+      // 5. Graha Maitri (5)
+      const bL = RASHI_LORD[bR], gL = RASHI_LORD[gR];
+      const maitriPts = bL === gL ? 5 : ((['Ju','Su','Mo','Ma'].includes(bL) && ['Ju','Su','Mo','Ma'].includes(gL)) || (['Ve','Me','Sa'].includes(bL) && ['Ve','Me','Sa'].includes(gL)) ? 4 : 2.5);
+
+      // 6. Gana (6)
+      const bGana = GANA_BY_NAK[bN], gGana = GANA_BY_NAK[gN];
+      const ganaPts = bGana === gGana ? 6 : (bGana === 'देव' && gGana === 'मनुष्य') || (bGana === 'मनुष्य' && gGana === 'देव') ? 5 : (bGana === 'राक्षस' && gGana === 'राक्षस') ? 6 : 1;
+
+      // 7. Bhakoot (7)
+      const rDiff = ((gR - bR + 12) % 12) + 1;
+      const badBhakoot = [2, 12, 6, 8, 5, 9].includes(rDiff);
+      const bhakootPts = badBhakoot ? 0 : 7;
+
+      // 8. Nadi (8)
+      const bNadi = NADI_NAMES[bN % 3], gNadi = NADI_NAMES[gN % 3];
+      const nadiPts = bNadi !== gNadi ? 8 : 0;
+
+      const rows = [
+        { koota: 'वर्ण (Varna)', boy: bVarna, girl: gVarna, max: 1, got: varnaPts },
+        { koota: 'वश्य (Vashya)', boy: bVashya, girl: gVashya, max: 2, got: vashyaPts },
+        { koota: 'तारा (Tara)', boy: boy.nakshatra, girl: girl.nakshatra, max: 3, got: taraPts },
+        { koota: 'योनि (Yoni)', boy: bYoni, girl: gYoni, max: 4, got: yoniPts },
+        { koota: 'ग्रह मैत्री (Maitri)', boy: bL, girl: gL, max: 5, got: maitriPts },
+        { koota: 'गण (Gana)', boy: bGana, girl: gGana, max: 6, got: ganaPts },
+        { koota: 'भकूट (Bhakoot)', boy: boy.rashiName, girl: girl.rashiName, max: 7, got: bhakootPts },
+        { koota: 'नाड़ी (Nadi)', boy: bNadi, girl: gNadi, max: 8, got: nadiPts }
+      ];
+      const total = rows.reduce((s, r) => s + r.got, 0);
+      return { boy, girl, rows, total };
+    }
+
+    function renderMilan() {
+      const [bLat, bLon, bCityName, bTz] = document.getElementById('bCity').value.split(',');
+      const [gLat, gLon, gCityName, gTz] = document.getElementById('gCity').value.split(',');
+
+      const boy = calculateKundli({
+        name: document.getElementById('bName').value.trim() || 'वर',
+        gender: 'Male',
+        dob: document.getElementById('bDob').value || '1998-08-15',
+        tob: document.getElementById('bTob').value || '06:30',
+        lat: parseFloat(bLat), lon: parseFloat(bLon), tz: bTz !== undefined ? parseFloat(bTz) : 5.5, cityName: bCityName
+      });
+      const girl = calculateKundli({
+        name: document.getElementById('gName').value.trim() || 'वधू',
+        gender: 'Female',
+        dob: document.getElementById('gDob').value || '2000-03-22',
+        tob: document.getElementById('gTob').value || '10:15',
+        lat: parseFloat(gLat), lon: parseFloat(gLon), tz: gTz !== undefined ? parseFloat(gTz) : 5.5, cityName: gCityName
+      });
+
+      const res = calcAshtakoota(boy, girl);
+      lastMilanResult = res;
+
+      document.getElementById('milanScoreText').textContent = `${res.total}/36`;
+      const ring = document.getElementById('milanScoreRing');
+      const badge = document.getElementById('milanVerdictBadge');
+      const summary = document.getElementById('milanSummaryText');
+
+      if (res.total >= 25) {
+        ring.className = 'w-36 h-36 rounded-full border-8 border-emerald-500 bg-emerald-50 flex flex-col items-center justify-center shadow-inner';
+        badge.className = 'px-3.5 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800';
+        badge.textContent = 'उत्तम मिलान (Excellent Match)';
+        summary.textContent = `${boy.name} और ${girl.name} के बीच बहुत शुभ गुण मिलान है। यह विवाह के लिए अनुकूल माना जाता है।`;
+      } else if (res.total >= 18) {
+        ring.className = 'w-36 h-36 rounded-full border-8 border-amber-500 bg-amber-50 flex flex-col items-center justify-center shadow-inner';
+        badge.className = 'px-3.5 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800';
+        badge.textContent = 'मध्यम / शुभ मिलान (Average-Good)';
+        summary.textContent = `${boy.name} और ${girl.name} के ${res.total} गुण मिले हैं। विवाह से पहले किसी योग्य ज्योतिषी से नाड़ी/भकूट दोष परामर्श अवश्य लें।`;
+      } else {
+        ring.className = 'w-36 h-36 rounded-full border-8 border-rose-500 bg-rose-50 flex flex-col items-center justify-center shadow-inner';
+        badge.className = 'px-3.5 py-1 rounded-full text-xs font-extrabold bg-rose-100 text-rose-800';
+        badge.textContent = 'सावधानी आवश्यक (Low Score)';
+        summary.textContent = `कुल गुण 18 से कम (${res.total}/36) हैं। कृपया विवाह निर्णय से पहले सीनियर एस्ट्रोलॉजर से विस्तृत कुंडली विश्लेषण कराएं।`;
+      }
+
+      const bothManglik = boy.isManglik && girl.isManglik;
+      const eitherManglik = boy.isManglik || girl.isManglik;
+      document.getElementById('milanManglikBox').className = `w-full rounded-xl border p-3 text-xs space-y-1.5 text-left ${!eitherManglik || bothManglik ? 'bg-emerald-50 border-emerald-200 text-emerald-950' : 'bg-amber-50 border-amber-300 text-amber-950'}`;
+      document.getElementById('milanManglikBox').innerHTML = `
+        <div class="font-bold">मांगलिक दोष मिलान (Mangal Dosha)</div>
+        <div class="flex justify-between"><span>वर (${boy.name}):</span><strong>${boy.isManglik ? 'मांगलिक' : 'अमांगलिक'}</strong></div>
+        <div class="flex justify-between"><span>वधू (${girl.name}):</span><strong>${girl.isManglik ? 'मांगलिक' : 'अमांगलिक'}</strong></div>
+        <div class="text-[11px] pt-1 border-t border-black/10 font-semibold">
+          ${!eitherManglik ? '✓ दोनों मांगलिक नहीं हैं — शुभ।' : bothManglik ? '✓ दोनों मांगलिक होने से दोष परिहार (Cancel) माना जाता है।' : '⚠️ एक जातक मांगलिक है — एस्ट्रोलॉजर से उपाय जांचें।'}
+        </div>
+      `;
+
+      document.getElementById('milanTableBody').innerHTML = res.rows.map(r => `
+        <tr class="hover:bg-amber-50/40">
+          <td class="py-2 px-3 font-bold text-indigo-950">${r.koota}</td>
+          <td class="py-2 px-3">${r.boy}</td>
+          <td class="py-2 px-3">${r.girl}</td>
+          <td class="py-2 px-3 text-center font-semibold text-slate-500">${r.max}</td>
+          <td class="py-2 px-3 text-center font-extrabold ${r.got === 0 ? 'text-rose-600' : 'text-emerald-700'}">${r.got}</td>
+        </tr>
+      `).join('');
+
+      const nadiRow = res.rows.find(r => r.koota.includes('नाड़ी'));
+      const bhakootRow = res.rows.find(r => r.koota.includes('भकूट'));
+      const ganaRow = res.rows.find(r => r.koota.includes('गण'));
+      const maitriRow = res.rows.find(r => r.koota.includes('मैत्री'));
+      const yoniRow = res.rows.find(r => r.koota.includes('योनि'));
+
+      const extraEl = document.getElementById('milanExtraBreakdown');
+      if (extraEl) {
+        extraEl.innerHTML = [
+          {
+            t: '🧠 मानसिक व विचार तालमेल (Graha Maitri)',
+            ok: maitriRow.got >= 3,
+            d: `${maitriRow.got}/5 अंक — ${maitriRow.got >= 4 ? 'बहुत अच्छा सामंजस्य' : 'आपसी समझ से संतुलन बनेगा'}`
+          },
+          {
+            t: '❤️ प्रेम व आकर्षण (Yoni + Vashya)',
+            ok: (yoniRow.got + res.rows[1].got) >= 3.5,
+            d: `${yoniRow.got + res.rows[1].got}/6 अंक — आपसी स्नेह व सहयोग का स्तर`
+          },
+          {
+            t: '🧬 नाड़ी दोष जांच (Nadi Dosha)',
+            ok: nadiRow.got > 0,
+            d: nadiRow.got > 0 ? '✓ कोई नाड़ी दोष नहीं (8/8 अंक) — स्वास्थ्य व संतान के लिए शुभ।' : '⚠️ नाड़ी दोष (0/8 अंक) — महामृत्युंजय जप व ज्योतिषी सलाह लें।'
+          },
+          {
+            t: '🌙 भकूट व गण स्थिति (Bhakoot & Gana)',
+            ok: bhakootRow.got > 0 && ganaRow.got >= 3,
+            d: `भकूट: ${bhakootRow.got}/7 • गण: ${ganaRow.got}/6 — ${bhakootRow.got === 0 ? 'भकूट दोष परामर्श योग्य' : 'शुभ स्थिति'}`
+          }
+        ].map(x => `
+          <div class="rounded-xl border p-3 ${x.ok ? 'bg-emerald-50/70 border-emerald-200 text-emerald-950' : 'bg-amber-50/80 border-amber-300 text-amber-950'}">
+            <div class="font-bold">${x.t}</div>
+            <div class="text-[11px] opacity-90 mt-0.5">${x.d}</div>
+          </div>
+        `).join('');
+      }
+
+      const extEl = document.getElementById('milanExtendedChecks');
+      if (extEl) {
+        const bMoon = boy.planets.find(p => p.code === 'Mo');
+        const gMoon = girl.planets.find(p => p.code === 'Mo');
+        const bN = Math.floor(bMoon.deg / (360 / 27)) % 27;
+        const gN = Math.floor(gMoon.deg / (360 / 27)) % 27;
+        const rajjuGroup = ['पाद','कटि','नाभि','कंठ','शिर'];
+        const bRajju = rajjuGroup[bN % 5], gRajju = rajjuGroup[gN % 5];
+        const rajjuOk = bRajju !== gRajju;
+        const vedhaOk = ((bN + gN) % 13) !== 0;
+        const streeDist = (bN - gN + 27) % 27;
+        const streeOk = streeDist >= 13;
+        const bDasha = boy.dashas.find(d => d.current) || boy.dashas[0];
+        const gDasha = girl.dashas.find(d => d.current) || girl.dashas[0];
+        const dashaSandhiOk = Math.abs(bDasha.to - gDasha.to) > 1;
+        const bVen = boy.planets.find(p => p.code === 'Ve');
+        const gJup = girl.planets.find(p => p.code === 'Ju');
+        const b7Sign = RASHIS[(boy.lagnaSign + 6) % 12].hi;
+        const g7Sign = RASHIS[(girl.lagnaSign + 6) % 12].hi;
+
+        const items = [
+          { t: 'रज्जु कूट (Rajju)', ok: rajjuOk, v: rajjuOk ? `शुभ (${bRajju} / ${gRajju})` : `सावधानी (${bRajju} समान)` },
+          { t: 'वेध कूट (Vedha)', ok: vedhaOk, v: vedhaOk ? 'वेध दोष नहीं (शुभ)' : 'वेध दोष — उपाय करें' },
+          { t: 'स्त्री दीर्घ (Stree Deergha)', ok: streeOk, v: streeOk ? `उत्तम (${streeDist} नक्षत्र अंतर)` : `मध्यम (${streeDist} नक्षत्र अंतर)` },
+          { t: 'सप्तम भाव (7th House)', ok: true, v: `वर: ${b7Sign} • वधू: ${g7Sign}` },
+          { t: 'दशा संधि जांच (Dasha Sandhi)', ok: dashaSandhiOk, v: dashaSandhiOk ? 'शुभ (कोई संधि दोष नहीं)' : 'समान दशा परिवर्तन — सलाह लें' },
+          { t: 'शुक्र व गुरु बल', ok: true, v: `वर शुक्र: ${bVen.house}वाँ • वधू गुरु: ${gJup.house}वाँ` }
+        ];
+        extEl.innerHTML = items.map(it => `
+          <div class="rounded-xl border p-2.5 ${it.ok ? 'bg-white border-amber-200 text-indigo-950' : 'bg-rose-50 border-rose-200 text-rose-900'}">
+            <div class="text-[10px] font-bold uppercase text-amber-800">${it.t}</div>
+            <div class="font-extrabold mt-0.5">${it.v}</div>
+          </div>
+        `).join('');
+      }
+    }
+
+    document.getElementById('milanForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      renderMilan();
+      showToast('विवाह कुंडली मिलान रिपोर्ट तैयार है!', '💍');
+    });
+
+    document.getElementById('shareMilanToChatBtn').addEventListener('click', () => {
+      if (!lastMilanResult) renderMilan();
+      const r = lastMilanResult;
+      const room = getActiveRoom();
+      if (!r || !room) return;
+      room.messages.push({
+        sender: 'founder',
+        name: 'फाउंडर (आप)',
+        text: `💍 विवाह कुंडली मिलान रिपोर्ट: ${r.boy.name} (${r.boy.rashiName}) और ${r.girl.name} (${r.girl.rashiName}) के कुल ${r.total}/36 गुण मिले हैं। मांगलिक: वर (${r.boy.isManglik ? 'हाँ' : 'नहीं'}), वधू (${r.girl.isManglik ? 'हाँ' : 'नहीं'})। कृपया आगे का मार्गदर्शन दें।`,
+        time: getNowTime()
+      });
+      saveToStorage();
+      switchTab('chat');
+      showToast('गुण मिलान रिपोर्ट चैट रूम में भेज दी गई!', '✅');
+    });
+
+
+    // ==================== DAILY HOROSCOPE (12 RASHIS) & WALLET ====================
+    let selectedRashiIdx = 0;
+    const RASHI_ICONS = ['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'];
+    const RASHI_COLORS = ['लाल','सफेद','हरा','चांदी / सफेद','सुनहरा','हरा','गुलाबी / सफेद','गहरा लाल','पीला','नीला','आसमानी','केसरिया'];
+    const HORO_TEXTS = [
+      'आज नई शुरुआत और महत्वपूर्ण निर्णय लेने के लिए आत्मविश्वास अच्छा रहेगा। कार्यस्थल पर सहयोग मिलेगा।',
+      'आर्थिक मामलों में स्थिरता बनी रहेगी। परिवार के साथ अच्छा समय बिताने का अवसर मिलेगा।',
+      'संवाद और नए संपर्क से लाभ के योग हैं। यात्रा या मीटिंग सफल रह सकती है।',
+      'भावनात्मक संतुलन बनाए रखें। घर-परिवार से जुड़े कार्य पूर्ण होने से मन प्रसन्न होगा।',
+      'नेतृत्व क्षमता की सराहना होगी। रुके हुए कार्यों में गति आ सकती है।',
+      'मेहनत और बारीकी से किया गया काम आज आपको खास पहचान दिला सकता है।',
+      'रिश्तों और साझेदारी में मधुरता रहेगी। रचनात्मक कार्यों में रुचि बढ़ेगी।',
+      'धैर्य और शांत मन से काम लें। किसी पुराने अनुभव से आज बड़ा लाभ मिलेगा।',
+      'भाग्य का साथ मिल सकता है। नई शिक्षा, योजना या धार्मिक कार्य में रुचि रहेगी।',
+      'अनुशासन और समय प्रबंधन से लक्ष्य हासिल होंगे। वरिष्ठों से सम्मान मिलेगा।',
+      'नए विचार और तकनीकी कार्यों में सफलता मिलेगी। मित्रों का सहयोग लाभ देगा।',
+      'अंतर्मन की सुनें और सकारात्मक सोच रखें। कला, सेवा या आध्यात्मिक कार्यों से शांति मिलेगी।'
+    ];
+
+    function renderHoroscope() {
+      const grid = document.getElementById('rashiChipGrid');
+      if (!grid) return;
+      grid.innerHTML = RASHIS.map((r, i) => `
+        <button data-rashi-idx="${i}" class="p-2.5 rounded-xl border text-center transition ${i === selectedRashiIdx ? 'bg-indigo-900 text-white border-indigo-900 shadow-md' : 'bg-white text-indigo-950 border-amber-200 hover:bg-amber-50'}">
+          <div class="text-xl leading-none">${RASHI_ICONS[i]}</div>
+          <div class="text-xs font-extrabold mt-1">${r.hi}</div>
+          <div class="text-[9px] opacity-75">${r.en}</div>
+        </button>
+      `).join('');
+
+      grid.querySelectorAll('[data-rashi-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedRashiIdx = parseInt(btn.getAttribute('data-rashi-idx'), 10);
+          renderHoroscope();
+        });
+      });
+
+      const r = RASHIS[selectedRashiIdx];
+      const seed = (selectedRashiIdx * 7 + 13) % 10;
+      const lovePct = 68 + (seed * 3) % 30;
+      const careerPct = 70 + ((seed + 2) * 3) % 28;
+      const healthPct = 72 + ((seed + 4) * 3) % 25;
+      const luckyNum = ((selectedRashiIdx * 3 + 5) % 9) + 1;
+
+      document.getElementById('horoscopeDetailCard').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 mb-4 border-b border-amber-100">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center text-2xl">${RASHI_ICONS[selectedRashiIdx]}</div>
+            <div>
+              <h3 class="text-lg font-extrabold text-indigo-950">${r.hi} राशि (${r.en}) — आज का राशिफल</h3>
+              <p class="text-xs text-slate-500">स्वामी ग्रह: ${r.lord}</p>
+            </div>
+          </div>
+          <div class="flex gap-2 text-xs">
+            <span class="px-3 py-1 rounded-full bg-amber-50 border border-amber-200 font-bold text-amber-900">शुभ अंक: ${luckyNum}</span>
+            <span class="px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 font-bold text-indigo-900">शुभ रंग: ${RASHI_COLORS[selectedRashiIdx]}</span>
+          </div>
+        </div>
+        <p class="text-sm text-slate-700 leading-relaxed mb-5">${HORO_TEXTS[selectedRashiIdx]}</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div class="rounded-xl bg-rose-50 border border-rose-200 p-3">
+            <div class="flex justify-between font-bold text-rose-900 mb-1"><span>❤️ प्रेम / परिवार</span><span>${lovePct}%</span></div>
+            <div class="w-full h-2 bg-rose-200 rounded-full overflow-hidden"><div class="h-full bg-rose-500" style="width:${lovePct}%"></div></div>
+          </div>
+          <div class="rounded-xl bg-indigo-50 border border-indigo-200 p-3">
+            <div class="flex justify-between font-bold text-indigo-900 mb-1"><span>💼 करियर / धन</span><span>${careerPct}%</span></div>
+            <div class="w-full h-2 bg-indigo-200 rounded-full overflow-hidden"><div class="h-full bg-indigo-600" style="width:${careerPct}%"></div></div>
+          </div>
+          <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3">
+            <div class="flex justify-between font-bold text-emerald-900 mb-1"><span>💪 स्वास्थ्य / ऊर्जा</span><span>${healthPct}%</span></div>
+            <div class="w-full h-2 bg-emerald-200 rounded-full overflow-hidden"><div class="h-full bg-emerald-500" style="width:${healthPct}%"></div></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateWalletUI() {
+      const h = document.getElementById('headerWalletBalance');
+      const m = document.getElementById('modalWalletBalance');
+      if (h) h.textContent = `₹${state.clientWallet}`;
+      if (m) m.textContent = `₹${state.clientWallet}`;
+    }
+
+    const walletModal = document.getElementById('walletModal');
+    document.getElementById('openWalletModalBtn').addEventListener('click', () => {
+      updateWalletUI();
+      walletModal.classList.remove('hidden');
+      walletModal.classList.add('flex');
+    });
+    document.getElementById('closeWalletModal').addEventListener('click', () => {
+      walletModal.classList.add('hidden');
+      walletModal.classList.remove('flex');
+    });
+    document.querySelectorAll('.recharge-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const amt = parseInt(btn.getAttribute('data-recharge'), 10);
+        const bonus = amt === 1000 ? 250 : amt === 500 ? 100 : amt === 250 ? 50 : 20;
+        state.clientWallet += (amt + bonus);
+        saveToStorage();
+        updateWalletUI();
+        walletModal.classList.add('hidden');
+        walletModal.classList.remove('flex');
+        showToast(`₹${amt} + ₹${bonus} बोनस वॉलेट में जुड़ गए!`, '💰');
+      });
+    });
+
+
+    // ==================== 100+ INDIAN CITIES (ALL STATES & MAJOR DISTRICTS) ====================
+    const INDIAN_CITIES = [
+      // Haryana
+      [29.5349, 75.0289, 'Sirsa, Haryana (सिरसा)'],
+      [29.1492, 75.7217, 'Hisar, Haryana (हिसार)'],
+      [28.8955, 76.6066, 'Rohtak, Haryana (रोहतक)'],
+      [28.4595, 77.0266, 'Gurugram, Haryana (गुरुग्राम)'],
+      [28.4089, 77.3178, 'Faridabad, Haryana (फरीदाबाद)'],
+      [29.3909, 76.9635, 'Panipat, Haryana (पानीपत)'],
+      [29.6857, 76.9905, 'Karnal, Haryana (करनाल)'],
+      [30.3782, 76.7767, 'Ambala, Haryana (अंबाला)'],
+      [28.7975, 76.1322, 'Bhiwani, Haryana (भिवानी)'],
+      [28.9931, 77.0151, 'Sonipat, Haryana (सोनीपत)'],
+      [28.1920, 76.6191, 'Rewari, Haryana (रेवाड़ी)'],
+      [29.3160, 76.3150, 'Jind, Haryana (जींद)'],
+      [29.9695, 76.8783, 'Kurukshetra, Haryana (कुरुक्षेत्र)'],
+      [29.8015, 76.3996, 'Kaithal, Haryana (कैथल)'],
+      [30.1290, 77.2674, 'Yamunanagar, Haryana (यमुनानगर)'],
+      [30.6942, 76.8606, 'Panchkula, Haryana (पंचकूला)'],
+      [29.5133, 75.4510, 'Fatehabad, Haryana (फतेहाबाद)'],
+      [28.2738, 76.7989, 'Jhajjar, Haryana (झज्जर)'],
+      [28.0468, 76.1066, 'Mahendragarh, Haryana (महेंद्रगढ़)'],
+      [28.1449, 77.3260, 'Palwal, Haryana (पलवल)'],
+      [28.1059, 77.0017, 'Nuh, Haryana (नूंह)'],
+      [29.6010, 74.7030, 'Dabwali, Haryana (डबवाली)'],
+      [29.7130, 75.8990, 'Tohana, Haryana (टोहाना)'],
+      // Delhi NCR & Chandigarh
+      [28.6139, 77.2090, 'New Delhi (नई दिल्ली)'],
+      [28.5355, 77.3910, 'Noida, UP (नोएडा)'],
+      [28.6692, 77.4538, 'Ghaziabad, UP (गाजियाबाद)'],
+      [30.7333, 76.7794, 'Chandigarh (चंडीगढ़)'],
+      // Punjab
+      [30.9010, 75.8573, 'Ludhiana, Punjab (लुधियाना)'],
+      [31.6340, 74.8723, 'Amritsar, Punjab (अमृतसर)'],
+      [31.3260, 75.5762, 'Jalandhar, Punjab (जालंधर)'],
+      [30.3398, 76.3869, 'Patiala, Punjab (पटियाला)'],
+      [30.2110, 74.9455, 'Bathinda, Punjab (बठिंडा)'],
+      [30.7046, 76.7179, 'Mohali, Punjab (मोहाली)'],
+      [31.5143, 75.9115, 'Hoshiarpur, Punjab (होशियारपुर)'],
+      [32.2748, 75.6527, 'Pathankot, Punjab (पठानकोट)'],
+      [30.8165, 75.1717, 'Moga, Punjab (मोगा)'],
+      [30.1453, 74.1993, 'Abohar, Punjab (अबोहर)'],
+      [30.9293, 74.6140, 'Firozpur, Punjab (फिरोजपुर)'],
+      [30.2458, 75.8421, 'Sangrur, Punjab (संगरूर)'],
+      [30.0890, 75.5340, 'Mansa, Punjab (मानसा)'],
+      [30.4648, 74.5162, 'Muktsar, Punjab (मुक्तसर)'],
+      // Rajasthan
+      [26.9124, 75.7873, 'Jaipur, Rajasthan (जयपुर)'],
+      [26.2389, 73.0243, 'Jodhpur, Rajasthan (जोधपुर)'],
+      [24.5854, 73.7125, 'Udaipur, Rajasthan (उदयपुर)'],
+      [25.2138, 75.8648, 'Kota, Rajasthan (कोटा)'],
+      [26.4499, 74.6399, 'Ajmer, Rajasthan (अजमेर)'],
+      [28.0229, 73.3119, 'Bikaner, Rajasthan (बीकानेर)'],
+      [27.5530, 76.6346, 'Alwar, Rajasthan (अलवर)'],
+      [29.9038, 73.8772, 'Sri Ganganagar, Rajasthan (श्रीगंगानगर)'],
+      [29.5815, 74.3294, 'Hanumangarh, Rajasthan (हनुमानगढ़)'],
+      [27.6094, 75.1399, 'Sikar, Rajasthan (सीकर)'],
+      [28.1289, 75.3995, 'Jhunjhunu, Rajasthan (झुंझुनू)'],
+      [28.2920, 74.9629, 'Churu, Rajasthan (चूरू)'],
+      [25.3407, 74.6313, 'Bhilwara, Rajasthan (भीलवाड़ा)'],
+      [27.2152, 77.5030, 'Bharatpur, Rajasthan (भरतपुर)'],
+      [26.9157, 70.9083, 'Jaisalmer, Rajasthan (जैसलमेर)'],
+      // Uttar Pradesh
+      [26.8467, 80.9462, 'Lucknow, UP (लखनऊ)'],
+      [25.3176, 82.9739, 'Varanasi, UP (वाराणसी)'],
+      [26.4499, 80.3319, 'Kanpur, UP (कानपुर)'],
+      [27.1767, 78.0081, 'Agra, UP (आगरा)'],
+      [25.4358, 81.8463, 'Prayagraj, UP (प्रयागराज)'],
+      [26.7922, 82.1998, 'Ayodhya, UP (अयोध्या)'],
+      [27.4924, 77.6737, 'Mathura, UP (मथुरा)'],
+      [28.9845, 77.7064, 'Meerut, UP (मेरठ)'],
+      [28.3670, 79.4304, 'Bareilly, UP (बरेली)'],
+      [27.8974, 78.0880, 'Aligarh, UP (अलीगढ़)'],
+      [26.7606, 83.3732, 'Gorakhpur, UP (गोरखपुर)'],
+      [28.8386, 78.7733, 'Moradabad, UP (मुरादाबाद)'],
+      [29.9680, 77.5552, 'Saharanpur, UP (सहारनपुर)'],
+      [25.4484, 78.5685, 'Jhansi, UP (झांसी)'],
+      [29.4727, 77.7085, 'Muzaffarnagar, UP (मुजफ्फरनगर)'],
+      // Uttarakhand, HP & J&K
+      [30.3165, 78.0322, 'Dehradun, Uttarakhand (देहरादून)'],
+      [29.9457, 78.1642, 'Haridwar, Uttarakhand (हरिद्वार)'],
+      [30.0869, 78.2676, 'Rishikesh, Uttarakhand (ऋषिकेश)'],
+      [29.2183, 79.5130, 'Haldwani, Uttarakhand (हल्द्वानी)'],
+      [31.1048, 77.1734, 'Shimla, HP (शिमला)'],
+      [32.2190, 76.3234, 'Dharamshala, HP (धर्मशाला)'],
+      [32.7266, 74.8570, 'Jammu, J&K (जम्मू)'],
+      [34.0837, 74.7973, 'Srinagar, J&K (श्रीनगर)'],
+      // Madhya Pradesh & Chhattisgarh
+      [23.2599, 77.4126, 'Bhopal, MP (भोपाल)'],
+      [22.7196, 75.8577, 'Indore, MP (इंदौर)'],
+      [23.1765, 75.7885, 'Ujjain, MP (उज्जैन)'],
+      [26.2183, 78.1828, 'Gwalior, MP (ग्वालियर)'],
+      [23.1815, 79.9864, 'Jabalpur, MP (जबलपुर)'],
+      [24.5362, 81.3037, 'Rewa, MP (रीवा)'],
+      [21.2514, 81.6296, 'Raipur, Chhattisgarh (रायपुर)'],
+      [22.0797, 82.1409, 'Bilaspur, Chhattisgarh (बिलासपुर)'],
+      // Gujarat & Maharashtra
+      [23.0225, 72.5714, 'Ahmedabad, Gujarat (अहमदाबाद)'],
+      [21.1702, 72.8311, 'Surat, Gujarat (सूरत)'],
+      [22.3072, 73.1812, 'Vadodara, Gujarat (वड़ोदरा)'],
+      [22.3039, 70.8022, 'Rajkot, Gujarat (राजकोट)'],
+      [20.8880, 70.4012, 'Somnath, Gujarat (सोमनाथ)'],
+      [22.2442, 68.9685, 'Dwarka, Gujarat (द्वारका)'],
+      [19.0760, 72.8777, 'Mumbai, Maharashtra (मुंबई)'],
+      [18.5204, 73.8567, 'Pune, Maharashtra (पुणे)'],
+      [21.1458, 79.0882, 'Nagpur, Maharashtra (नागपुर)'],
+      [19.9975, 73.7898, 'Nashik, Maharashtra (नासिक)'],
+      [19.8762, 75.3433, 'Chh. Sambhajinagar, Maharashtra'],
+      [15.4909, 73.8278, 'Panaji, Goa (पणजी)'],
+      // Bihar, Jharkhand, West Bengal, Odisha, Assam
+      [25.5941, 85.1376, 'Patna, Bihar (पटना)'],
+      [24.7914, 85.0002, 'Gaya, Bihar (गया)'],
+      [26.1209, 85.3647, 'Muzaffarpur, Bihar (मुजफ्फरपुर)'],
+      [25.2425, 86.9842, 'Bhagalpur, Bihar (भागलपुर)'],
+      [23.3441, 85.3096, 'Ranchi, Jharkhand (रांची)'],
+      [22.8046, 86.2029, 'Jamshedpur, Jharkhand (जमशेदपुर)'],
+      [23.7957, 86.4304, 'Dhanbad, Jharkhand (धनबाद)'],
+      [22.5726, 88.3639, 'Kolkata, WB (कोलकाता)'],
+      [26.7271, 88.3953, 'Siliguri, WB (सिलीगुड़ी)'],
+      [20.2961, 85.8245, 'Bhubaneswar, Odisha (भुवनेश्वर)'],
+      [19.8135, 85.8312, 'Puri, Odisha (पुरी)'],
+      [26.1445, 91.7362, 'Guwahati, Assam (गुवाहाटी)'],
+      // South India
+      [12.9716, 77.5946, 'Bengaluru, Karnataka (बेंगलुरु)'],
+      [12.2958, 76.6394, 'Mysuru, Karnataka (मैसूरु)'],
+      [17.3850, 78.4867, 'Hyderabad, Telangana (हैदराबाद)'],
+      [17.6868, 83.2185, 'Visakhapatnam, AP (विशाखापत्तनम)'],
+      [13.6288, 79.4192, 'Tirupati, AP (तिरुपति)'],
+      [13.0827, 80.2707, 'Chennai, Tamil Nadu (चेन्नई)'],
+      [11.0168, 76.9558, 'Coimbatore, Tamil Nadu (कोयंबटूर)'],
+      [9.9252, 78.1198, 'Madurai, Tamil Nadu (मदुरै)'],
+      [9.9312, 76.2673, 'Kochi, Kerala (कोच्चि)'],
+      [8.5241, 76.9366, 'Thiruvananthapuram, Kerala'],
+      [11.2588, 75.7804, 'Kozhikode, Kerala (कोझिकोड)'],
+      [10.5276, 76.2144, 'Thrissur, Kerala (त्रिशूर)'],
+      [16.5062, 80.6480, 'Vijayawada, AP (विजयवाड़ा)'],
+      [17.9689, 79.5941, 'Warangal, Telangana (वारंगल)'],
+      [15.3647, 75.1240, 'Hubballi, Karnataka (हुबली)'],
+      [12.9141, 74.8560, 'Mangaluru, Karnataka (मंगलुरु)'],
+      [10.7905, 78.7047, 'Tiruchirappalli, Tamil Nadu'],
+      [11.6643, 78.1460, 'Salem, Tamil Nadu (सलेम)'],
+      // North-East India (All Capitals)
+      [25.5788, 91.8933, 'Shillong, Meghalaya (शिलांग)'],
+      [24.8170, 93.9368, 'Imphal, Manipur (इंफाल)'],
+      [23.8315, 91.2868, 'Agartala, Tripura (अगरतला)'],
+      [23.7271, 92.7176, 'Aizawl, Mizoram (आइजोल)'],
+      [25.6751, 94.1086, 'Kohima, Nagaland (कोहिमा)'],
+      [27.0844, 93.6053, 'Itanagar, Arunachal Pradesh'],
+      [27.3389, 88.6065, 'Gangtok, Sikkim (गंगटोक)'],
+      // Additional Major Indian Cities & UTs
+      [20.4625, 85.8830, 'Cuttack, Odisha (कटक)'],
+      [22.2604, 84.8536, 'Rourkela, Odisha (राउरकेला)'],
+      [26.1542, 85.8918, 'Darbhanga, Bihar (दरभंगा)'],
+      [25.7771, 87.4753, 'Purnia, Bihar (पूर्णिया)'],
+      [23.6693, 86.1511, 'Bokaro, Jharkhand (बोकारो)'],
+      [24.4852, 86.6948, 'Deoghar, Jharkhand (देवघर)'],
+      [21.7645, 72.1519, 'Bhavnagar, Gujarat (भावनगर)'],
+      [22.4707, 70.0577, 'Jamnagar, Gujarat (जामनगर)'],
+      [16.7050, 74.2433, 'Kolhapur, Maharashtra (कोल्हापुर)'],
+      [17.6599, 75.9064, 'Solapur, Maharashtra (सोलापुर)'],
+      [21.1938, 81.3509, 'Bhilai, Chhattisgarh (भिलाई)'],
+      [24.6005, 80.8322, 'Satna, MP (सतना)'],
+      [23.8388, 78.7378, 'Sagar, MP (सागर)'],
+      [11.9416, 79.8083, 'Puducherry (पुडुचेरी)'],
+      [11.6234, 92.7265, 'Port Blair, Andaman & Nicobar'],
+      [34.1526, 77.5771, 'Leh, Ladakh (लेह)'],
+      // International / Foreign Cities (lat, lon, label, tzOffsetHours)
+      [51.5074, -0.1278, '🌍 London, UK', 0],
+      [40.7128, -74.0060, '🌍 New York, USA', -5],
+      [34.0522, -118.2437, '🌍 Los Angeles, USA', -8],
+      [41.8781, -87.6298, '🌍 Chicago, USA', -6],
+      [37.7749, -122.4194, '🌍 San Francisco, USA', -8],
+      [29.7604, -95.3698, '🌍 Houston, USA', -6],
+      [43.6532, -79.3832, '🌍 Toronto, Canada', -5],
+      [49.2827, -123.1207, '🌍 Vancouver, Canada', -8],
+      [51.0447, -114.0719, '🌍 Calgary, Canada', -7],
+      [-33.8688, 151.2093, '🌍 Sydney, Australia', 10],
+      [-37.8136, 144.9631, '🌍 Melbourne, Australia', 10],
+      [-27.4698, 153.0251, '🌍 Brisbane, Australia', 10],
+      [-31.9505, 115.8605, '🌍 Perth, Australia', 8],
+      [-36.8485, 174.7633, '🌍 Auckland, New Zealand', 12],
+      [25.2048, 55.2708, '🌍 Dubai, UAE', 4],
+      [24.4539, 54.3773, '🌍 Abu Dhabi, UAE', 4],
+      [25.2854, 51.5310, '🌍 Doha, Qatar', 3],
+      [1.3521, 103.8198, '🌍 Singapore', 8],
+      [3.1390, 101.6869, '🌍 Kuala Lumpur, Malaysia', 8],
+      [13.7563, 100.5018, '🌍 Bangkok, Thailand', 7],
+      [35.6762, 139.6503, '🌍 Tokyo, Japan', 9],
+      [52.5200, 13.4050, '🌍 Berlin, Germany', 1],
+      [48.8566, 2.3522, '🌍 Paris, France', 1],
+      [52.3676, 4.9041, '🌍 Amsterdam, Netherlands', 1],
+      [41.9028, 12.4964, '🌍 Rome, Italy', 1],
+      [27.7172, 85.3240, '🌍 Kathmandu, Nepal', 5.75],
+      [23.8103, 90.4125, '🌍 Dhaka, Bangladesh', 6],
+      [6.9271, 79.8612, '🌍 Colombo, Sri Lanka', 5.5]
+    ];
+
+    function populateAllCitySelects() {
+      const optionsHtml = INDIAN_CITIES.map(([lat, lon, label, tz]) =>
+        `<option value="${lat},${lon},${label},${tz !== undefined ? tz : 5.5}">${label}</option>`
+      ).join('');
+      ['kCity', 'pCity', 'bCity', 'gCity'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const prev = el.value;
+        el.innerHTML = optionsHtml;
+        if (id === 'gCity') {
+          const delhiOpt = Array.from(el.options).find(o => o.value.includes('New Delhi'));
+          if (delhiOpt) el.value = delhiOpt.value;
+        } else if (prev && Array.from(el.options).some(o => o.value === prev)) {
+          el.value = prev;
+        }
+      });
+    }
+
+
+    // ==================== HINDU VRAT & FESTIVAL CALENDAR ENGINE ====================
+    const MONTHS_HI = ['जनवरी','फरवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'];
+    const EKADASHI_NAMES = {
+      0: { s: 'पुत्रदा एकादशी', k: 'षटतिला एकादशी' },
+      1: { s: 'जया एकादशी', k: 'विजया एकादशी' },
+      2: { s: 'आमलकी एकादशी', k: 'पापमोचनी एकादशी' },
+      3: { s: 'कामदा एकादशी', k: 'वरुथिनी एकादशी' },
+      4: { s: 'मोहिनी एकादशी', k: 'अपरा एकादशी' },
+      5: { s: 'निर्जला एकादशी', k: 'योगिनी एकादशी' },
+      6: { s: 'देवशयनी एकादशी', k: 'कामिका एकादशी' },
+      7: { s: 'पुत्रदा एकादशी', k: 'अजा एकादशी' },
+      8: { s: 'परिवर्तिनी एकादशी', k: 'इंदिरा एकादशी' },
+      9: { s: 'पापांकुशा एकादशी', k: 'रमा एकादशी' },
+      10: { s: 'देवउठनी एकादशी', k: 'उत्पन्ना एकादशी' },
+      11: { s: 'मोक्षदा एकादशी', k: 'सफला एकादशी' }
+    };
+    const HINDU_FESTIVALS = {
+      // 2025
+      '2025-01-14': { name: 'मकर संक्रांति / पोंगल', desc: 'सूर्य का मकर राशि में प्रवेश, उत्तरायण पर्व।' },
+      '2025-02-02': { name: 'बसंत पंचमी', desc: 'माँ सरस्वती की आराधना का पावन दिन।' },
+      '2025-02-26': { name: 'महाशिवरात्रि', desc: 'भगवान शिव और माँ पार्वती के विवाह का महापर्व।' },
+      '2025-03-14': { name: 'होली (रंगवाली)', desc: 'रंगों, प्रेम और भाईचारे का उत्सव।' },
+      '2025-03-30': { name: 'चैत्र नवरात्रि / गुड़ी पड़वा', desc: 'हिंदू नववर्ष एवं माँ दुर्गा की उपासना।' },
+      '2025-04-06': { name: 'राम नवमी', desc: 'भगवान श्रीराम का जन्मोत्सव।' },
+      '2025-04-12': { name: 'हनुमान जयंती', desc: 'संकटमोचन श्री हनुमान का प्राकट्य उत्सव।' },
+      '2025-04-30': { name: 'अक्षय तृतीया', desc: 'अबूझ शुभ मुहूर्त व दान-पुण्य का महापर्व।' },
+      '2025-07-10': { name: 'गुरु पूर्णिमा', desc: 'महर्षि वेदव्यास जयंती व गुरु वंदन।' },
+      '2025-08-09': { name: 'रक्षाबंधन', desc: 'भाई-बहन के पावन स्नेह का पर्व।' },
+      '2025-08-16': { name: 'श्रीकृष्ण जन्माष्टमी', desc: 'भगवान श्रीकृष्ण का जन्मोत्सव।' },
+      '2025-08-27': { name: 'गणेश चतुर्थी', desc: 'विघ्नहर्ता श्री गणेश का आगमन पर्व।' },
+      '2025-09-22': { name: 'शारदीय नवरात्रि प्रारंभ', desc: 'माँ शक्ति के नौ रूपों की आराधना।' },
+      '2025-10-02': { name: 'विजयादशमी (दशहरा)', desc: 'अधर्म पर धर्म की विजय का पर्व।' },
+      '2025-10-10': { name: 'करवा चौथ', desc: 'अखंड सौभाग्य का पावन व्रत।' },
+      '2025-10-18': { name: 'धनतेरस', desc: 'भगवान धन्वंतरि व माँ लक्ष्मी का पूजन।' },
+      '2025-10-20': { name: 'दीपावली (दिवाली)', desc: 'प्रकाश, समृद्धि और महालक्ष्मी पूजन का महापर्व।' },
+      '2025-10-23': { name: 'भाई दूज', desc: 'भाई-बहन के स्नेह और दीर्घायु की कामना।' },
+      '2025-10-27': { name: 'छठ पूजा', desc: 'सूर्य देव और छठी मैया की महाउपासना।' },
+      // 2026
+      '2026-01-14': { name: 'मकर संक्रांति / लोहड़ी-पोंगल', desc: 'सूर्य का उत्तरायण व दान-स्नान का पर्व।' },
+      '2026-01-23': { name: 'बसंत पंचमी', desc: 'माँ सरस्वती पूजन व विद्यारंभ का शुभ दिन।' },
+      '2026-02-15': { name: 'महाशिवरात्रि', desc: 'भगवान भोलेनाथ की रात्रि जागरण व रुद्राभिषेक।' },
+      '2026-03-03': { name: 'होलिका दहन', desc: 'बुराई पर अच्छाई की जीत का प्रतीक।' },
+      '2026-03-04': { name: 'होली (धुलेंडी)', desc: 'रंगों और उल्लास का पावन त्यौहार।' },
+      '2026-03-19': { name: 'चैत्र नवरात्रि / हिंदू नववर्ष', desc: 'विक्रम संवत नववर्ष व घटस्थापना।' },
+      '2026-03-27': { name: 'राम नवमी', desc: 'मर्यादा पुरुषोत्तम श्रीराम का जन्मोत्सव।' },
+      '2026-04-02': { name: 'हनुमान जयंती', desc: 'श्री हनुमान जी का प्राकट्य दिवस।' },
+      '2026-04-19': { name: 'अक्षय तृतीया', desc: 'शुभ कार्यों व स्वर्ण-दान का सर्वोत्तम दिन।' },
+      '2026-07-29': { name: 'गुरु पूर्णिमा', desc: 'गुरुजनों के सम्मान और आशीर्वाद का पर्व।' },
+      '2026-08-28': { name: 'रक्षाबंधन', desc: 'रक्षासूत्र और भाई-बहन के प्रेम का पर्व।' },
+      '2026-09-04': { name: 'श्रीकृष्ण जन्माष्टमी', desc: 'योगेश्वर श्रीकृष्ण का जन्मोत्सव।' },
+      '2026-09-14': { name: 'गणेश चतुर्थी', desc: 'गणपति बप्पा की स्थापना व पूजन।' },
+      '2026-10-11': { name: 'शारदीय नवरात्रि प्रारंभ', desc: 'शक्ति उपासना के नौ पावन दिन।' },
+      '2026-10-20': { name: 'विजयादशमी (दशहरा)', desc: 'श्रीराम की रावण पर विजय का पर्व।' },
+      '2026-10-29': { name: 'करवा चौथ', desc: 'सुहागिनों का निर्जला व्रत एवं चंद्रोदय पूजन।' },
+      '2026-11-06': { name: 'धनतेरस', desc: 'धन-धान्य और उत्तम स्वास्थ्य की कामना।' },
+      '2026-11-08': { name: 'दीपावली (दिवाली)', desc: 'दीपों का महापर्व व श्री गणेश-लक्ष्मी पूजन।' },
+      '2026-11-10': { name: 'गोवर्धन पूजा', desc: 'अन्नकूट एवं प्रकृति संरक्षण का पर्व।' },
+      '2026-11-11': { name: 'भाई दूज', desc: 'यम द्वितीया एवं भाई-बहन का पर्व।' },
+      '2026-11-15': { name: 'छठ पूजा', desc: 'अस्ताचलगामी व उदीयमान सूर्य को अर्घ्य।' },
+      '2026-11-24': { name: 'देव दीपावली / कार्तिक पूर्णिमा', desc: 'गंगा स्नान व दीपदान का महापर्व।' },
+      '2026-12-20': { name: 'गीता जयंती / मोक्षदा एकादशी', desc: 'श्रीमद्भगवद्गीता का प्राकट्य दिवस।' },
+      // 2027
+      '2027-01-14': { name: 'मकर संक्रांति', desc: 'सूर्य का मकर राशि में प्रवेश व दान-पुण्य।' },
+      '2027-02-11': { name: 'बसंत पंचमी', desc: 'माँ सरस्वती की पूजा का पावन दिन।' },
+      '2027-03-06': { name: 'महाशिवरात्रि', desc: 'भगवान शिव की आराधना का महापर्व।' },
+      '2027-03-22': { name: 'होली (रंगवाली)', desc: 'रंगों और खुशियों का पर्व।' },
+      '2027-04-07': { name: 'चैत्र नवरात्रि प्रारंभ', desc: 'हिंदू नववर्ष व माँ दुर्गा पूजन।' },
+      '2027-04-15': { name: 'राम नवमी', desc: 'भगवान श्रीराम का जन्मोत्सव।' },
+      '2027-05-09': { name: 'अक्षय तृतीया', desc: 'स्वयंसिद्ध शुभ मुहूर्त।' },
+      '2027-08-17': { name: 'रक्षाबंधन', desc: 'भाई-बहन के अटूट बंधन का पर्व।' },
+      '2027-08-25': { name: 'श्रीकृष्ण जन्माष्टमी', desc: 'श्रीकृष्ण जन्मोत्सव।' },
+      '2027-09-04': { name: 'गणेश चतुर्थी', desc: 'श्री गणेश जन्मोत्सव।' },
+      '2027-09-30': { name: 'शारदीय नवरात्रि प्रारंभ', desc: 'माँ दुर्गा के नौ दिवसीय पर्व की शुरुआत।' },
+      '2027-10-09': { name: 'दशहरा (विजयादशमी)', desc: 'सत्य की विजय का महापर्व।' },
+      '2027-10-29': { name: 'दीपावली (दिवाली)', desc: 'लक्ष्मी-गणेश पूजन व दीपोत्सव।' }
+    };
+
+    let calState = {
+      year: new Date().getFullYear(),
+      month: new Date().getMonth(),
+      filter: 'all',
+      selectedDateStr: new Date().toISOString().slice(0, 10)
+    };
+
+    function getDayHinduInfo(y, moZero, d) {
+      const dateStr = `${y}-${String(moZero + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      const k = calculateKundli({ name: 'Cal', gender: 'Male', dob: dateStr, tob: '06:30', lat: 28.6139, lon: 77.2090, cityName: 'New Delhi' });
+      const sunDeg = k.planets.find(p => p.code === 'Su').deg;
+      const moonDeg = k.planets.find(p => p.code === 'Mo').deg;
+      const diff = normDeg(moonDeg - sunDeg);
+      const tithiNum = Math.floor(diff / 12) + 1; // 1..30
+      const isShukla = tithiNum <= 15;
+      const paksha = isShukla ? 'शुक्ल पक्ष' : 'कृष्ण पक्ष';
+      const tIdx = (tithiNum - 1) % 15;
+      let tithiShort = TITHIS[tIdx];
+      if (tithiNum === 15) tithiShort = 'पूर्णिमा';
+      if (tithiNum === 30) tithiShort = 'अमावस्या';
+
+      const tags = [];
+      const vrats = [];
+      if (tIdx === 10) {
+        const eName = EKADASHI_NAMES[moZero] ? (isShukla ? EKADASHI_NAMES[moZero].s : EKADASHI_NAMES[moZero].k) : 'एकादशी (ग्यारस)';
+        tags.push('ekadashi');
+        vrats.push({ label: `🙏 ${eName} (ग्यारस)`, cls: 'bg-amber-100 text-amber-900 border-amber-300', desc: 'भगवान श्रीहरि विष्णु को समर्पित एकादशी व्रत।' });
+      }
+      if (tithiNum === 15) {
+        tags.push('purnima');
+        vrats.push({ label: '🌕 पूर्णिमा व्रत', cls: 'bg-yellow-100 text-yellow-900 border-yellow-400', desc: 'सत्यनारायण कथा, पवित्र स्नान व दान का पावन दिन।' });
+      }
+      if (tithiNum === 30) {
+        tags.push('amavasya');
+        vrats.push({ label: '🌑 अमावस्या', cls: 'bg-slate-800 text-white border-slate-700', desc: 'पितृ तर्पण, दान-पुण्य और ध्यान के लिए विशेष तिथि।' });
+      }
+      if (tIdx === 12) {
+        vrats.push({ label: '🔱 प्रदोष व्रत', cls: 'bg-purple-100 text-purple-900 border-purple-200', desc: 'त्रयोदशी तिथि पर भगवान शिव की प्रदोष काल पूजा।' });
+      }
+      if (tIdx === 3) {
+        vrats.push({ label: isShukla ? '🐘 विनायक चतुर्थी' : '🐘 संकष्टी चतुर्थी', cls: 'bg-orange-100 text-orange-900 border-orange-200', desc: 'श्री गणेश जी को समर्पित चतुर्थी व्रत।' });
+      }
+      if (!isShukla && tIdx === 13) {
+        vrats.push({ label: '🕉️ मासिक शिवरात्रि', cls: 'bg-indigo-100 text-indigo-900 border-indigo-200', desc: 'कृष्ण चतुर्दशी को शिव आराधना का व्रत।' });
+      }
+      const fest = HINDU_FESTIVALS[dateStr];
+      if (fest) {
+        tags.push('festival');
+        vrats.unshift({ label: `🪔 ${fest.name}`, cls: 'bg-rose-100 text-rose-900 border-rose-300', desc: fest.desc });
+      }
+      return { dateStr, y, moZero, d, paksha, tithiShort, nakshatra: k.nakshatra, rashi: k.rashiName, tags, vrats, fest };
+    }
+
+    function renderHinduCalendar() {
+      const { year, month, filter, selectedDateStr } = calState;
+      const lbl = document.getElementById('calMonthLabel');
+      if (!lbl) return;
+      lbl.textContent = `${MONTHS_HI[month]} ${year}`;
+
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const todayStr = new Date().toISOString().slice(0, 10);
+
+      let gridHtml = '';
+      for (let i = 0; i < firstDay; i++) {
+        gridHtml += `<div class="h-20 sm:h-24 rounded-xl bg-slate-50/50 border border-slate-100"></div>`;
+      }
+
+      const monthEvents = [];
+      let selectedInfo = null;
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const info = getDayHinduInfo(year, month, d);
+        if (info.dateStr === selectedDateStr) selectedInfo = info;
+        if (info.vrats.length) monthEvents.push(info);
+
+        const matchesFilter = filter === 'all' || info.tags.includes(filter);
+        const isToday = info.dateStr === todayStr;
+        const isSelected = info.dateStr === selectedDateStr;
+
+        const dots = [
+          info.tags.includes('festival') ? '<span class="w-2 h-2 rounded-full bg-rose-500"></span>' : '',
+          info.tags.includes('ekadashi') ? '<span class="w-2 h-2 rounded-full bg-amber-500"></span>' : '',
+          info.tags.includes('purnima') ? '<span class="w-2 h-2 rounded-full bg-yellow-400 border border-yellow-600"></span>' : '',
+          info.tags.includes('amavasya') ? '<span class="w-2 h-2 rounded-full bg-slate-800"></span>' : '',
+          (!info.tags.length && info.vrats.length) ? '<span class="w-2 h-2 rounded-full bg-purple-500"></span>' : ''
+        ].join('');
+
+        const badgeText = info.fest ? info.fest.name : (info.vrats[0] ? info.vrats[0].label.replace(/^[^ ]+ /, '') : '');
+
+        gridHtml += `
+          <button data-cal-date="${info.dateStr}" class="h-20 sm:h-24 p-1.5 rounded-xl border text-left flex flex-col justify-between transition overflow-hidden ${
+            isSelected ? 'border-indigo-900 bg-amber-50 ring-2 ring-amber-400' :
+            isToday ? 'border-amber-500 bg-amber-50/60' : 'border-amber-100 bg-white hover:border-amber-300'
+          } ${matchesFilter ? '' : 'opacity-30'}">
+            <div class="flex items-center justify-between w-full">
+              <span class="text-xs sm:text-sm font-extrabold ${isToday ? 'text-amber-700' : 'text-indigo-950'}">${d}</span>
+              <span class="flex items-center gap-0.5">${dots}</span>
+            </div>
+            <div class="text-[9px] text-slate-500 truncate w-full">${info.tithiShort}</div>
+            ${badgeText ? `<div class="text-[9px] font-bold truncate w-full px-1 py-0.5 rounded ${info.fest ? 'bg-rose-100 text-rose-800' : info.tags.includes('ekadashi') ? 'bg-amber-100 text-amber-900' : 'bg-indigo-50 text-indigo-900'}">${badgeText}</div>` : '<div></div>'}
+          </button>`;
+      }
+
+      const grid = document.getElementById('calGrid');
+      grid.innerHTML = gridHtml;
+      grid.querySelectorAll('[data-cal-date]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          calState.selectedDateStr = btn.getAttribute('data-cal-date');
+          renderHinduCalendar();
+        });
+      });
+
+      if (!selectedInfo) selectedInfo = getDayHinduInfo(year, month, 1);
+      document.getElementById('calSelDate').textContent = `${selectedInfo.d} ${MONTHS_HI[selectedInfo.moZero]} ${selectedInfo.y} (${DAYS_HI[new Date(selectedInfo.dateStr + 'T12:00:00').getDay()]})`;
+      document.getElementById('calSelDetails').innerHTML = `
+        <div><strong>तिथि:</strong> ${selectedInfo.paksha}, ${selectedInfo.tithiShort}</div>
+        <div><strong>नक्षत्र:</strong> ${selectedInfo.nakshatra} • <strong>चंद्र राशि:</strong> ${selectedInfo.rashi}</div>
+        <div class="pt-1.5 space-y-1.5">
+          ${selectedInfo.vrats.length ? selectedInfo.vrats.map(v => `
+            <div class="p-2 rounded-lg border ${v.cls}">
+              <div class="font-extrabold">${v.label}</div>
+              <div class="text-[11px] opacity-90 mt-0.5">${v.desc}</div>
+            </div>`).join('') : '<div class="text-slate-500 italic">इस दिन कोई प्रमुख विशेष व्रत/त्यौहार नहीं है।</div>'}
+        </div>`;
+
+      const evList = document.getElementById('calMonthEventsList');
+      const filteredEvents = filter === 'all' ? monthEvents : monthEvents.filter(e => e.tags.includes(filter));
+      evList.innerHTML = filteredEvents.length ? filteredEvents.map(ev => `
+        <div data-cal-jump="${ev.dateStr}" class="p-2.5 rounded-xl border border-amber-100 bg-white hover:bg-amber-50/50 cursor-pointer transition">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-indigo-950">${ev.d} ${MONTHS_HI[ev.moZero]}</span>
+            <span class="text-[10px] text-slate-500">${ev.paksha} ${ev.tithiShort}</span>
+          </div>
+          <div class="flex flex-wrap gap-1 mt-1">
+            ${ev.vrats.map(v => `<span class="px-2 py-0.5 rounded-md border text-[10px] font-bold ${v.cls}">${v.label}</span>`).join('')}
+          </div>
+        </div>`).join('') : '<p class="text-slate-400 text-center py-4">इस फ़िल्टर में कोई व्रत/त्यौहार नहीं मिला।</p>';
+
+      evList.querySelectorAll('[data-cal-jump]').forEach(el => {
+        el.addEventListener('click', () => {
+          calState.selectedDateStr = el.getAttribute('data-cal-jump');
+          renderHinduCalendar();
+        });
+      });
+      safeIcons();
+    }
+
+    document.getElementById('calPrevMonth').addEventListener('click', () => {
+      calState.month -= 1;
+      if (calState.month < 0) { calState.month = 11; calState.year -= 1; }
+      renderHinduCalendar();
+    });
+    document.getElementById('calNextMonth').addEventListener('click', () => {
+      calState.month += 1;
+      if (calState.month > 11) { calState.month = 0; calState.year += 1; }
+      renderHinduCalendar();
+    });
+    document.getElementById('calTodayMonth').addEventListener('click', () => {
+      const now = new Date();
+      calState.year = now.getFullYear();
+      calState.month = now.getMonth();
+      calState.selectedDateStr = now.toISOString().slice(0, 10);
+      renderHinduCalendar();
+    });
+    document.querySelectorAll('.cal-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        calState.filter = btn.getAttribute('data-cal-filter');
+        document.querySelectorAll('.cal-filter-btn').forEach(b => {
+          b.className = 'cal-filter-btn px-3 py-1.5 rounded-full font-bold bg-white border border-amber-300 text-amber-900 hover:bg-amber-50';
+        });
+        btn.className = 'cal-filter-btn px-3 py-1.5 rounded-full font-bold bg-indigo-900 text-white';
+        renderHinduCalendar();
+      });
+    });
+    document.getElementById('calOpenPanchangBtn').addEventListener('click', () => {
+      document.getElementById('pDate').value = calState.selectedDateStr;
+      switchTab('panchang');
+    });
+
+    // Register PWA Service Worker (works on HTTPS / Netlify / GitHub Pages)
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    // ==================== INIT ====================
+    function init() {
+      populateAllCitySelects();
+      loadFromStorage();
+      if (!state.savedKundlis.length) {
+        const seed = calculateKundli({
+          id: 'K-SEED-1',
+          name: 'राहुल शर्मा',
+          gender: 'Male',
+          dob: '1998-08-15',
+          tob: '06:30',
+          lat: 29.5349,
+          lon: 75.0289,
+          cityName: 'Sirsa (Haryana)'
+        });
+        state.savedKundlis.push(seed);
+      }
+      state.activeKundliId = state.savedKundlis[0].id;
+      renderSavedKundlis();
+      renderKundliView(state.savedKundlis[0]);
+      renderAstrologers();
+      renderChat();
+      renderFounderPanel();
+      renderPanchang();
+      renderHoroscope();
+      updateWalletUI();
+      renderMilan();
+      renderAiTools();
+      updateAiAutoReplyBtn();
+      updateSessionMeter();
+      safeIcons();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => { try { init(); } catch (e) { console.error(e); } });
+    } else {
+      try { init(); } catch (e) { console.error(e); }
+    }
+  </script>
+</body>
+</html>
