@@ -282,5 +282,5 @@ if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", injectAuthUI);
 } else {
   injectAuthUI();
-  openmodal();
+  
 }
