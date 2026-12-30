@@ -10,14 +10,14 @@ import {
   signOut
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 // Import the functions you need from the SDKs you need
-import { getAnalytics } from "firebase/analytics";
+
 // TODO: Add SDKs for Firebase products that you want to use
 // https://firebase.google.com/docs/web/setup#available-libraries
 
 // Your web app's Firebase configuration
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  AQ.Ab8RN6LV64Zc8N40E8MRFwRrJqI7p9-Apq_B6r_qM3QPvE4l7g
+  apikey: "AQ.Ab8RN6LV64Zc8N40E8MRFwRrJqI7p9-Apq_B6r_qM3QPvE4l7g",
   authDomain: "the-vedora.firebaseapp.com",
   projectId: "the-vedora",
   storageBucket: "the-vedora.firebasestorage.app",
