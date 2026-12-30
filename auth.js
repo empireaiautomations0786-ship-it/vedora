@@ -1,12 +1,3 @@
-// ============================================================
-// JyotishSetu — Auto-Popup Firebase Authentication (auth.js)
-// ============================================================
-// 1. Is file mein niche apna firebaseConfig paste karein.
-// 2. Is file ko GitHub par 'auth.js' naam se upload karein.
-// 3. Apni index.html mein </body> se theek pehle ye 1 line jodein:
-//    <script type="module" src="auth.js"></script>
-// ============================================================
-
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {
   getAuth,
