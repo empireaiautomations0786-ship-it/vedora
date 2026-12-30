@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google और अन्य सर्च इंजन को इस पेज को इंडेक्स करने से रोकता है -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Panel | The Vedora</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --accent: #f59e0b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; }
+    header {
+      background: var(--card);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #334155;
+    }
+    .logo { font-size: 1.3rem; font-weight: 700; color: var(--accent); text-decoration: none; }
+    .btn {
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    main { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+    .card {
+      background: var(--card);
+      padding: 1.5rem;
+      border-radius: 12px;
+      border: 1px solid #334155;
+    }
+    h1 { margin-bottom: 0.5rem; color: var(--accent); }
+    p { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <!-- Admin content stays hidden until auth.js verifies Admin email -->
+  <div id="admin-panel-section" style="display:none;">
+    <header>
+      <a href="index.html" class="logo">The Vedora — Admin Panel</a>
+      <div>
+        <span id="user-email-display" style="margin-right:1rem; font-size:0.9rem; color:#94a3b8;"></span>
+        <button class="btn" onclick="logoutUser()">Logout</button>
+      </div>
+    </header>
+    <main>
+      <div class="card">
+        <h1>स्वागत है, एडमिन!</h1>
+        <p>यह पेज सिर्फ आपके एडमिन अकाउंट के लिए खुलता है और Google पर किसी क्लाइंट को नहीं दिखता।</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Firebase Compat CDN Scripts -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script src="auth.js"></script>
+  <script>
+    // Strictly require Login AND Admin email
+    initAuthGuard(true, true);
+  </script>
+</body>
+</html>
