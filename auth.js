@@ -1,17 +1,17 @@
 // auth.js - Firebase Compat Authentication + Admin Protection
 // अपनी Firebase Console (Project Settings -> Your apps) से ये values यहाँ पेस्ट करें:
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.appspot.com",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyD6kqNUbciZwn4umJ_bGWZdVIKRacfE_OY",
+  authDomain:  "the-vedora.firebaseapp.com",
+  projectId: "the-vedora",
+  storageBucket: "the-vedora.firebasestorage.app",
+  messagingSenderId: "202716513413",
+  appId:"1:202716513413:web:45f66759db6efc453815ec",
 };
 
 // यहाँ अपनी (Admin) की असली Email ID डालें। सिर्फ यही Email Admin Panel देख पाएगा:
 const ADMIN_EMAILS = [
-  "YOUR_ADMIN_EMAIL@gmail.com"
+  "empireaiautomations0786@gmail.com"
 ];
 
 // Initialize Firebase safely
