@@ -1,5 +1,6 @@
 
-import {
+import { initializeApp } from"firebase/app";
+import { getauth } from "firebase/auth";
   getAuth,
   GoogleAuthProvider,
   signInWithPopup,
@@ -30,6 +31,8 @@ const firebaseConfig = {
   appId: "1:202716513413:web:45f66759db6efc453815ec",
   measurementId: "G-MLQYMKZ1QQ"
 };
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
