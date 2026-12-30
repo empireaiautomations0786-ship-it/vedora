@@ -30,7 +30,6 @@ const auth = getAuth(app);
 
 
 
-const auth = getAuth(app);
 const googleProvider = new GoogleAuthProvider();
 
 function showAuthToast(message, isError = false) {
