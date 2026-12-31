@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>गोचर एवं मुहूर्त | The Vedora</title>
+  <style>
+    :root { --bg:#0d0b1a; --card:#17132e; --border:#2d2554; --gold:#f5c542; --text:#f3f1fa; --muted:#b8b2cf; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:'Segoe UI', sans-serif; }
+    body { background:var(--bg); color:var(--text); line-height:1.6; }
+    header { background:#110e22; border-bottom:1px solid var(--border); padding:14px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+    .logo { color:var(--gold); font-size:1.3rem; font-weight:800; text-decoration:none; }
+    nav a { color:var(--muted); text-decoration:none; margin-left:12px; font-size:0.9rem; }
+    nav a:hover { color:var(--gold); }
+    main { max-width:980px; margin:28px auto; padding:0 16px; }
+    h1 { color:var(--gold); margin-bottom:6px; }
+    .sub { color:var(--muted); margin-bottom:22px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; margin-bottom:24px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px; }
+    .card h2 { color:var(--gold); font-size:1.1rem; margin-bottom:8px; }
+    .badge { display:inline-block; background:#2a224d; color:var(--gold); padding:3px 10px; border-radius:99px; font-size:0.78rem; margin-top:8px; }
+    select, button { padding:10px 14px; border-radius:8px; border:1px solid #3c326e; background:#110e22; color:var(--text); font-size:0.95rem; }
+    button { background:var(--gold); color:#111; border:none; font-weight:700; cursor:pointer; }
+    #muhuratOut { margin-top:14px; padding:14px; border-radius:8px; background:#231c45; border-left:3px solid var(--gold); }
+    footer { text-align:center; padding:22px; color:var(--muted); font-size:0.88rem; margin-top:36px; border-top:1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html">THE VEDORA</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="kundali.html">Kundali</a>
+      <a href="ai-astrologer-10.html">AI Astrologer 10</a>
+      <a href="prosperity-career.html">Career</a>
+      <a href="graha-shanti.html">Graha Shanti</a>
+      <a href="founder-payment.html">Payment</a>
+    </nav>
+  </header>
+  <main>
+    <h1>गोचर एवं शुभ मुहूर्त</h1>
+    <p class="sub">ग्रहों की वर्तमान स्थिति, दैनिक पंचांग और शुभ कार्य के लिए सही समय</p>
+    <div class="grid">
+      <div class="card">
+        <h2>अभिजीत मुहूर्त</h2>
+        <p>दोपहर 11:55 से 12:40 बजे तक किसी भी नए और शुभ कार्य के लिए उत्तम समय।</p>
+        <span class="badge">शुभ समय</span>
+      </div>
+      <div class="card">
+        <h2>राहुकाल (सावधानी)</h2>
+        <p>राहुकाल में नए अनुबंध, बड़ा निवेश या महत्वपूर्ण यात्रा शुरू करने से बचें।</p>
+        <span class="badge">सावधानी</span>
+      </div>
+      <div class="card">
+        <h2>बृहस्पति गोचर</h2>
+        <p>गुरु की स्थिति ज्ञान, शिक्षा, विवाह और धन वृद्धि के निर्णयों को प्रभावित करती है।</p>
+        <span class="badge">प्रमुख ग्रह</span>
+      </div>
+      <div class="card">
+        <h2>शनि गोचर</h2>
+        <p>कर्म, अनुशासन और धैर्य का फल — नियमित मेहनत और सेवा से सकारात्मक परिणाम।</p>
+        <span class="badge">कर्म भाव</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>कार्य के अनुसार शुभ मुहूर्त देखें</h2>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
+        <select id="workType">
+          <option value="business">नया व्यापार / दुकान खोलना</option>
+          <option value="vehicle">वाहन खरीदना</option>
+          <option value="home">गृह प्रवेश</option>
+          <option value="marriage">विवाह / सगाई</option>
+        </select>
+        <button onclick="checkMuhurat()">मुहूर्त देखें</button>
+      </div>
+      <div id="muhuratOut" style="display:none;"></div>
+    </div>
+  </main>
+  <footer>© 2026 The Vedora | सभी अधिकार सुरक्षित</footer>
+  <script>
+    const data = {
+      business: "शुभ दिन: बुधवार, गुरुवार और शुक्रवार। अभिजीत मुहूर्त या लाभ चौघड़िया में शुरुआत करें।",
+      vehicle: "शुभ दिन: सोमवार, बुधवार, गुरुवार और शुक्रवार। रोहिणी, हस्त या श्रवण नक्षत्र उत्तम माने जाते हैं।",
+      home: "शुभ दिन: उत्तरायण के दौरान सोमवार, बुधवार, गुरुवार और शुक्रवार। कलश पूजन के साथ प्रवेश करें।",
+      marriage: "शुभ नक्षत्र: रोहिणी, मृगशिरा, मघा, उत्तरा फाल्गुनी और हस्त। कुंडली मिलान अवश्य करें।"
+    };
+    function checkMuhurat() {
+      const val = document.getElementById('workType').value;
+      const out = document.getElementById('muhuratOut');
+      out.style.display = 'block';
+      out.textContent = data[val];
+    }
+  </script>
+</body>
+</html>
