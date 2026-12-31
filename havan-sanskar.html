@@ -1,0 +1,343 @@
+<!DOCTYPE html>  
+<html lang="en">  
+<head>  
+ <meta charset="UTF-8" />  
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />  
+ <title>Havan, Jaap & Life Sanskar — The Vedora</title>  
+ <style>  
+ :root {  
+ --bg: #0f0b1a;  
+ --surface: #18122b;  
+ --surface-2: #221a3d;  
+ --border: rgba(255, 215, 130, 0.16);  
+ --gold: #f5c86b;  
+ --gold-dim: #c99a3b;  
+ --saffron: #ff8c42;  
+ --text: #f7f3eb;  
+ --muted: #b5abc9;  
+ --ok: #3ad29f;  
+ --warn: #ffb84d;  
+ --bad: #ff6b6b;  
+ --radius: 14px;  
+ }  
+ * { box-sizing: border-box; margin: 0; padding: 0; }  
+ body {  
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;  
+ background: radial-gradient(circle at top right, #231645 0%, var(--bg) 55%);  
+ color: var(--text);  
+ min-height: 100vh;  
+ line-height: 1.5;  
+ display: flex;  
+ flex-direction: column;  
+ }  
+ header {  
+ position: sticky; top: 0; z-index: 40;  
+ background: rgba(15, 11, 26, 0.92);  
+ backdrop-filter: blur(12px);  
+ border-bottom: 1px solid var(--border);  
+ padding: 12px 20px;  
+ display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;  
+ }  
+ .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }  
+ .brand .om {  
+ width: 38px; height: 38px; border-radius: 50%;  
+ background: linear-gradient(135deg, var(--gold), var(--saffron));  
+ color: #160e28; display: grid; place-items: center; font-weight: 800; font-size: 20px;  
+ }  
+ .brand h1 { font-size: 18px; letter-spacing: 0.3px; color: var(--gold); }  
+ .brand small { display: block; font-size: 11px; color: var(--muted); }  
+ nav { display: flex; gap: 6px; flex-wrap: wrap; }  
+ nav a {  
+ background: transparent; border: 1px solid transparent; color: var(--muted);  
+ padding: 7px 12px; border-radius: 10px; text-decoration: none; font-size: 12.5px; font-weight: 600;  
+ transition: all 0.2s;  
+ }  
+ nav a:hover, nav a.active {  
+ background: var(--surface-2); color: var(--gold); border-color: var(--border);  
+ }  
+ main { max-width: 1180px; width: 100%; margin: 0 auto; padding: 24px 20px; flex: 1; }  
+ .hero {  
+ background: linear-gradient(135deg, rgba(245, 200, 107, 0.13), rgba(255, 140, 66, 0.08));  
+ border: 1px solid var(--border); border-radius: 18px; padding: 26px; margin-bottom: 22px;  
+ display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;  
+ }  
+ .hero h2 { font-size: 26px; color: var(--gold); margin: 6px 0 8px; }  
+ .hero p { color: var(--muted); max-width: 680px; font-size: 14.5px; }  
+ .badge {  
+ display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;  
+ background: rgba(245, 200, 107, 0.14); color: var(--gold); border: 1px solid rgba(245, 200, 107, 0.3);  
+ text-transform: uppercase; letter-spacing: 0.5px;  
+ }  
+ .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }  
+ .card {  
+ background: var(--surface); border: 1px solid var(--border);  
+ border-radius: var(--radius); padding: 20px;  
+ display: flex; flex-direction: column; justify-content: space-between; gap: 14px;  
+ transition: transform 0.18s ease, border-color 0.18s ease;  
+ }  
+ .card:hover { transform: translateY(-2px); border-color: rgba(245, 200, 107, 0.42); }  
+ .card h3 { color: var(--gold); font-size: 19px; margin-bottom: 4px; }  
+ .meta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 8px 0; font-size: 12.5px; color: var(--muted); }  
+ .price { font-size: 24px; font-weight: 800; color: var(--text); }  
+ .benefits { list-style: none; display: grid; gap: 6px; margin-top: 8px; font-size: 13px; color: var(--muted); }  
+ .benefits li::before { content: "✦ "; color: var(--gold); }  
+ .btn {  
+ background: linear-gradient(135deg, var(--gold), var(--saffron)); color: #160e28;  
+ border: none; border-radius: 10px; padding: 10px 16px; font-weight: 700; cursor: pointer;  
+ font-size: 13.5px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;  
+ transition: opacity 0.2s;  
+ }  
+ .btn:hover { opacity: 0.92; }  
+ .btn-ghost {  
+ background: var(--surface-2); color: var(--text); border: 1px solid var(--border);  
+ border-radius: 10px; padding: 9px 14px; font-weight: 600; cursor: pointer; font-size: 12.5px;  
+ text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;  
+ }  
+ .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }  
+ .modal-backdrop {  
+ position: fixed; inset: 0; background: rgba(6, 4, 14, 0.8); backdrop-filter: blur(6px);  
+ display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px;  
+ }  
+ .modal-backdrop.open { display: flex; }  
+ .modal {  
+ background: var(--surface); border: 1px solid var(--border); border-radius: 18px;  
+ max-width: 480px; width: 100%; padding: 22px; max-height: 92vh; overflow-y: auto;  
+ }  
+ .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }  
+ .modal-head h3 { color: var(--gold); font-size: 18px; }  
+ .close-btn { background: transparent; border: none; color: var(--muted); font-size: 22px; cursor: pointer; }  
+ label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; font-weight: 500; }  
+ input, textarea, select {  
+ width: 100%; background: #100c1e; color: var(--text);  
+ border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px;  
+ font-size: 13.5px; outline: none; font-family: inherit;  
+ }  
+ input:focus, textarea:focus, select:focus { border-color: var(--gold); }  
+ .form-row { margin-bottom: 12px; }  
+ .upi-box {  
+ background: #100c1e; border: 1px dashed rgba(245, 200, 107, 0.45);  
+ border-radius: 12px; padding: 12px; margin: 12px 0; display: flex;  
+ align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;  
+ }  
+ .upi-box code { color: var(--gold); font-size: 14px; font-weight: 700; }  
+ .toast {  
+ position: fixed; bottom: 20px; right: 20px; z-index: 200;  
+ background: var(--surface-2); color: var(--ok); border: 1px solid rgba(58, 210, 159, 0.4);  
+ padding: 10px 16px; border-radius: 12px; font-size: 13px; font-weight: 600;  
+ display: none; box-shadow: 0 10px 30px rgba(0,0,0,0.4);  
+ }  
+ .toast.show { display: block; }  
+ footer {  
+ border-top: 1px solid var(--border); text-align: center;  
+ padding: 16px; font-size: 12px; color: var(--muted); margin-top: 30px;  
+ }  
+ footer a { color: var(--gold); text-decoration: none; margin: 0 6px; }  
+ </style>  
+</head>  
+<body>  
+ <header>  
+ <a href="index.html" class="brand">  
+ <div class="om">ॐ</div>  
+ <div>  
+ <h1>The Vedora</h1>  
+ <small>Vedic Poojas &amp; Rituals</small>  
+ </div>  
+ </a>  
+ <nav>  
+ <a href="index.html">Home</a>  
+ <a href="vastu-pooja.html" class="">Vastu Pooja</a>  
+ <a href="graha-shanti.html" class="">Graha Shanti</a>  
+ <a href="prosperity-career-pooja.html" class="">Prosperity & Career</a>  
+ <a href="havan-sanskar.html" class="active">Havan & Sanskar</a>  
+ <a href="admin-panel.html">Admin Panel</a>  
+ </nav>  
+ </header>  
+  
+ <main>  
+ <section class="hero">  
+ <div>  
+ <span class="badge">ð¥ Module 4 • Sacred Ceremonies</span>  
+ <h2>Havan, Jaap & Life Sanskar</h2>  
+ <p>Sacred Vedic fire rituals, deep mantra jaap, and life-milestone sanskars performed with strict scriptural accuracy.</p>  
+ </div>  
+ <a href="index.html" class="btn-ghost">← Back to Main Website</a>  
+ </section>  
+  
+ <section class="grid" id="poojaGrid"></section>  
+ </main>  
+  
+ <div class="modal-backdrop" id="bookingModal">  
+ <div class="modal">  
+ <div class="modal-head">  
+ <h3 id="modalTitle">Book Pooja</h3>  
+ <button class="close-btn" onclick="closeModal()">&times;</button>  
+ </div>  
+ <form id="bookingForm">  
+ <div class="form-row">  
+ <label>Client Full Name</label>  
+ <input type="text" id="clientName" required placeholder="e.g. Rahul Sharma" />  
+ </div>  
+ <div class="form-row">  
+ <label>Mobile / WhatsApp Number</label>  
+ <input type="tel" id="clientPhone" required placeholder="+91 98765 43210" />  
+ </div>  
+ <div class="form-row">  
+ <label>Preferred Date</label>  
+ <input type="date" id="poojaDate" required />  
+ </div>  
+ <div class="form-row">  
+ <label>Sankalp / Gotra / Notes (Optional)</label>  
+ <textarea id="poojaNotes" rows="2" placeholder="Enter Gotra, Nakshatra, or family names for Sankalp"></textarea>  
+ </div>  
+  
+ <div class="upi-box">  
+ <div>  
+ <small style="color:var(--muted);display:block;">UPI ID (GPay / PhonePe / Paytm)</small>  
+ <code id="upiIdText">thevedora@upi</code>  
+ </div>  
+ <button type="button" class="btn-ghost" onclick="copyUpi()">Copy UPI</button>  
+ </div>  
+  
+ <div class="form-row">  
+ <label>UTR / Transaction Reference ID (after payment)</label>  
+ <input type="text" id="utrInput" placeholder="e.g. 436512345678" />  
+ </div>  
+  
+ <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">  
+ <a id="upiPayLink" href="#" class="btn" style="flex:1;">Pay via UPI App</a>  
+ <button type="submit" class="btn-ghost" style="flex:1;">Confirm Booking</button>  
+ </div>  
+ </form>  
+ </div>  
+ </div>  
+  
+ <div class="toast" id="toast"></div>  
+  
+ <footer>  
+ © 2026 The Vedora · Verified Vedic Pandits &amp; Ritual Booking<br />  
+ <a href="index.html">Home</a> ·  
+ <a href="vastu-pooja.html">Vastu Pooja</a> ·  
+ <a href="graha-shanti.html">Graha Shanti</a> ·  
+ <a href="prosperity-career-pooja.html">Prosperity &amp; Career</a> ·  
+ <a href="havan-sanskar.html">Havan &amp; Sanskar</a> ·  
+ <a href="admin-panel.html">Admin Panel</a>  
+ </footer>  
+  
+ <script>  
+ const POOJAS = [  
+ {  
+ "name": "Namkaran Sanskar",  
+ "price": 1100,  
+ "duration": "1.5 hrs",  
+ "description": "Traditional baby naming ceremony based on Janam Nakshatra and auspicious lunar syllables.",  
+ "benefits": [  
+ "Nakshatra-based auspicious name guidance",  
+ "Blessings for the newborn's health and wisdom",  
+ "Warm, family-friendly Vedic ceremony"  
+ ]  
+ },  
+ {  
+ "name": "Havan & Chandi Path",  
+ "price": 1100,  
+ "duration": "4–5 hrs",  
+ "description": "Powerful Durga Saptashati (Chandi Path) recitation with full Ahuti Havan for protection and victory.",  
+ "benefits": [  
+ "Strong spiritual protection for the household",  
+ "Clears deep negativity and prolonged stress",  
+ "Full Vedic Samagri and Havan vidhi"  
+ ]  
+ },  
+ {  
+ "name": "Maha Mrityunjaya Jaap (1.25L)",  
+ "price": 1100,  
+ "duration": "5–7 days",  
+ "description": "1,25,000 sacred chants of the Maha Mrityunjaya Mantra by multiple Vedic Pandits for longevity and healing.",  
+ "benefits": [  
+ "Supports recovery, vitality, and inner strength",  
+ "Reduces fear and severe planetary crises",  
+ "Concludes with Dashansh Havan & Purnahuti"  
+ ]  
+ }  
+];  
+ const UPI_ID = localStorage.getItem("vedora_upi_id") || "thevedora@upi";  
+ let selectedPooja = null;  
+  
+ function showToast(msg) {  
+ const t = document.getElementById("toast");  
+ t.textContent = msg;  
+ t.classList.add("show");  
+ setTimeout(() => t.classList.remove("show"), 3000);  
+ }  
+  
+ function renderPoojas() {  
+ const grid = document.getElementById("poojaGrid");  
+ grid.innerHTML = POOJAS.map((p, idx) => `  
+ <article class="card">  
+ <div>  
+ <span class="badge">Havan & Sanskar</span>  
+ <h3 style="margin-top:8px;">${p.name}</h3>  
+ <div class="meta">  
+ <span class="price">₹${p.price.toLocaleString("en-IN")}</span>  
+ <span>•</span>  
+ <span>⏱ ${p.duration}</span>  
+ </div>  
+ <p style="font-size:13.5px;color:var(--muted);margin-bottom:8px;">${p.description}</p>  
+ <ul class="benefits">  
+ ${p.benefits.map(b => `<li>${b}</li>`).join("")}  
+ </ul>  
+ </div>  
+ <button class="btn" onclick="openBooking(${idx})">Book ${p.name}</button>  
+ </article>  
+ `).join("");  
+ }  
+  
+ function openBooking(idx) {  
+ selectedPooja = POOJAS[idx];  
+ document.getElementById("modalTitle").textContent = `Book: ${selectedPooja.name} (₹${selectedPooja.price.toLocaleString("en-IN")})`;  
+ document.getElementById("upiIdText").textContent = UPI_ID;  
+ const note = encodeURIComponent(`The Vedora - ${selectedPooja.name}`);  
+ document.getElementById("upiPayLink").href = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=The%20Vedora&am=${selectedPooja.price}&cu=INR&tn=${note}`;  
+ document.getElementById("bookingModal").classList.add("open");  
+ }  
+  
+ function closeModal() {  
+ document.getElementById("bookingModal").classList.remove("open");  
+ }  
+  
+ function copyUpi() {  
+ navigator.clipboard?.writeText(UPI_ID).catch(() => {});  
+ showToast("UPI ID copied: " + UPI_ID);  
+ }  
+  
+ document.getElementById("bookingForm").addEventListener("submit", function(e) {  
+ e.preventDefault();  
+ if (!selectedPooja) return;  
+ const booking = {  
+ id: "VD-" + Date.now(),  
+ service: selectedPooja.name,  
+ category: "Havan, Jaap & Life Sanskar",  
+ amount: selectedPooja.price,  
+ client: document.getElementById("clientName").value.trim(),  
+ phone: document.getElementById("clientPhone").value.trim(),  
+ date: document.getElementById("poojaDate").value,  
+ notes: document.getElementById("poojaNotes").value.trim(),  
+ utr: document.getElementById("utrInput").value.trim() || "Pending",  
+ status: "Pending Verification",  
+ createdAt: new Date().toISOString()  
+ };  
+ const existing = JSON.parse(localStorage.getItem("vedora_pooja_bookings") || "[]");  
+ existing.unshift(booking);  
+ localStorage.setItem("vedora_pooja_bookings", JSON.stringify(existing));  
+ closeModal();  
+ e.target.reset();  
+ showToast("Booking saved! Ref: " + booking.id);  
+ });  
+  
+ document.getElementById("bookingModal").addEventListener("click", function(e) {  
+ if (e.target === this) closeModal();  
+ });  
+  
+ renderPoojas();  
+ </script>  
+</body>  
+</htm
