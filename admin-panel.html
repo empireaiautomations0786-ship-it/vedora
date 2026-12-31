@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>The Vedora — Client Payments & Admin Panel</title>
+  <style>
+    :root {
+      --bg: #0f0b1a;
+      --surface: #18122b;
+      --surface-2: #221a3d;
+      --border: rgba(255, 215, 130, 0.16);
+      --gold: #f5c86b;
+      --gold-dim: #c99a3b;
+      --saffron: #ff8c42;
+      --text: #f7f3eb;
+      --muted: #b5abc9;
+      --ok: #3ad29f;
+      --warn: #ffb84d;
+      --bad: #ff6b6b;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top right, #231645 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(15, 11, 26, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; user-select: none; }
+    .brand .om {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--saffron));
+      color: #160e28; display: grid; place-items: center; font-weight: 800; font-size: 20px;
+    }
+    .brand h1 { font-size: 18px; letter-spacing: 0.3px; color: var(--gold); }
+    .brand small { display: block; font-size: 11px; color: var(--muted); }
+    nav { display: flex; gap: 6px; flex-wrap: wrap; }
+    nav button {
+      background: transparent; border: 1px solid transparent; color: var(--muted);
+      padding: 7px 12px; border-radius: 10px; cursor: pointer; font-size: 12.5px; font-weight: 600;
+      transition: all 0.2s;
+    }
+    nav button:hover, nav button.active {
+      background: var(--surface-2); color: var(--gold); border-color: var(--border);
+    }
+    main { max-width: 1240px; width: 100%; margin: 0 auto; padding: 22px 20px; flex: 1; }
+    .hidden { display: none !important; }
+    .grid { display: grid; gap: 16px; }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px;
+    }
+    .card h2, .card h3 { color: var(--gold); margin-bottom: 10px; font-weight: 600; }
+    .hero {
+      background: linear-gradient(135deg, rgba(245, 200, 107, 0.12), rgba(255, 140, 66, 0.08));
+      border: 1px solid var(--border); border-radius: 18px; padding: 24px; margin-bottom: 20px;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    .hero h2 { font-size: 24px; color: var(--gold); margin-bottom: 4px; }
+    .hero p { color: var(--muted); max-width: 680px; font-size: 14px; }
+    .kpi-value { font-size: 26px; font-weight: 800; color: var(--text); margin: 4px 0; }
+    .kpi-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; }
+    .kpi-sub { font-size: 12px; color: var(--ok); }
+    .btn {
+      background: linear-gradient(135deg, var(--gold), var(--saffron)); color: #160e28;
+      border: none; border-radius: 10px; padding: 9px 15px; font-weight: 700; cursor: pointer;
+      font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-ghost {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 8px 13px; font-weight: 600; cursor: pointer; font-size: 12.5px;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-sm { padding: 5px 9px; font-size: 11.5px; border-radius: 8px; }
+    .btn-bad { background: rgba(255, 107, 107, 0.14); color: var(--bad); border: 1px solid rgba(255, 107, 107, 0.32); }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; font-weight: 500; }
+    input, select, textarea {
+      width: 100%; background: #100c1e; color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px;
+      font-size: 13.5px; outline: none; font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+    .form-row { margin-bottom: 12px; }
+    .badge {
+      display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 600;
+      background: rgba(245, 200, 107, 0.14); color: var(--gold); border: 1px solid rgba(245, 200, 107, 0.28);
+    }
+    .badge.ok { background: rgba(58, 210, 159, 0.14); color: var(--ok); border-color: rgba(58, 210, 159, 0.3); }
+    .badge.warn { background: rgba(255, 184, 77, 0.14); color: var(--warn); border-color: rgba(255, 184, 77, 0.3); }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 720px; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    th { color: var(--gold); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.5px; }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+    .kv { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 13px; }
+    .kv:last-child { border-bottom: none; }
+    .kv span:first-child { color: var(--muted); }
+    .kv span:last-child { font-weight: 600; color: var(--text); }
+    .link-box {
+      background: #100c1e; border: 1px dashed var(--gold-dim); border-radius: 10px;
+      padding: 10px 12px; font-family: monospace; font-size: 12px; color: var(--gold);
+      word-break: break-all; margin: 8px 0;
+    }
+    .pill-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0 12px; }
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(8, 5, 15, 0.82); backdrop-filter: blur(8px);
+      display: grid; place-items: center; padding: 20px;
+    }
+    .modal {
+      background: var(--surface); border: 1px solid var(--gold-dim);
+      border-radius: 18px; padding: 24px; width: 100%; max-width: 360px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6); text-align: center;
+    }
+    .pin-input {
+      font-size: 24px; letter-spacing: 10px; text-align: center; font-weight: 800;
+      margin: 14px 0;
+    }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 120;
+      background: var(--surface-2); border: 1px solid var(--gold); color: var(--text);
+      padding: 10px 16px; border-radius: 10px; font-size: 13px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    footer {
+      border-top: 1px solid var(--border); padding: 16px 20px;
+      text-align: center; font-size: 12px; color: var(--muted);
+    }
+    .secret-trigger { cursor: default; user-select: none; }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px;
+      color: var(--ok); background: rgba(58, 210, 159, 0.12);
+      border: 1px solid rgba(58, 210, 159, 0.3); padding: 5px 11px; border-radius: 999px;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="om">ॐ</div>
+      <div>
+        <h1>The Vedora</h1>
+        <small id="headerSubtitle">Client Payment Portal · Instant UPI & Direct Pay</small>
+      </div>
+    </div>
+    <nav id="adminNav" class="hidden">
+      <button class="active" data-tab="overview">Overview & Ledger</button>
+      <button data-tab="payments">Payment Links</button>
+      <button data-tab="settings">Commission & Security</button>
+      <button class="btn-bad btn-sm" id="lockBtn" style="margin-left:6px;">Lock Panel</button>
+    </nav>
+    <div id="clientStatus" class="status-pill">
+      <span class="dot"></span> Secure UPI Gateway
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== CLIENT-FACING VIEW ==================== -->
+    <section id="clientView">
+      <div class="hero">
+        <div>
+          <h2>Instant Consultation & Pooja Payments</h2>
+          <p>Choose your Vedic consultation or pooja package below to pay directly via any UPI app (GPay, PhonePe, Paytm, BHIM) or your configured direct payment link.</p>
+        </div>
+        <div class="card" style="padding:12px 16px; min-width:220px;">
+          <div class="kpi-label">Official UPI ID</div>
+          <div style="color:var(--gold); font-weight:700; font-size:14px;" id="clientUpiDisplay">vedora@upi</div>
+          <button class="btn-ghost btn-sm" style="margin-top:8px; width:100%;" onclick="copyText(state.settings.upiId, 'UPI ID copied')">Copy UPI ID</button>
+        </div>
+      </div>
+
+      <div class="grid grid-3" id="clientServiceCards"></div>
+
+      <div class="card" style="margin-top:20px; max-width:560px;">
+        <h3>Pay Custom Amount</h3>
+        <div class="grid grid-2">
+          <div class="form-row">
+            <label>Your Name</label>
+            <input id="cName" placeholder="e.g., Aarav Sharma" />
+          </div>
+          <div class="form-row">
+            <label>Amount (INR ₹)</label>
+            <input id="cAmount" type="number" min="1" value="501" />
+          </div>
+        </div>
+        <div class="form-row">
+          <label>Service / Note</label>
+          <input id="cNote" placeholder="e.g., Personal Kundali Consultation" value="Vedic Consultation" />
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a id="cUpiBtn" class="btn" href="#">Pay via UPI App</a>
+          <button id="cCopyLinkBtn" class="btn-ghost" type="button">Copy Payment Link</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FOUNDER ADMIN VIEW ==================== -->
+    <section id="adminView" class="hidden">
+      <div id="tab-overview" class="tab-panel">
+        <div class="grid grid-4" style="margin-bottom:18px;">
+          <div class="card">
+            <div class="kpi-label">Gross Revenue (GMV)</div>
+            <div class="kpi-value" id="kpiGmv">₹0</div>
+            <div class="kpi-sub" id="kpiTxCount">0 paid transactions</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Founder Commission</div>
+            <div class="kpi-value" style="color:var(--gold);" id="kpiFounder">₹0</div>
+            <div class="kpi-sub" id="kpiRateLabel">Default Rate: 25%</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Astrologer Payouts</div>
+            <div class="kpi-value" id="kpiPayout">₹0</div>
+            <div class="kpi-sub" style="color:var(--warn);">Net settlement</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Pending Payments</div>
+            <div class="kpi-value" style="color:var(--warn);" id="kpiPendingAmt">₹0</div>
+            <div class="kpi-sub" id="kpiPendingCount">0 awaiting confirmation</div>
+          </div>
+        </div>
+
+        <div class="grid grid-2" style="margin-bottom:18px;">
+          <div class="card">
+            <h3>Record New Client Transaction</h3>
+            <form id="txForm">
+              <div class="grid grid-2">
+                <div class="form-row">
+                  <label>Client Name</label>
+                  <input id="txClient" required placeholder="e.g., Priya Verma" />
+                </div>
+                <div class="form-row">
+                  <label>Astrologer / Pandit</label>
+                  <input id="txAstro" required placeholder="e.g., Acharya Veda" value="Acharya Veda" />
+                </div>
+              </div>
+              <div class="grid grid-3">
+                <div class="form-row">
+                  <label>Gross Amount (₹)</label>
+                  <input id="txAmount" type="number" min="1" required value="1000" />
+                </div>
+                <div class="form-row">
+                  <label>Commission %</label>
+                  <input id="txComm" type="number" min="0" max="100" required value="25" />
+                </div>
+                <div class="form-row">
+                  <label>Payment Mode</label>
+                  <select id="txMode">
+                    <option value="UPI">UPI</option>
+                    <option value="Direct Link">Direct Link</option>
+                    <option value="Razorpay">Razorpay</option>
+                    <option value="Bank Transfer">Bank Transfer</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid grid-2">
+                <div class="form-row">
+                  <label>Service</label>
+                  <input id="txService" value="Kundali Consultation" />
+                </div>
+                <div class="form-row">
+                  <label>Status</label>
+                  <select id="txStatus">
+                    <option value="Paid">Paid</option>
+                    <option value="Pending">Pending</option>
+                  </select>
+                </div>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                <span style="font-size:12.5px; color:var(--muted);" id="txPreview">Founder: ₹250 · Payout: ₹750</span>
+                <button type="submit" class="btn">+ Add Transaction</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>Commission Split Preview</h3>
+            <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">Quick-set your default platform commission rate below or in <strong>Commission & Security</strong>.</p>
+            <div class="pill-row">
+              <button class="btn-ghost btn-sm" onclick="setGlobalRate(15)">15%</button>
+              <button class="btn-ghost btn-sm" onclick="setGlobalRate(20)">20%</button>
+              <button class="btn-ghost btn-sm" onclick="setGlobalRate(25)">25%</button>
+              <button class="btn-ghost btn-sm" onclick="setGlobalRate(30)">30%</button>
+              <button class="btn-ghost btn-sm" onclick="setGlobalRate(40)">40%</button>
+              <button class="btn-ghost btn-sm" onclick="setGlobalRate(50)">50%</button>
+            </div>
+            <div class="kv"><span>Example Session Fee</span><span>₹1,000</span></div>
+            <div class="kv"><span>Founder Share (<span id="exRate">25</span>%)</span><span style="color:var(--gold);" id="exFounder">₹250</span></div>
+            <div class="kv"><span>Astrologer / Pandit Share</span><span style="color:var(--ok);" id="exAstro">₹750</span></div>
+            <div style="margin-top:14px;">
+              <div style="height:10px; border-radius:999px; background:var(--surface-2); overflow:hidden; display:flex;">
+                <div id="splitBarFounder" style="width:25%; background:linear-gradient(90deg, var(--gold), var(--saffron));"></div>
+                <div id="splitBarAstro" style="width:75%; background:var(--ok);"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+            <h3 style="margin:0;">Revenue & Commission Ledger</h3>
+            <div style="display:flex; gap:8px;">
+              <select id="filterStatus" style="width:auto; padding:6px 10px; font-size:12px;" onchange="renderLedger()">
+                <option value="ALL">All Status</option>
+                <option value="Paid">Paid Only</option>
+                <option value="Pending">Pending Only</option>
+              </select>
+              <button class="btn-ghost btn-sm" onclick="exportCsv()">Download CSV</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Date</th>
+                  <th>Client</th>
+                  <th>Service / Astrologer</th>
+                  <th>Gross (₹)</th>
+                  <th>Rate</th>
+                  <th>Founder (₹)</th>
+                  <th>Payout (₹)</th>
+                  <th>Mode</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="ledgerBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-payments" class="tab-panel hidden">
+        <div class="grid grid-2">
+          <div class="card">
+            <h3>Generate Client UPI & Direct Payment Link</h3>
+            <div class="form-row">
+              <label>Client Name</label>
+              <input id="plClient" value="Aarav Sharma" />
+            </div>
+            <div class="grid grid-2">
+              <div class="form-row">
+                <label>Amount (₹)</label>
+                <input id="plAmount" type="number" min="1" value="1100" />
+              </div>
+              <div class="form-row">
+                <label>Service Note</label>
+                <input id="plNote" value="Janam Kundali Report" />
+              </div>
+            </div>
+            <button class="btn" onclick="generatePaymentLinks()">Generate Links</button>
+            <div id="generatedLinks" style="margin-top:16px;">
+              <label>UPI Deep Link (GPay / PhonePe / Paytm)</label>
+              <div class="link-box" id="outUpiLink"></div>
+              <div style="display:flex; gap:8px; margin-bottom:12px;">
+                <button class="btn-ghost btn-sm" onclick="copyText(document.getElementById('outUpiLink').textContent, 'UPI link copied')">Copy UPI Link</button>
+                <a class="btn-ghost btn-sm" id="outUpiOpen" href="#">Open UPI App</a>
+              </div>
+              <label>Direct Web Payment Link</label>
+              <div class="link-box" id="outDirectLink"></div>
+              <div style="display:flex; gap:8px;">
+                <button class="btn-ghost btn-sm" onclick="copyText(document.getElementById('outDirectLink').textContent, 'Direct link copied')">Copy Direct Link</button>
+                <button class="btn btn-sm" type="button" onclick="copyShareMessage()">Copy Message for Client</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Gateway & Merchant Settings</h3>
+            <div class="form-row">
+              <label>Receiver UPI ID (VPA)</label>
+              <input id="setUpiId" placeholder="vedora@upi" />
+            </div>
+            <div class="form-row">
+              <label>Payee Display Name</label>
+              <input id="setPayee" placeholder="The Vedora" />
+            </div>
+            <div class="form-row">
+              <label>Direct Payment Link Base URL (Paste your Razorpay / Cashfree / Stripe link)</label>
+              <input id="setDirectBase" placeholder="Paste your payment gateway link here" />
+            </div>
+            <button class="btn" onclick="saveGatewaySettings()">Save Payment Settings</button>
+            <p style="font-size:12px; color:var(--muted); margin-top:10px;">Changes automatically update both the client payment portal and the link generator.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-settings" class="tab-panel hidden">
+        <div class="grid grid-2">
+          <div class="card">
+            <h3>Owner Passcode Security</h3>
+            <p style="font-size:12.5px; color:var(--muted); margin-bottom:12px;">
+              Default PIN is <strong>1032</strong>. To unlock the dashboard later, press <strong>Ctrl + Shift + A</strong> or click the footer copyright text <strong>3 times</strong>.
+            </p>
+            <div class="form-row">
+              <label>Current PIN</label>
+              <input id="pinOld" type="password" inputmode="numeric" maxlength="8" placeholder="••••" />
+            </div>
+            <div class="form-row">
+              <label>New PIN (4–8 digits)</label>
+              <input id="pinNew" type="password" inputmode="numeric" maxlength="8" placeholder="Enter new PIN" />
+            </div>
+            <button class="btn" onclick="changePin()">Update Owner PIN</button>
+          </div>
+
+          <div class="card">
+            <h3>Global Commission & Data</h3>
+            <div class="form-row">
+              <label>Default Founder Commission (%)</label>
+              <input id="setRate" type="number" min="0" max="100" />
+            </div>
+            <button class="btn" onclick="saveRateFromInput()">Save Default Rate</button>
+            <hr style="border:none; border-top:1px solid var(--border); margin:18px 0;" />
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn-ghost btn-sm" onclick="exportCsv()">Export Ledger CSV</button>
+              <button class="btn-bad btn-sm" onclick="resetDemoData()">Reset Sample Data</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Hidden Passcode Trigger Modal -->
+  <div id="pinModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div style="font-size:28px; margin-bottom:6px;">🔐</div>
+      <h3 style="color:var(--gold);">Founder Access</h3>
+      <p style="font-size:12.5px; color:var(--muted);">Enter your owner passcode to open the admin panel.</p>
+      <input id="pinEntry" class="pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="••••" />
+      <div id="pinError" style="color:var(--bad); font-size:12px; min-height:18px; margin-bottom:8px;"></div>
+      <div style="display:flex; gap:10px; justify-content:center;">
+        <button class="btn-ghost" onclick="closePinModal()">Cancel</button>
+        <button class="btn" onclick="verifyPin()">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <footer>
+    <span id="secretTrigger" class="secret-trigger">© 2026 The Vedora · Luxury Vedic Astrology Platform</span>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'vedora_admin_panel_v2';
+    const DEFAULT_STATE = {
+      pin: '1032',
+      settings: {
+        upiId: 'vedora@upi',
+        payeeName: 'The Vedora',
+        directBaseUrl: '',
+        defaultCommission: 25
+      },
+      services: [
+        { name: 'Janam Kundali Reading', price: 501, desc: 'D-1 Lagna chart, Dasha & remedies' },
+        { name: 'Kundali Milan (36 Guna)', price: 751, desc: 'Ashta Koota compatibility report' },
+        { name: 'Live Consultation (30m)', price: 1100, desc: '1-on-1 guidance with senior Acharya' }
+      ],
+      transactions: [
+        { id: 'VD-1001', date: '2026-12-28', client: 'Aarav Sharma', astrologer: 'Acharya Veda', service: 'Live Consultation', amount: 1100, rate: 25, mode: 'UPI', status: 'Paid' },
+        { id: 'VD-1002', date: '2026-12-29', client: 'Neha Gupta', astrologer: 'Pandit Raghav', service: 'Kundali Milan', amount: 751, rate: 25, mode: 'Direct Link', status: 'Paid' },
+        { id: 'VD-1003', date: '2026-12-30', client: 'Rohan Mehta', astrologer: 'Acharya Veda', service: 'Janam Kundali', amount: 501, rate: 25, mode: 'UPI', status: 'Pending' }
+      ]
+    };
+
+    let state = loadState();
+    let unlocked = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return { ...DEFAULT_STATE, ...parsed, settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) } };
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function copyText(text, msg = 'Copied to clipboard') {
+      navigator.clipboard?.writeText(text).then(() => toast(msg)).catch(() => toast(msg));
+    }
+
+    function buildUpiLink(amount, note) {
+      const params = new URLSearchParams({
+        pa: state.settings.upiId,
+        pn: state.settings.payeeName,
+        am: String(Number(amount || 0).toFixed(2)),
+        cu: 'INR',
+        tn: note || 'The Vedora Payment'
+      });
+      return 'upi://pay?' + params.toString();
+    }
+
+    function buildDirectLink(amount, note) {
+      const base = (state.settings.directBaseUrl || '').trim();
+      if (!base) return 'Set your payment gateway base URL in Payment Links tab';
+      const sep = base.includes('?') ? '&' : '?';
+      return base + sep + 'amount=' + encodeURIComponent(amount) + '&note=' + encodeURIComponent(note || 'Vedora');
+    }
+
+    // ---- Hidden Passcode Triggers ----
+    let clickCount = 0;
+    let clickTimer = null;
+    document.getElementById('secretTrigger').addEventListener('click', () => {
+      clickCount++;
+      clearTimeout(clickTimer);
+      if (clickCount >= 3) {
+        clickCount = 0;
+        openPinModal();
+      } else {
+        clickTimer = setTimeout(() => { clickCount = 0; }, 1200);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
+        e.preventDefault();
+        openPinModal();
+      }
+    });
+
+    function openPinModal() {
+      if (unlocked) return;
+      document.getElementById('pinError').textContent = '';
+      document.getElementById('pinEntry').value = '';
+      document.getElementById('pinModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('pinEntry').focus(), 50);
+    }
+
+    function closePinModal() {
+      document.getElementById('pinModal').classList.add('hidden');
+    }
+
+    function verifyPin() {
+      const entered = document.getElementById('pinEntry').value.trim();
+      if (entered === String(state.pin)) {
+        unlocked = true;
+        closePinModal();
+        document.getElementById('clientView').classList.add('hidden');
+        document.getElementById('clientStatus').classList.add('hidden');
+        document.getElementById('adminView').classList.remove('hidden');
+        document.getElementById('adminNav').classList.remove('hidden');
+        document.getElementById('headerSubtitle').textContent = 'Founder Dashboard · Revenue, Commission & Payments';
+        renderAll();
+        toast('Founder dashboard unlocked');
+      } else {
+        document.getElementById('pinError').textContent = 'Incorrect passcode';
+      }
+    }
+
+    document.getElementById('pinEntry').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') verifyPin();
+      if (e.key === 'Escape') closePinModal();
+    });
+
+    document.getElementById('lockBtn').addEventListener('click', () => {
+      unlocked = false;
+      document.getElementById('adminView').classList.add('hidden');
+      document.getElementById('adminNav').classList.add('hidden');
+      document.getElementById('clientView').classList.remove('hidden');
+      document.getElementById('clientStatus').classList.remove('hidden');
+      document.getElementById('headerSubtitle').textContent = 'Client Payment Portal · Instant UPI & Direct Pay';
+      toast('Panel locked');
+    });
+
+    // ---- Tabs ----
+    document.querySelectorAll('#adminNav button[data-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#adminNav button[data-tab]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById('tab-' + btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+
+    // ---- Client View ----
+    function renderClientView() {
+      document.getElementById('clientUpiDisplay').textContent = state.settings.upiId;
+      const wrap = document.getElementById('clientServiceCards');
+      wrap.innerHTML = state.services.map(s => {
+        const upi = buildUpiLink(s.price, s.name);
+        return `
+          <div class="card">
+            <h3>${s.name}</h3>
+            <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">${s.desc}</p>
+            <div style="font-size:22px; font-weight:800; color:var(--gold); margin-bottom:12px;">₹${s.price}</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <a class="btn btn-sm" href="${upi}">Pay UPI</a>
+              <button class="btn-ghost btn-sm" type="button" onclick="copyText('${upi}', 'Payment link copied')">Copy Link</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      updateClientCustomButtons();
+    }
+
+    function updateClientCustomButtons() {
+      const amt = document.getElementById('cAmount').value || 501;
+      const note = (document.getElementById('cNote').value || 'Vedic Consultation') +
+                   (document.getElementById('cName').value ? ' - ' + document.getElementById('cName').value : '');
+      const upi = buildUpiLink(amt, note);
+      document.getElementById('cUpiBtn').href = upi;
+      document.getElementById('cCopyLinkBtn').onclick = () => copyText(upi, 'UPI payment link copied');
+    }
+    ['cName', 'cAmount', 'cNote'].forEach(id => document.getElementById(id).addEventListener('input', updateClientCustomButtons));
+
+    // ---- Admin Ledger & KPIs ----
+    function renderKPIs() {
+      let gmv = 0, founder = 0, payout = 0, paidCount = 0, pendingAmt = 0, pendingCount = 0;
+      state.transactions.forEach(tx => {
+        const f = Math.round(tx.amount * (tx.rate / 100));
+        const p = tx.amount - f;
+        if (tx.status === 'Paid') {
+          gmv += tx.amount; founder += f; payout += p; paidCount++;
+        } else {
+          pendingAmt += tx.amount; pendingCount++;
+        }
+      });
+      document.getElementById('kpiGmv').textContent = '₹' + gmv.toLocaleString('en-IN');
+      document.getElementById('kpiTxCount').textContent = paidCount + ' paid transactions';
+      document.getElementById('kpiFounder').textContent = '₹' + founder.toLocaleString('en-IN');
+      document.getElementById('kpiRateLabel').textContent = 'Default Rate: ' + state.settings.defaultCommission + '%';
+      document.getElementById('kpiPayout').textContent = '₹' + payout.toLocaleString('en-IN');
+      document.getElementById('kpiPendingAmt').textContent = '₹' + pendingAmt.toLocaleString('en-IN');
+      document.getElementById('kpiPendingCount').textContent = pendingCount + ' awaiting confirmation';
+
+      const r = state.settings.defaultCommission;
+      document.getElementById('exRate').textContent = r;
+      document.getElementById('exFounder').textContent = '₹' + Math.round(1000 * r / 100);
+      document.getElementById('exAstro').textContent = '₹' + Math.round(1000 * (100 - r) / 100);
+      document.getElementById('splitBarFounder').style.width = r + '%';
+      document.getElementById('splitBarAstro').style.width = (100 - r) + '%';
+    }
+
+    function renderLedger() {
+      const filter = document.getElementById('filterStatus').value;
+      const body = document.getElementById('ledgerBody');
+      const list = state.transactions.filter(tx => filter === 'ALL' || tx.status === filter);
+      body.innerHTML = list.map(tx => {
+        const f = Math.round(tx.amount * (tx.rate / 100));
+        const p = tx.amount - f;
+        const badgeCls = tx.status === 'Paid' ? 'ok' : 'warn';
+        return `
+          <tr>
+            <td><strong>${tx.id}</strong></td>
+            <td>${tx.date}</td>
+            <td>${tx.client}</td>
+            <td>${tx.service}<br><small style="color:var(--muted);">${tx.astrologer}</small></td>
+            <td>₹${tx.amount}</td>
+            <td>${tx.rate}%</td>
+            <td style="color:var(--gold); font-weight:700;">₹${f}</td>
+            <td>₹${p}</td>
+            <td><span class="badge">${tx.mode}</span></td>
+            <td><span class="badge ${badgeCls}">${tx.status}</span></td>
+            <td style="white-space:nowrap;">
+              <button class="btn-ghost btn-sm" onclick="toggleTxStatus('${tx.id}')">${tx.status === 'Paid' ? 'Mark Pending' : 'Mark Paid'}</button>
+              <button class="btn-bad btn-sm" onclick="deleteTx('${tx.id}')">✕</button>
+            </td>
+          </tr>
+        `;
+      }).join('') || '<tr><td colspan="11" style="text-align:center; color:var(--muted);">No transactions found.</td></tr>';
+    }
+
+    function updateTxPreview() {
+      const amt = Number(document.getElementById('txAmount').value) || 0;
+      const rate = Number(document.getElementById('txComm').value) || 0;
+      const f = Math.round(amt * rate / 100);
+      document.getElementById('txPreview').textContent = `Founder: ₹${f} · Payout: ₹${amt - f}`;
+    }
+    ['txAmount', 'txComm'].forEach(id => document.getElementById(id).addEventListener('input', updateTxPreview));
+
+    document.getElementById('txForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nextNum = 1001 + state.transactions.length;
+      const tx = {
+        id: 'VD-' + nextNum,
+        date: new Date().toISOString().slice(0, 10),
+        client: document.getElementById('txClient').value.trim(),
+        astrologer: document.getElementById('txAstro').value.trim(),
+        service: document.getElementById('txService').value.trim() || 'Consultation',
+        amount: Number(document.getElementById('txAmount').value),
+        rate: Number(document.getElementById('txComm').value),
+        mode: document.getElementById('txMode').value,
+        status: document.getElementById('txStatus').value
+      };
+      state.transactions.unshift(tx);
+      saveState();
+      renderKPIs();
+      renderLedger();
+      e.target.reset();
+      document.getElementById('txAstro').value = 'Acharya Veda';
+      document.getElementById('txService').value = 'Kundali Consultation';
+      document.getElementById('txComm').value = state.settings.defaultCommission;
+      document.getElementById('txAmount').value = 1000;
+      updateTxPreview();
+      toast('Transaction added');
+    });
+
+    function toggleTxStatus(id) {
+      const tx = state.transactions.find(t => t.id === id);
+      if (tx) {
+        tx.status = tx.status === 'Paid' ? 'Pending' : 'Paid';
+        saveState(); renderKPIs(); renderLedger();
+      }
+    }
+
+    function deleteTx(id) {
+      state.transactions = state.transactions.filter(t => t.id !== id);
+      saveState(); renderKPIs(); renderLedger(); toast('Transaction removed');
+    }
+
+    function setGlobalRate(r) {
+      state.settings.defaultCommission = Number(r);
+      document.getElementById('txComm').value = r;
+      document.getElementById('setRate').value = r;
+      saveState(); renderKPIs(); updateTxPreview();
+      toast('Default commission set to ' + r + '%');
+    }
+
+    function saveRateFromInput() {
+      const r = Math.min(100, Math.max(0, Number(document.getElementById('setRate').value) || 0));
+      setGlobalRate(r);
+    }
+
+    // ---- Payment Links & Gateway ----
+    function generatePaymentLinks() {
+      const client = document.getElementById('plClient').value.trim();
+      const amount = Number(document.getElementById('plAmount').value) || 0;
+      const note = document.getElementById('plNote').value.trim() + (client ? ' - ' + client : '');
+      const upi = buildUpiLink(amount, note);
+      const direct = buildDirectLink(amount, note);
+      document.getElementById('outUpiLink').textContent = upi;
+      document.getElementById('outUpiOpen').href = upi;
+      document.getElementById('outDirectLink').textContent = direct;
+    }
+
+    function copyShareMessage() {
+      const client = document.getElementById('plClient').value.trim();
+      const amount = Number(document.getElementById('plAmount').value) || 0;
+      const note = document.getElementById('plNote').value.trim();
+      const upi = document.getElementById('outUpiLink').textContent;
+      const msg = `Namaste ${client || ''}, please complete your ₹${amount} payment for ${note} via UPI: ${upi}`;
+      copyText(msg, 'Client payment message copied');
+    }
+
+    function saveGatewaySettings() {
+      state.settings.upiId = document.getElementById('setUpiId').value.trim() || 'vedora@upi';
+      state.settings.payeeName = document.getElementById('setPayee').value.trim() || 'The Vedora';
+      state.settings.directBaseUrl = document.getElementById('setDirectBase').value.trim();
+      saveState();
+      renderClientView();
+      generatePaymentLinks();
+      toast('Gateway settings saved');
+    }
+
+    // ---- Security & CSV ----
+    function changePin() {
+      const oldP = document.getElementById('pinOld').value.trim();
+      const newP = document.getElementById('pinNew').value.trim();
+      if (oldP !== String(state.pin)) return toast('Current PIN is incorrect');
+      if (!/^\d{4,8}$/.test(newP)) return toast('PIN must be 4–8 digits');
+      state.pin = newP;
+      saveState();
+      document.getElementById('pinOld').value = '';
+      document.getElementById('pinNew').value = '';
+      toast('Owner PIN updated');
+    }
+
+    function exportCsv() {
+      const rows = [['ID','Date','Client','Astrologer','Service','Gross','Rate%','FounderShare','Payout','Mode','Status']];
+      state.transactions.forEach(t => {
+        const f = Math.round(t.amount * t.rate / 100);
+        rows.push([t.id, t.date, t.client, t.astrologer, t.service, t.amount, t.rate, f, t.amount - f, t.mode, t.status]);
+      });
+      const csv = rows.map(r => r.map(v => '"' + String(v).replace(/"/g,'""') + '"').join(',')).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = 'vedora-revenue-ledger.csv';
+      a.click();
+      toast('CSV downloaded');
+    }
+
+    function resetDemoData() {
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+      renderAll();
+      toast('Sample data restored');
+    }
+
+    function renderAll() {
+      renderClientView();
+      renderKPIs();
+      renderLedger();
+      document.getElementById('setUpiId').value = state.settings.upiId;
+      document.getElementById('setPayee').value = state.settings.payeeName;
+      document.getElementById('setDirectBase').value = state.settings.directBaseUrl;
+      document.getElementById('setRate').value = state.settings.defaultCommission;
+      document.getElementById('txComm').value = state.settings.defaultCommission;
+      updateTxPreview();
+      generatePaymentLinks();
+    }
+
+    renderClientView();
+  </script>
+</body>
+</html>
