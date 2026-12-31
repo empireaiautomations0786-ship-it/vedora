@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Astrologer 10 | The Vedora</title>
+  <style>
+    :root { --bg:#0d0b1a; --card:#17132e; --border:#2d2554; --gold:#f5c542; --text:#f3f1fa; --muted:#b8b2cf; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:'Segoe UI', sans-serif; }
+    body { background:var(--bg); color:var(--text); }
+    header { background:#110e22; border-bottom:1px solid var(--border); padding:14px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+    .logo { color:var(--gold); font-size:1.3rem; font-weight:800; text-decoration:none; }
+    nav a { color:var(--muted); text-decoration:none; margin-left:12px; font-size:0.9rem; }
+    nav a:hover { color:var(--gold); }
+    main { max-width:780px; margin:28px auto; padding:0 16px; }
+    h1 { color:var(--gold); margin-bottom:6px; }
+    .sub { color:var(--muted); margin-bottom:16px; }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+    .chip { background:#231c45; color:var(--gold); border:1px solid var(--border); padding:6px 12px; border-radius:99px; font-size:0.82rem; cursor:pointer; }
+    .chat-box { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; height:360px; overflow-y:auto; display:flex; flex-direction:column; gap:10px; margin-bottom:12px; }
+    .msg { padding:10px 14px; border-radius:10px; max-width:85%; font-size:0.95rem; }
+    .bot { background:#231c45; align-self:flex-start; }
+    .user { background:var(--gold); color:#111; align-self:flex-end; font-weight:600; }
+    .input-row { display:flex; gap:8px; }
+    input { flex:1; padding:12px; border-radius:8px; border:1px solid #3c326e; background:#110e22; color:var(--text); }
+    button { background:var(--gold); color:#111; border:none; padding:12px 20px; border-radius:8px; font-weight:700; cursor:pointer; }
+    footer { text-align:center; padding:22px; color:var(--muted); font-size:0.88rem; margin-top:36px; border-top:1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html">THE VEDORA</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="gochar-muhurat.html">Gochar</a>
+      <a href="prosperity-career.html">Career</a>
+      <a href="graha-shanti.html">Graha Shanti</a>
+      <a href="founder-payment.html">Payment</a>
+    </nav>
+  </header>
+  <main>
+    <h1>AI Astrologer 10</h1>
+    <p class="sub">करियर, धन, विवाह, स्वास्थ्य और ग्रह दोष से जुड़ा सवाल पूछें</p>
+    <div class="chips">
+      <button class="chip" onclick="quickAsk('करियर में उन्नति कैसे होगी?')">करियर</button>
+      <button class="chip" onclick="quickAsk('विवाह का शुभ समय कब है?')">विवाह</button>
+      <button class="chip" onclick="quickAsk('धन लाभ के उपाय बताएं')">धन लाभ</button>
+      <button class="chip" onclick="quickAsk('शनि दोष शांति के उपाय')">ग्रह दोष</button>
+    </div>
+    <div class="chat-box" id="chatBox">
+      <div class="msg bot">नमस्ते! मैं Vedora AI Astrologer 10 हूँ। अपना प्रश्न लिखें या ऊपर दिए गए बटन पर क्लिक करें।</div>
+    </div>
+    <div class="input-row">
+      <input id="userInput" type="text" placeholder="यहाँ अपना सवाल लिखें..." />
+      <button onclick="sendMsg()">पूछें</button>
+    </div>
+  </main>
+  <footer>© 2026 The Vedora</footer>
+  <script>
+    function quickAsk(text) {
+      document.getElementById('userInput').value = text;
+      sendMsg();
+    }
+    function getReply(q) {
+      q = q.toLowerCase();
+      if (q.includes('करियर') || q.includes('career') || q.includes('job') || q.includes('व्यापार')) {
+        return 'करियर उन्नति के लिए बुधवार और गुरुवार को महत्वपूर्ण निर्णय लें। विस्तृत रिपोर्ट के लिए <a href="prosperity-career.html" style="color:#f5c542">Prosperity & Career</a> पेज खोलें।';
+      }
+      if (q.includes('धन') || q.includes('पैसा') || q.includes('money')) {
+        return 'धन लाभ और आर्थिक स्थिरता के लिए शुक्रवार को माता लक्ष्मी की आराधना और अनुशासित बचत लाभकारी मानी जाती है।';
+      }
+      if (q.includes('शनि') || q.includes('दोष') || q.includes('ग्रह') || q.includes('graha')) {
+        return 'ग्रह दोष शांति के सरल वैदिक उपाय और मंत्र जानने के लिए <a href="graha-shanti.html" style="color:#f5c542">Graha Shanti</a> पेज देखें।';
+      }
+      if (q.includes('विवाह') || q.includes('शादी') || q.includes('marriage')) {
+        return 'विवाह के शुभ समय और गुण मिलान के लिए कुंडली मिलान करना उत्तम रहता है। <a href="kundali-milan.html" style="color:#f5c542">Kundali Milan</a> पेज देखें।';
+      }
+      return 'धन्यवाद! आपके प्रश्न के लिए सटीक विश्लेषण हेतु कृपया अपनी जन्म तिथि, समय और स्थान तैयार रखें।';
+    }
+    function sendMsg() {
+      const input = document.getElementById('userInput');
+      const box = document.getElementById('chatBox');
+      const text = input.value.trim();
+      if (!text) return;
+      const u = document.createElement('div');
+      u.className = 'msg user';
+      u.textContent = text;
+      box.appendChild(u);
+      input.value = '';
+      setTimeout(() => {
+        const b = document.createElement('div');
+        b.className = 'msg bot';
+        b.innerHTML = getReply(text);
+        box.appendChild(b);
+        box.scrollTop = box.scrollHeight;
+      }, 300);
+      box.scrollTop = box.scrollHeight;
+    }
+    document.getElementById('userInput').addEventListener('keydown', e => { if (e.key === 'Enter') sendMsg(); });
+  </script>
+</body>
+</html>
