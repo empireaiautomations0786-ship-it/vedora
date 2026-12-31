@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gochar &amp; Muhurat — THE VEDORA</title>
+  <style>
+    :root { --bg:#0c0d10; --surface:#14161b; --surface2:#1b1e25; --border:rgba(212,175,106,0.22); --gold:#d4af6a; --gold-strong:#e3c485; --gold-dim:rgba(212,175,106,0.14); --text:#f3f1ec; --muted:#9fa3ad; --ok:#4ade80; --warn:#fbbf24; --bad:#f87171; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif; background:radial-gradient(circle at top left,rgba(212,175,106,0.08),transparent 45%),var(--bg); color:var(--text); line-height:1.5; min-height:100vh; display:flex; flex-direction:column; }
+    a { color:inherit; text-decoration:none; }
+    header { position:sticky; top:0; z-index:50; background:rgba(12,13,16,0.92); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }
+    .nav-wrap { max-width:1280px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:10px; }
+    .brand-icon { width:34px; height:34px; border-radius:50%; border:1px solid var(--gold); display:grid; place-items:center; color:var(--gold); font-weight:700; background:var(--gold-dim); }
+    .brand-title { font-weight:700; letter-spacing:0.08em; font-size:15px; color:var(--gold-strong); }
+    .brand-sub { font-size:11px; color:var(--muted); }
+    nav { display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:12.5px; color:var(--muted); }
+    nav a { padding:6px 11px; border-radius:999px; border:1px solid transparent; transition:0.2s; }
+    nav a:hover, nav a.active { color:var(--gold-strong); border-color:var(--border); background:var(--gold-dim); }
+    main { max-width:1200px; width:100%; margin:0 auto; padding:26px 20px 60px; flex:1; }
+    .hero { background:linear-gradient(135deg,var(--surface),#1a1814); border:1px solid var(--border); border-radius:18px; padding:26px; margin-bottom:22px; }
+    .badge { display:inline-block; font-size:11px; font-weight:600; letter-spacing:0.06em; color:var(--gold-strong); background:var(--gold-dim); border:1px solid var(--border); padding:4px 10px; border-radius:999px; margin-bottom:10px; text-transform:uppercase; }
+    .hero h1 { font-size:28px; margin-bottom:8px; color:var(--gold-strong); }
+    .hero p { color:var(--muted); max-width:720px; font-size:14px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px; display:flex; flex-direction:column; gap:10px; }
+    .card h2, .card h3 { color:var(--gold-strong); font-size:17px; }
+    .price { font-size:22px; font-weight:700; color:var(--gold-strong); }
+    .muted { color:var(--muted); font-size:13px; }
+    .kv { display:flex; justify-content:space-between; gap:10px; padding:7px 0; border-bottom:1px solid rgba(255,255,255,0.06); font-size:13px; }
+    .kv:last-child { border-bottom:none; }
+    .kv span:first-child { color:var(--muted); }
+    .kv span:last-child { font-weight:600; color:var(--text); text-align:right; }
+    .btn { cursor:pointer; border:none; border-radius:10px; padding:10px 16px; font-weight:700; font-size:13px; background:var(--gold); color:#111; transition:0.2s; text-align:center; display:inline-block; }
+    .btn:hover { background:var(--gold-strong); }
+    .btn-outline { background:transparent; color:var(--text); border:1px solid var(--border); }
+    .btn-outline:hover { background:var(--gold-dim); color:var(--gold-strong); }
+    input, select { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--border); background:var(--surface2); color:var(--text); font-size:13.5px; margin-top:4px; }
+    label { display:block; font-size:12px; color:var(--muted); margin-bottom:10px; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { padding:10px; text-align:left; border-bottom:1px solid rgba(255,255,255,0.08); }
+    th { color:var(--gold-strong); font-weight:600; }
+    footer { text-align:center; color:var(--muted); font-size:12px; padding:22px; border-top:1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">
+        <div class="brand-icon">ॐ</div>
+        <div>
+          <div class="brand-title">THE VEDORA</div>
+          <div class="brand-sub">Drik Panchang · Kundali · AI Astrologers</div>
+        </div>
+      </a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="daily-panchang.html">Daily Panchang</a>
+        <a href="kundali-milan.html">Kundali Milan</a>
+        <a href="gochar-muhurat.html" class="active">Gochar &amp; Muhurat</a>
+        <a href="ai-astrologers.html">AI Astrologers</a>
+        <a href="graha-shanti.html">Graha Shanti</a>
+        <a href="prosperity-career-pooja.html">Prosperity &amp; Career</a>
+        <a href="havan-sanskar.html">Havan &amp; Sanskar</a>
+        <a href="vastu-pooja.html">Vastu Pooja</a>
+        <a href="founder-payments.html">Founder Payments</a>
+        <a href="admin-panel.html">Admin Panel</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <span class="badge">Planetary Transits</span>
+      <h1>Gochar &amp; Shubh Muhurat</h1>
+      <p>Explore major planetary transits (Gochar) and auspicious windows for marriage, griha pravesh, and new beginnings.</p>
+    </section>
+    <div class="grid">
+      <div class="card"><h3>Guru Gochar (Jupiter)</h3><p class="muted">Favorable for education, expansion, and auspicious family milestones.</p></div>
+      <div class="card"><h3>Shani Gochar (Saturn)</h3><p class="muted">Focuses on discipline, career restructuring, and karmic balance.</p></div>
+      <div class="card"><h3>Rahu–Ketu Axis</h3><p class="muted">Highlights sudden opportunities, foreign connections, and spiritual growth.</p></div>
+    </div>
+  </main>
+  <footer>© 2026 THE VEDORA · Vedic Astrology &amp; Spiritual Services</footer>
+</body>
+</html>
