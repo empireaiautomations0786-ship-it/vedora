@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE VEDORA — Drik Panchang · Kundali · AI Astrologers</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display, Inter, and Noto Sans Devanagari for Hindi -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0A0D14',
+            cardbg: '#111622',
+            gold: '#D4AF37',
+            goldlight: '#F3E5AB',
+            ivory: '#F8F9FA',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', '"Noto Sans Devanagari"', 'serif'],
+            sans: ['"Inter"', '"Noto Sans Devanagari"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Base styling & subtle cosmic background glow */
+    body {
+      background-color: #0A0D14;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(212, 175, 55, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(212, 175, 55, 0.05) 0%, transparent 45%);
+      color: #F8F9FA;
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+      min-height: 100vh;
+    }
+
+    /* Glassmorphic Card */
+    .vedora-card {
+      background: rgba(17, 22, 34, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Soft Gold Gradient Button */
+    .btn-gold {
+      background: linear-gradient(135deg, #D4AF37 0%, #F3E5AB 55%, #C9A227 100%);
+      color: #0A0D14;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .btn-gold:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+      transform: translateY(-1px);
+    }
+    .btn-gold:active {
+      transform: translateY(0);
+    }
+
+    /* Active Top Navigation Tab */
+    .nav-tab {
+      position: relative;
+      transition: color 0.2s ease;
+    }
+    .nav-tab.active {
+      color: #F3E5AB;
+    }
+    .nav-tab.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -8px;
+      height: 2px;
+      background: linear-gradient(90deg, #D4AF37, #F3E5AB);
+      border-radius: 9999px;
+    }
+
+    /* Planet hover pulse in SVG */
+    .planet-node {
+      cursor: pointer;
+      transition: filter 0.2s ease, transform 0.2s ease;
+    }
+    .planet-node:hover {
+      filter: drop-shadow(0 0 8px rgba(243, 229, 171, 0.9));
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A0D14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.35);
+      border-radius: 9999px;
+    }
+
+    /* Smooth fade-in */
+    .fade-in {
+      animation: fadeIn 0.3s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold/30 selection:text-goldlight">
+
+  <!-- ==================== HEADER / NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 border-b border-gold/20 bg-obsidian/90 backdrop-blur-md">
+    <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-4 py-3.5">
+
+        <!-- Custom Brand Logo (Inline SVG) -->
+        <a href="#top" class="flex items-center gap-3 group">
+          <div class="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold/40 bg-cardbg shadow-lg shadow-gold/10 transition group-hover:border-gold">
+            <!-- Minimalist Gold Monogram: Crescent Moon + Elegant 'V' + 8-Pointed Radiant Star -->
+            <svg viewBox="0 0 64 64" class="h-9 w-9" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="The Vedora Logo">
+              <defs>
+                <linearGradient id="vedoraGold" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#F3E5AB" />
+                  <stop offset="50%" stop-color="#D4AF37" />
+                  <stop offset="100%" stop-color="#AA8020" />
+                </linearGradient>
+              </defs>
+              <!-- Outer Sacred Ring -->
+              <circle cx="32" cy="32" r="28" stroke="url(#vedoraGold)" stroke-width="1.6" opacity="0.9" />
+              <!-- Crescent Moon embracing bottom -->
+              <path
+                d="M15 36C15.8 45.8 23.2 52.8 32 52.8C40.8 52.8 48.2 45.8 49 36C45.8 43.2 39.4 47.4 32 47.4C24.6 47.4 18.2 43.2 15 36Z"
+                fill="url(#vedoraGold)"
+              />
+              <!-- Elegant Serif-like 'V' -->
+              <path
+                d="M17.5 18L32 46L46.5 18"
+                stroke="url(#vedoraGold)"
+                stroke-width="3.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <!-- Inner delicate serif caps on V -->
+              <path d="M14.5 18H21" stroke="url(#vedoraGold)" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M43 18H49.5" stroke="url(#vedoraGold)" stroke-width="1.8" stroke-linecap="round" />
+              <!-- 8-Pointed Radiant Sun Star inside V -->
+              <path
+                d="M32 14L33.6 22.4L42 24L33.6 25.6L32 34L30.4 25.6L22 24L30.4 22.4L32 14Z"
+                fill="url(#vedoraGold)"
+              />
+              <path
+                d="M26 18L30.2 22.2M38 18L33.8 22.2M26 30L30.2 25.8M38 30L33.8 25.8"
+                stroke="#F3E5AB"
+                stroke-width="1.2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <h1 class="font-serif text-lg sm:text-xl font-semibold tracking-wider text-ivory">THE VEDORA</h1>
+            <p class="text-[10px] sm:text-[11px] tracking-wide text-goldlight/80" data-i18n="brandSubtitle">
+              Drik Panchang · Kundali · AI Astrologers
+            </p>
+          </div>
+        </a>
+
+        <!-- Right Controls: Language Switcher & Status Badge -->
+        <div class="flex items-center gap-3">
+          <!-- Language Selector -->
+          <div class="relative flex items-center rounded-full border border-gold/30 bg-cardbg px-2.5 py-1.5 text-xs">
+            <svg class="mr-1.5 h-3.5 w-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" />
+            </svg>
+            <select
+              id="langSelect"
+              aria-label="Language Selector"
+              class="bg-transparent text-ivory font-medium outline-none cursor-pointer pr-1"
+            >
+              <option value="en" class="bg-cardbg text-ivory">EN</option>
+              <option value="hi" class="bg-cardbg text-ivory">हिंदी</option>
+            </select>
+          </div>
+
+          <!-- 10 AI Online Status -->
+          <div class="hidden sm:flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-[11px] font-medium text-emerald-300">
+            <span class="relative flex h-2 w-2">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
+            </span>
+            <span data-i18n="aiStatus">10 AI Online · 24/7</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Navigation Tabs -->
+      <nav class="flex items-center gap-5 overflow-x-auto pb-3 pt-1 text-xs sm:text-sm font-medium text-ivory/70 no-scrollbar" id="topNav">
+        <button class="nav-tab whitespace-nowrap pb-1 hover:text-goldlight" data-tab="dashboard" data-i18n="navDashboard">Dashboard</button>
+        <button class="nav-tab whitespace-nowrap pb-1 hover:text-goldlight" data-tab="panchang" data-i18n="navPanchang">Daily Panchang</button>
+        <button class="nav-tab whitespace-nowrap pb-1 hover:text-goldlight" data-tab="calendar" data-i18n="navCalendar">Hindu Calendar</button>
+        <button class="nav-tab active whitespace-nowrap pb-1 hover:text-goldlight" data-tab="kundali" data-i18n="navKundali">Kundali &amp; Matching</button>
+        <button class="nav-tab whitespace-nowrap pb-1 hover:text-goldlight" data-tab="gochar" data-i18n="navGochar">Gochar &amp; Muhurat</button>
+        <button class="nav-tab whitespace-nowrap pb-1 hover:text-goldlight" data-tab="astrologers" data-i18n="navAstrologers">AI Astrologers (10)</button>
+        <button class="nav-tab whitespace-nowrap pb-1 hover:text-goldlight" data-tab="rashifal" data-i18n="navRashifal">Rashifal</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main id="top" class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- Sub-Tabs (Visible on Kundali & Matching view) -->
+    <div id="kundaliSubTabs" class="flex justify-center">
+      <div class="inline-flex flex-wrap justify-center gap-1 rounded-full border border-gold/25 bg-cardbg p-1">
+        <button
+          id="subTabJanam"
+          class="rounded-full px-5 py-2 text-xs sm:text-sm font-medium transition btn-gold"
+          data-i18n="subJanam"
+        >
+          Janam Kundali (Dasha, Drishti &amp; Yoga)
+        </button>
+        <button
+          id="subTabMilan"
+          class="rounded-full px-5 py-2 text-xs sm:text-sm font-medium text-ivory/80 hover:text-goldlight transition"
+          data-i18n="subMilan"
+        >
+          Kundali Milan (36 Guna Ashta Koota)
+        </button>
+      </div>
+    </div>
+
+    <!-- ============ SECTION 1: KUNDALI WORKSPACE (3-Column Grid) ============ -->
+    <section id="view-kundali" class="fade-in">
+      <!-- Janam Kundali 3-Column Grid -->
+      <div id="janamWorkspace" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+        <!-- LEFT CARD: Your Janam Kundali Form -->
+        <div class="lg:col-span-4 vedora-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <h2 class="font-serif text-xl font-semibold text-ivory mb-1" data-i18n="formTitle">Your Janam Kundali</h2>
+            <p class="text-xs text-ivory/60 mb-5" id="chartOwnerBadge">Showing chart for: <span class="text-goldlight font-medium">Aarav Sharma</span></p>
+
+            <form id="kundaliForm" class="space-y-4">
+              <div>
+                <label for="fullName" class="block text-xs font-medium text-ivory/80 mb-1.5" data-i18n="lblName">Full Name</label>
+                <input
+                  id="fullName"
+                  type="text"
+                  value="Aarav Sharma"
+                  placeholder="Enter full name"
+                  class="w-full rounded-xl border border-gold/25 bg-obsidian/70 px-3.5 py-2.5 text-sm text-ivory placeholder-ivory/35 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
+                />
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label for="dob" class="block text-xs font-medium text-ivory/80 mb-1.5" data-i18n="lblDob">Date of Birth</label>
+                  <input
+                    id="dob"
+                    type="date"
+                    value="1998-07-15"
+                    class="w-full rounded-xl border border-gold/25 bg-obsidian/70 px-3 py-2.5 text-sm text-ivory focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
+                  />
+                </div>
+                <div>
+                  <label for="tob" class="block text-xs font-medium text-ivory/80 mb-1.5" data-i18n="lblTob">Time of Birth</label>
+                  <input
+                    id="tob"
+                    type="time"
+                    value="06:45"
+                    class="w-full rounded-xl border border-gold/25 bg-obsidian/70 px-3 py-2.5 text-sm text-ivory focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="pob" class="block text-xs font-medium text-ivory/80 mb-1.5" data-i18n="lblPob">Birth Place</label>
+                <input
+                  id="pob"
+                  type="text"
+                  value="Jaipur, Rajasthan, India"
+                  placeholder="City, State"
+                  class="w-full rounded-xl border border-gold/25 bg-obsidian/70 px-3.5 py-2.5 text-sm text-ivory placeholder-ivory/35 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
+                />
+              </div>
+
+              <button type="submit" class="w-full rounded-xl py-3 text-sm btn-gold mt-2" data-i18n="btnUpdateChart">
+                Update Chart
+              </button>
+            </form>
+          </div>
+
+          <div id="formToast" class="mt-4 hidden rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-300 text-center"></div>
+        </div>
+
+        <!-- CENTER CARD: Interactive North Indian Diamond Kundali -->
+        <div class="lg:col-span-4 vedora-card rounded-2xl p-5 sm:p-6 flex flex-col items-center justify-center relative">
+          <div class="w-full flex items-center justify-between mb-3">
+            <h2 class="font-serif text-lg font-semibold text-ivory" data-i18n="chartTitle">Lagna Kundali (D-1)</h2>
+            <span class="rounded-full border border-gold/30 bg-gold/10 px-2.5 py-0.5 text-[11px] text-goldlight" data-i18n="chartStyle">North Indian</span>
+          </div>
+
+          <!-- Responsive SVG Wrapper -->
+          <div class="relative w-full max-w-[360px] aspect-square">
+            <svg id="kundaliSvg" viewBox="0 0 400 400" class="w-full h-full select-none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Background & Outer Frame -->
+              <rect x="8" y="8" width="384" height="384" rx="6" fill="rgba(10, 13, 20, 0.75)" stroke="#D4AF37" stroke-width="1.8" />
+              <!-- Diagonals -->
+              <line x1="8" y1="8" x2="392" y2="392" stroke="#D4AF37" stroke-width="1.2" opacity="0.85" />
+              <line x1="392" y1="8" x2="8" y2="392" stroke="#D4AF37" stroke-width="1.2" opacity="0.85" />
+              <!-- Inner Diamond -->
+              <polygon points="200,8 392,200 200,392 8,200" fill="none" stroke="#D4AF37" stroke-width="1.4" opacity="0.95" />
+
+              <!-- House Numbers (Rashi Numbers) -->
+              <g font-family="Inter, sans-serif" font-size="11" fill="rgba(243, 229, 171, 0.7)" text-anchor="middle">
+                <text x="200" y="176">1</text>  <!-- House 1 (Top Center) -->
+                <text x="108" y="86">2</text>   <!-- House 2 -->
+                <text x="66" y="128">3</text>   <!-- House 3 -->
+                <text x="168" y="204">4</text>  <!-- House 4 (Left Center) -->
+                <text x="66" y="280">5</text>   <!-- House 5 -->
+                <text x="108" y="324">6</text>  <!-- House 6 -->
+                <text x="200" y="232">7</text>  <!-- House 7 (Bottom Center) -->
+                <text x="292" y="324">8</text>  <!-- House 8 -->
+                <text x="334" y="280">9</text>  <!-- House 9 -->
+                <text x="232" y="204">10</text> <!-- House 10 (Right Center) -->
+                <text x="334" y="128">11</text> <!-- House 11 -->
+                <text x="292" y="86">12</text>  <!-- House 12 -->
+              </g>
+
+              <!-- Interactive Planet Nodes container populated by JS -->
+              <g id="planetNodes"></g>
+            </svg>
+
+            <!-- Floating Interactive Tooltip -->
+            <div
+              id="planetTooltip"
+              class="pointer-events-none absolute z-30 hidden min-w-[155px] rounded-xl border border-gold/40 bg-cardbg/95 p-3 text-xs shadow-2xl backdrop-blur-md"
+            >
+              <div id="ttName" class="font-serif text-sm font-semibold text-goldlight mb-1"></div>
+              <div class="space-y-0.5 text-ivory/80">
+                <div class="flex justify-between"><span class="text-ivory/50">Rashi:</span> <span id="ttRashi"></span></div>
+                <div class="flex justify-between"><span class="text-ivory/50">Degree:</span> <span id="ttDegree"></span></div>
+                <div class="flex justify-between"><span class="text-ivory/50">Nakshatra:</span> <span id="ttNakshatra"></span></div>
+                <div class="flex justify-between"><span class="text-ivory/50">Bhava:</span> <span id="ttBhava"></span></div>
+              </div>
+            </div>
+          </div>
+
+          <p class="mt-3 text-[11px] text-ivory/50 text-center" data-i18n="chartHint">
+            Hover or tap any planet symbol to view degree, rashi &amp; nakshatra
+          </p>
+        </div>
+
+        <!-- RIGHT CARD: Graha Sthiti Table -->
+        <div class="lg:col-span-4 vedora-card rounded-2xl p-5 sm:p-6 flex flex-col">
+          <h2 class="font-serif text-xl font-semibold text-ivory mb-4" data-i18n="tableTitle">
+            Graha Sthiti · Nakshatra · Bhava
+          </h2>
+
+          <div class="overflow-x-auto flex-1">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-gold/25 text-[11px] uppercase tracking-wider text-goldlight/80">
+                  <th class="pb-2.5 pr-2 font-medium" data-i18n="thGraha">Graha</th>
+                  <th class="pb-2.5 px-2 font-medium" data-i18n="thRashi">Rashi</th>
+                  <th class="pb-2.5 px-2 font-medium" data-i18n="thDeg">Deg</th>
+                  <th class="pb-2.5 px-2 font-medium" data-i18n="thNakshatra">Nakshatra</th>
+                  <th class="pb-2.5 pl-2 text-right font-medium" data-i18n="thBhava">Bhava</th>
+                </tr>
+              </thead>
+              <tbody id="grahaTableBody" class="divide-y divide-gold/10 text-ivory/90">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kundali Milan Sub-view (Hidden by default) -->
+      <div id="milanWorkspace" class="hidden vedora-card rounded-2xl p-6 sm:p-8 fade-in">
+        <div class="max-w-3xl mx-auto text-center">
+          <h2 class="font-serif text-2xl font-semibold text-goldlight mb-2" data-i18n="milanHeading">
+            Kundali Milan — 36 Guna Ashta Koota Matching
+          </h2>
+          <p class="text-sm text-ivory/70 mb-6" data-i18n="milanSub">
+            Compare compatibility between bride and groom using authentic Vedic Ashta Koota calculation.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left mb-6">
+            <div class="rounded-xl border border-gold/20 bg-obsidian/60 p-4">
+              <div class="text-xs uppercase tracking-wider text-goldlight mb-2" data-i18n="brideLabel">Bride Details</div>
+              <input type="text" placeholder="Full Name" class="w-full mb-2 rounded-lg border border-gold/20 bg-cardbg px-3 py-2 text-sm text-ivory focus:border-gold focus:outline-none" />
+              <input type="date" class="w-full rounded-lg border border-gold/20 bg-cardbg px-3 py-2 text-sm text-ivory focus:border-gold focus:outline-none" />
+            </div>
+            <div class="rounded-xl border border-gold/20 bg-obsidian/60 p-4">
+              <div class="text-xs uppercase tracking-wider text-goldlight mb-2" data-i18n="groomLabel">Groom Details</div>
+              <input type="text" placeholder="Full Name" class="w-full mb-2 rounded-lg border border-gold/20 bg-cardbg px-3 py-2 text-sm text-ivory focus:border-gold focus:outline-none" />
+              <input type="date" class="w-full rounded-lg border border-gold/20 bg-cardbg px-3 py-2 text-sm text-ivory focus:border-gold focus:outline-none" />
+            </div>
+          </div>
+          <div class="inline-flex items-center gap-3 rounded-2xl border border-gold/30 bg-gold/10 px-6 py-3">
+            <span class="font-serif text-3xl font-bold text-goldlight">28.5 / 36</span>
+            <span class="text-xs text-ivory/80 text-left">Sample Guna Score<br /><strong class="text-emerald-300">Uttam (Very Good Match)</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 2: OTHER NAV TAB PREVIEW BANNER ============ -->
+    <section id="view-other" class="hidden fade-in vedora-card rounded-2xl p-6 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block rounded-full border border-gold/30 bg-gold/10 px-3 py-1 text-[11px] text-goldlight mb-2" id="otherBadge">Module</span>
+          <h2 class="font-serif text-2xl font-semibold text-ivory" id="otherTitle">Section Title</h2>
+          <p class="mt-2 text-sm text-ivory/70 max-w-2xl" id="otherDesc"></p>
+        </div>
+        <button id="backToKundali" class="shrink-0 rounded-xl px-5 py-2.5 text-sm btn-gold" data-i18n="btnBackKundali">
+          Open Kundali Workspace
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 3: BOTTOM ROW CARDS ============ -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- Today's Panchang -->
+      <div class="lg:col-span-6 vedora-card rounded-2xl p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="font-serif text-xl font-semibold text-ivory" data-i18n="panchangTitle">Today's Panchang</h2>
+          <span class="text-xs text-goldlight" id="todayDateLabel"></span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+          <div class="rounded-xl border border-gold/15 bg-obsidian/60 p-3">
+            <div class="text-[11px] text-ivory/50 mb-1" data-i18n="lblTithi">Tithi</div>
+            <div class="text-sm font-medium text-goldlight">Shukla Saptami</div>
+          </div>
+          <div class="rounded-xl border border-gold/15 bg-obsidian/60 p-3">
+            <div class="text-[11px] text-ivory/50 mb-1" data-i18n="lblNakshatra">Nakshatra</div>
+            <div class="text-sm font-medium text-ivory">Rohini</div>
+          </div>
+          <div class="rounded-xl border border-gold/15 bg-obsidian/60 p-3">
+            <div class="text-[11px] text-ivory/50 mb-1" data-i18n="lblYoga">Yoga</div>
+            <div class="text-sm font-medium text-ivory">Siddha Yoga</div>
+          </div>
+          <div class="rounded-xl border border-gold/15 bg-obsidian/60 p-3">
+            <div class="text-[11px] text-ivory/50 mb-1" data-i18n="lblKarana">Karana</div>
+            <div class="text-sm font-medium text-ivory">Vanija</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4 text-xs text-ivory/75 border-t border-gold/15 pt-3.5">
+          <div class="flex items-center gap-1.5">
+            <span class="text-gold">☀</span>
+            <span data-i18n="lblSunrise">Sunrise:</span>
+            <strong class="text-ivory">07:14 AM</strong>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-gold">☽</span>
+            <span data-i18n="lblSunset">Sunset:</span>
+            <strong class="text-ivory">05:38 PM</strong>
+          </div>
+          <div class="flex items-center gap-1.5 sm:ml-auto">
+            <span class="text-goldlight" data-i18n="lblAbhijit">Abhijit Muhurat:</span>
+            <strong class="text-emerald-300">12:04 PM – 12:47 PM</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ask 10 AI Astrologers -->
+      <div class="lg:col-span-6 vedora-card rounded-2xl p-5 sm:p-6 flex flex-col">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-serif text-xl font-semibold text-ivory" data-i18n="aiChatTitle">Ask 10 AI Astrologers</h2>
+          <span class="flex items-center gap-1.5 text-[11px] text-emerald-300">
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+            <span data-i18n="aiReady">Ready to guide</span>
+          </span>
+        </div>
+
+        <div id="chatMessages" class="flex-1 max-h-40 overflow-y-auto space-y-2.5 mb-3 pr-1">
+          <div class="rounded-xl border border-gold/20 bg-obsidian/70 px-3.5 py-2.5 text-xs text-ivory/90">
+            <span class="font-semibold text-goldlight">Acharya Veda AI:</span>
+            <span data-i18n="aiWelcome">Namaste! Ask me anything about your career, marriage yoga, Sade Sati, or today's muhurat.</span>
+          </div>
+        </div>
+
+        <form id="chatForm" class="flex items-center gap-2">
+          <input
+            id="chatInput"
+            type="text"
+            placeholder="Ask a Vedic astrology question..."
+            data-i18n-placeholder="chatPlaceholder"
+            class="flex-1 rounded-xl border border-gold/25 bg-obsidian/70 px-3.5 py-2.5 text-xs sm:text-sm text-ivory placeholder-ivory/40 focus:border-gold focus:outline-none"
+          />
+          <button type="submit" class="rounded-xl px-4 py-2.5 text-xs sm:text-sm btn-gold shrink-0" data-i18n="btnAsk">
+            Ask
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-8 border-t border-gold/15 py-5 text-center text-xs text-ivory/45">
+    © 2026 THE VEDORA · <span data-i18n="footerTag">Luxury Minimalist Vedic Astrology Platform</span>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // 1. Translation Dictionary (English & Hindi)
+    const i18n = {
+      en: {
+        brandSubtitle: 'Drik Panchang · Kundali · AI Astrologers',
+        aiStatus: '10 AI Online · 24/7',
+        navDashboard: 'Dashboard',
+        navPanchang: 'Daily Panchang',
+        navCalendar: 'Hindu Calendar',
+        navKundali: 'Kundali & Matching',
+        navGochar: 'Gochar & Muhurat',
+        navAstrologers: 'AI Astrologers (10)',
+        navRashifal: 'Rashifal',
+        subJanam: 'Janam Kundali (Dasha, Drishti & Yoga)',
+        subMilan: 'Kundali Milan (36 Guna Ashta Koota)',
+        formTitle: 'Your Janam Kundali',
+        lblName: 'Full Name',
+        lblDob: 'Date of Birth',
+        lblTob: 'Time of Birth',
+        lblPob: 'Birth Place',
+        btnUpdateChart: 'Update Chart',
+        chartTitle: 'Lagna Kundali (D-1)',
+        chartStyle: 'North Indian',
+        chartHint: 'Hover or tap any planet symbol to view degree, rashi & nakshatra',
+        tableTitle: 'Graha Sthiti · Nakshatra · Bhava',
+        thGraha: 'Graha',
+        thRashi: 'Rashi',
+        thDeg: 'Deg',
+        thNakshatra: 'Nakshatra',
+        thBhava: 'Bhava',
+        milanHeading: 'Kundali Milan — 36 Guna Ashta Koota Matching',
+        milanSub: 'Compare compatibility between bride and groom using authentic Vedic Ashta Koota calculation.',
+        brideLabel: 'Bride Details',
+        groomLabel: 'Groom Details',
+        btnBackKundali: 'Open Kundali Workspace',
+        panchangTitle: "Today's Panchang",
+        lblTithi: 'Tithi',
+        lblNakshatra: 'Nakshatra',
+        lblYoga: 'Yoga',
+        lblKarana: 'Karana',
+        lblSunrise: 'Sunrise:',
+        lblSunset: 'Sunset:',
+        lblAbhijit: 'Abhijit Muhurat:',
+        aiChatTitle: 'Ask 10 AI Astrologers',
+        aiReady: 'Ready to guide',
+        aiWelcome: "Namaste! Ask me anything about your career, marriage yoga, Sade Sati, or today's muhurat.",
+        chatPlaceholder: 'Ask a Vedic astrology question...',
+        btnAsk: 'Ask',
+        footerTag: 'Luxury Minimalist Vedic Astrology Platform',
+      },
+      hi: {
+        brandSubtitle: 'दृक पंचांग · कुंडली · एआई ज्योतिषी',
+        aiStatus: '10 एआई ऑनलाइन · 24/7',
+        navDashboard: 'डैशबोर्ड',
+        navPanchang: 'दैनिक पंचांग',
+        navCalendar: 'हिंदू कैलेंडर',
+        navKundali: 'कुंडली और मिलान',
+        navGochar: 'गोचर और मुहूर्त',
+        navAstrologers: 'एआई ज्योतिषी (10)',
+        navRashifal: 'राशिफल',
+        subJanam: 'जन्म कुंडली (दशा, दृष्टि एवं योग)',
+        subMilan: 'कुंडली मिलान (36 गुण अष्टकूट)',
+        formTitle: 'आपकी जन्म कुंडली',
+        lblName: 'पूरा नाम',
+        lblDob: 'जन्म तिथि',
+        lblTob: 'जन्म समय',
+        lblPob: 'जन्म स्थान',
+        btnUpdateChart: 'कुंडली अपडेट करें',
+        chartTitle: 'लग्न कुंडली (D-1)',
+        chartStyle: 'उत्तर भारतीय',
+        chartHint: 'अंश, राशि और नक्षत्र देखने के लिए किसी भी ग्रह पर कर्सर ले जाएं या टैप करें',
+        tableTitle: 'ग्रह स्थिति · नक्षत्र · भाव',
+        thGraha: 'ग्रह',
+        thRashi: 'राशि',
+        thDeg: 'अंश',
+        thNakshatra: 'नक्षत्र',
+        thBhava: 'भाव',
+        milanHeading: 'कुंडली मिलान — 36 गुण अष्टकूट मिलान',
+        milanSub: 'प्रामाणिक वैदिक अष्टकूट गणना द्वारा वर और वधू की अनुकूलता की जांच करें।',
+        brideLabel: 'वधू विवरण',
+        groomLabel: 'वर विवरण',
+        btnBackKundali: 'कुंडली कार्यक्षेत्र खोलें',
+        panchangTitle: 'आज का पंचांग',
+        lblTithi: 'तिथि',
+        lblNakshatra: 'नक्षत्र',
+        lblYoga: 'योग',
+        lblKarana: 'करण',
+        lblSunrise: 'सूर्योदय:',
+        lblSunset: 'सूर्यास्त:',
+        lblAbhijit: 'अभिजीत मुहूर्त:',
+        aiChatTitle: '10 एआई ज्योतिषियों से पूछें',
+        aiReady: 'मार्गदर्शन हेतु तैयार',
+        aiWelcome: 'नमस्ते! करियर, विवाह योग, साढ़े साती या आज के मुहूर्त के बारे में कुछ भी पूछें।',
+        chatPlaceholder: 'वैदिक ज्योतिष का प्रश्न लिखें...',
+        btnAsk: 'पूछें',
+        footerTag: 'प्रीमियम मिनिमलिस्ट वैदिक ज्योतिष मंच',
+      },
+    };
+
+    // 2. Planetary Data (Used in both SVG Diamond Chart & Graha Table)
+    const planets = [
+      { code: 'Su', name: 'Sun (Surya)', rashi: 'Cancer', deg: '22°32′', nakshatra: 'Ashlesha', bhava: 1, x: 200, y: 112 },
+      { code: 'Mo', name: 'Moon (Chandra)', rashi: 'Taurus', deg: '14°18′', nakshatra: 'Rohini', bhava: 2, x: 108, y: 52 },
+      { code: 'Ma', name: 'Mars (Mangal)', rashi: 'Gemini', deg: '08°45′', nakshatra: 'Ardra', bhava: 3, x: 46, y: 104 },
+      { code: 'Me', name: 'Mercury (Budh)', rashi: 'Leo', deg: '16°20′', nakshatra: 'Purva Phalguni', bhava: 4, x: 114, y: 200 },
+      { code: 'Ju', name: 'Jupiter (Guru)', rashi: 'Sagittarius', deg: '11°52′', nakshatra: 'Moola', bhava: 7, x: 200, y: 294 },
+      { code: 'Ve', name: 'Venus (Shukra)', rashi: 'Virgo', deg: '06°14′', nakshatra: 'Uttara Phalguni', bhava: 10, x: 288, y: 200 },
+      { code: 'Sa', name: 'Saturn (Shani)', rashi: 'Aquarius', deg: '27°05′', nakshatra: 'Purva Bhadrapada', bhava: 11, x: 350, y: 104 },
+      { code: 'Ra', name: 'Rahu', rashi: 'Capricorn', deg: '19°10′', nakshatra: 'Shravana', bhava: 9, x: 350, y: 296 },
+      { code: 'Ke', name: 'Ketu', rashi: 'Cancer', deg: '19°10′', nakshatra: 'Ashlesha', bhava: 3, x: 46, y: 296 },
+    ];
+
+    // Render Graha Sthiti Table
+    function renderGrahaTable() {
+      const tbody = document.getElementById('grahaTableBody');
+      tbody.innerHTML = planets
+        .slice(0, 7) // Sun to Saturn
+        .map(
+          (p) => `
+          <tr class="hover:bg-gold/5 transition">
+            <td class="py-2.5 pr-2 font-medium text-goldlight">${p.name.split(' ')[0]}</td>
+            <td class="py-2.5 px-2 text-ivory/85">${p.rashi}</td>
+            <td class="py-2.5 px-2 font-mono text-xs text-ivory/75">${p.deg}</td>
+            <td class="py-2.5 px-2 text-ivory/75">${p.nakshatra}</td>
+            <td class="py-2.5 pl-2 text-right font-semibold text-gold">${p.bhava}</td>
+          </tr>
+        `
+        )
+        .join('');
+    }
+
+    // Render SVG Planet Nodes + Tooltip Events
+    function renderPlanetNodes() {
+      const group = document.getElementById('planetNodes');
+      const tooltip = document.getElementById('planetTooltip');
+
+      group.innerHTML = planets
+        .map(
+          (p, i) => `
+          <g class="planet-node" data-idx="${i}">
+            <circle cx="${p.x}" cy="${p.y}" r="14" fill="rgba(212, 175, 55, 0.16)" stroke="#D4AF37" stroke-width="1" />
+            <text x="${p.x}" y="${p.y + 4}" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#F3E5AB">${p.code}</text>
+          </g>
+        `
+        )
+        .join('');
+
+      group.querySelectorAll('.planet-node').forEach((node) => {
+        const showTip = (e) => {
+          const p = planets[node.getAttribute('data-idx')];
+          document.getElementById('ttName').textContent = p.name;
+          document.getElementById('ttRashi').textContent = p.rashi;
+          document.getElementById('ttDegree').textContent = p.deg;
+          document.getElementById('ttNakshatra').textContent = p.nakshatra;
+          document.getElementById('ttBhava').textContent = p.bhava;
+          tooltip.classList.remove('hidden');
+
+          // Smart positioning inside chart wrapper
+          const leftPct = (p.x / 400) * 100;
+          const topPct = (p.y / 400) * 100;
+          tooltip.style.left = leftPct > 55 ? '8%' : '52%';
+          tooltip.style.top = topPct > 60 ? '18%' : '62%';
+        };
+
+        node.addEventListener('mouseenter', showTip);
+        node.addEventListener('click', showTip);
+        node.addEventListener('mouseleave', () => tooltip.classList.add('hidden'));
+      });
+    }
+
+    // 3. Language Switcher Logic
+    function applyLanguage(lang) {
+      const dict = i18n[lang] || i18n.en;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key]) el.placeholder = dict[key];
+      });
+      document.documentElement.lang = lang;
+    }
+
+    document.getElementById('langSelect').addEventListener('change', (e) => {
+      applyLanguage(e.target.value);
+    });
+
+    // 4. Top Navigation Tab Switching
+    const otherInfo = {
+      dashboard: { title: 'Personalized Vedic Dashboard', desc: 'Overview of your daily Moon transit, active Mahadasha period, lucky color, and key planetary highlights.' },
+      panchang: { title: 'Detailed Drik Panchang', desc: 'Full sunrise/sunset, Tithi, Nakshatra, Yoga, Karana, Rahu Kaal, Yamaganda, and Choghadiya timings for your city.' },
+      calendar: { title: 'Hindu Calendar & Vrat Festival List', desc: 'Monthly Ekadashi, Purnima, Amavasya, Pradosh Vrat, and major Hindu festivals with exact tithi timings.' },
+      gochar: { title: 'Gochar (Transits) & Shubh Muhurat', desc: 'Track current planetary transits across zodiac signs and find auspicious muhurats for marriage, business, or griha pravesh.' },
+      astrologers: { title: '10 Specialized AI Astrologers', desc: 'Consult our dedicated panel of AI Vedic experts covering Parashari, KP Astrology, Nadi, Vastu, and Numerology 24/7.' },
+      rashifal: { title: 'Daily, Weekly & Monthly Rashifal', desc: 'Personalized horoscope predictions for all 12 Rashis based on Moon sign transit and Nakshatra strength.' },
+    };
+
+    document.querySelectorAll('.nav-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-tab').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const tab = btn.getAttribute('data-tab');
+
+        const viewKundali = document.getElementById('view-kundali');
+        const subTabs = document.getElementById('kundaliSubTabs');
+        const viewOther = document.getElementById('view-other');
+
+        if (tab === 'kundali') {
+          viewKundali.classList.remove('hidden');
+          subTabs.classList.remove('hidden');
+          viewOther.classList.add('hidden');
+        } else {
+          viewKundali.classList.add('hidden');
+          subTabs.classList.add('hidden');
+          viewOther.classList.remove('hidden');
+          const info = otherInfo[tab] || { title: btn.textContent, desc: 'Explore detailed Vedic insights in this module.' };
+          document.getElementById('otherBadge').textContent = btn.textContent;
+          document.getElementById('otherTitle').textContent = info.title;
+          document.getElementById('otherDesc').textContent = info.desc;
+        }
+      });
+    });
+
+    document.getElementById('backToKundali').addEventListener('click', () => {
+      document.querySelector('.nav-tab[data-tab="kundali"]').click();
+    });
+
+    // 5. Sub-tabs (Janam Kundali vs Kundali Milan)
+    const subTabJanam = document.getElementById('subTabJanam');
+    const subTabMilan = document.getElementById('subTabMilan');
+    const janamWorkspace = document.getElementById('janamWorkspace');
+    const milanWorkspace = document.getElementById('milanWorkspace');
+
+    subTabJanam.addEventListener('click', () => {
+      subTabJanam.className = 'rounded-full px-5 py-2 text-xs sm:text-sm font-medium transition btn-gold';
+      subTabMilan.className = 'rounded-full px-5 py-2 text-xs sm:text-sm font-medium text-ivory/80 hover:text-goldlight transition';
+      janamWorkspace.classList.remove('hidden');
+      milanWorkspace.classList.add('hidden');
+    });
+
+    subTabMilan.addEventListener('click', () => {
+      subTabMilan.className = 'rounded-full px-5 py-2 text-xs sm:text-sm font-medium transition btn-gold';
+      subTabJanam.className = 'rounded-full px-5 py-2 text-xs sm:text-sm font-medium text-ivory/80 hover:text-goldlight transition';
+      milanWorkspace.classList.remove('hidden');
+      janamWorkspace.classList.add('hidden');
+    });
+
+    // 6. Update Kundali Form Handler
+    document.getElementById('kundaliForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('fullName').value.trim() || 'Guest';
+      const pob = document.getElementById('pob').value.trim() || 'India';
+      document.getElementById('chartOwnerBadge').innerHTML = `Showing chart for: <span class="text-goldlight font-medium">${name}</span> (${pob})`;
+
+      const toast = document.getElementById('formToast');
+      toast.textContent = `✓ Kundali chart updated for ${name}`;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3000);
+    });
+
+    // 7. Interactive AI Astrologer Chat Preview
+    const sampleReplies = [
+      'Your Moon in Rohini gives strong emotional intuition and creative success. Jupiter’s aspect supports career growth this quarter.',
+      'According to your D-1 chart, Venus in the 10th house indicates favourable progress in partnerships and public recognition.',
+      'Today’s Abhijit Muhurat (12:04 PM – 12:47 PM) is ideal for starting important conversations or signing new agreements.',
+      'Strengthening Saturn through disciplined routines and Saturday charity will bring steady long-term stability.',
+    ];
+
+    document.getElementById('chatForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const box = document.getElementById('chatMessages');
+      // Append User message
+      const userDiv = document.createElement('div');
+      userDiv.className = 'ml-auto max-w-[85%] rounded-xl bg-gold/15 border border-gold/30 px-3.5 py-2 text-xs text-ivory text-right';
+      userDiv.textContent = text;
+      box.appendChild(userDiv);
+      input.value = '';
+      box.scrollTop = box.scrollHeight;
+
+      // Simulated AI Reply
+      setTimeout(() => {
+        const reply = sampleReplies[Math.floor(Math.random() * sampleReplies.length)];
+        const aiDiv = document.createElement('div');
+        aiDiv.className = 'rounded-xl border border-gold/20 bg-obsidian/70 px-3.5 py-2.5 text-xs text-ivory/90 fade-in';
+        aiDiv.innerHTML = `<span class="font-semibold text-goldlight">Acharya Veda AI:</span> ${reply}`;
+        box.appendChild(aiDiv);
+        box.scrollTop = box.scrollHeight;
+      }, 450);
+    });
+
+    // Initialize App
+    window.addEventListener('DOMContentLoaded', () => {
+      renderGrahaTable();
+      renderPlanetNodes();
+      const today = new Date();
+      document.getElementById('todayDateLabel').textContent = today.toLocaleDateString('en-IN', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+      });
+    });
+  </script>
+</body>
+</html>
