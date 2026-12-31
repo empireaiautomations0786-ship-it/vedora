@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>AI Astrologers (10) — THE VEDORA</title>
+ <style>
+ :root {
+ --bg: #0c0d10;
+ --surface: #14161b;
+ --surface-2: #1b1e25;
+ --border: rgba(212, 175, 106, 0.22);
+ --gold: #d4af6a;
+ --gold-strong: #e3c485;
+ --gold-dim: rgba(212, 175, 106, 0.14);
+ --text: #f3f1ec;
+ --muted: #9fa3ad;
+ --online: #4ade80;
+ }
+ * { box-sizing: border-box; margin: 0; padding: 0; }
+ body {
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+ background: radial-gradient(circle at top right, rgba(212,175,106,0.08), transparent 45%), var(--bg);
+ color: var(--text);
+ line-height: 1.5;
+ min-height: 100vh;
+ }
+ a { color: inherit; text-decoration: none; }
+ header {
+ position: sticky; top: 0; z-index: 50;
+ background: rgba(12, 13, 16, 0.9);
+ backdrop-filter: blur(12px);
+ border-bottom: 1px solid var(--border);
+ }
+ .nav-wrap {
+ max-width: 1280px; margin: 0 auto; padding: 14px 20px;
+ display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+ }
+ .brand { display: flex; align-items: center; gap: 10px; }
+ .brand-icon {
+ width: 34px; height: 34px; border-radius: 50%;
+ border: 1px solid var(--gold); display: grid; place-items: center;
+ color: var(--gold); font-weight: 700; background: var(--gold-dim);
+ }
+ .brand-title { font-weight: 700; letter-spacing: 0.08em; font-size: 15px; }
+ .brand-sub { font-size: 11px; color: var(--muted); }
+ nav { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+ nav a:hover, nav a.active { color: var(--text); }
+ nav a.active {
+ border: 1px solid var(--border); padding: 5px 11px; border-radius: 999px;
+ background: var(--gold-dim); color: var(--gold-strong);
+ }
+ .status-pill {
+ display: inline-flex; align-items: center; gap: 6px;
+ font-size: 12px; color: var(--online); border: 1px solid rgba(74,222,128,0.28);
+ background: rgba(74,222,128,0.08); padding: 5px 10px; border-radius: 999px;
+ }
+ .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--online); box-shadow: 0 0 8px var(--online); }
+
+ main { max-width: 1280px; margin: 0 auto; padding: 28px 20px 60px; }
+ .hero {
+ background: linear-gradient(135deg, var(--surface), #191a1f);
+ border: 1px solid var(--border); border-radius: 18px;
+ padding: 28px; margin-bottom: 24px;
+ display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
+ }
+ .badge {
+ display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.06em;
+ color: var(--gold-strong); background: var(--gold-dim); border: 1px solid var(--border);
+ padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+ }
+ .hero h1 { font-size: 30px; margin-bottom: 8px; }
+ .hero p { color: var(--muted); max-width: 640px; font-size: 14px; }
+ .btn {
+ cursor: pointer; border: none; border-radius: 999px; padding: 10px 18px;
+ font-weight: 600; font-size: 13px; transition: 0.2s;
+ }
+ .btn-gold { background: var(--gold); color: #111; }
+ .btn-gold:hover { background: var(--gold-strong); }
+ .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+ .btn-outline:hover { background: var(--gold-dim); color: var(--gold-strong); }
+
+ .layout { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; align-items: start; }
+ @media (max-width: 980px) { .layout { grid-template-columns: 1fr; } }
+
+ .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+ .chip {
+ cursor: pointer; border: 1px solid var(--border); background: var(--surface);
+ color: var(--muted); padding: 6px 12px; border-radius: 999px; font-size: 12px;
+ }
+ .chip.active, .chip:hover { background: var(--gold-dim); color: var(--gold-strong); border-color: var(--gold); }
+
+ .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 14px; }
+ .card {
+ background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+ padding: 16px; display: flex; flex-direction: column; gap: 10px;
+ transition: transform 0.15s, border-color 0.15s;
+ }
+ .card:hover, .card.selected { border-color: var(--gold); transform: translateY(-2px); }
+ .card-top { display: flex; align-items: center; gap: 12px; }
+ .avatar {
+ width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+ display: grid; place-items: center; font-weight: 700; font-size: 15px;
+ background: var(--gold-dim); color: var(--gold-strong); border: 1px solid var(--border);
+ }
+ .card h3 { font-size: 15px; }
+ .card .spec { font-size: 12px; color: var(--gold); }
+ .card .bio { font-size: 12px; color: var(--muted); flex: 1; }
+ .meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+
+ .chat-panel {
+ position: sticky; top: 82px;
+ background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+ overflow: hidden; display: flex; flex-direction: column; height: calc(100vh - 110px); min-height: 540px; max-height: 760px;
+ }
+ .chat-head {
+ padding: 14px 16px; border-bottom: 1px solid var(--border); background: var(--surface-2);
+ display: flex; align-items: center; justify-content: space-between; gap: 10px;
+ }
+ .chat-head-info { display: flex; align-items: center; gap: 10px; }
+ .chat-head h2 { font-size: 15px; }
+ .chat-head small { color: var(--online); font-size: 11px; display: block; }
+ .birth-bar {
+ padding: 10px 14px; border-bottom: 1px solid var(--border);
+ display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: rgba(255,255,255,0.015);
+ }
+ .birth-bar input {
+ width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text);
+ padding: 6px 8px; border-radius: 8px; font-size: 11px;
+ }
+ .messages { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+ .msg {
+ max-width: 88%; padding: 10px 13px; border-radius: 12px; font-size: 13px; line-height: 1.45;
+ }
+ .msg.ai { align-self: flex-start; background: var(--surface-2); border: 1px solid var(--border); }
+ .msg.user { align-self: flex-end; background: var(--gold); color: #111; font-weight: 500; }
+ .msg .sender { font-size: 10px; font-weight: 700; color: var(--gold); margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.04em; }
+ .quick-prompts { padding: 8px 14px; display: flex; gap: 6px; flex-wrap: wrap; border-top: 1px solid var(--border); }
+ .quick {
+ cursor: pointer; font-size: 11px; padding: 4px 9px; border-radius: 999px;
+ border: 1px solid var(--border); background: var(--bg); color: var(--muted);
+ }
+ .quick:hover { color: var(--gold-strong); border-color: var(--gold); }
+ .chat-input {
+ padding: 12px 14px; border-top: 1px solid var(--border);
+ display: flex; gap: 8px; background: var(--surface-2);
+ }
+ .chat-input input {
+ flex: 1; background: var(--bg); border: 1px solid var(--border); color: var(--text);
+ border-radius: 999px; padding: 10px 14px; font-size: 13px; outline: none;
+ }
+ .chat-input input:focus { border-color: var(--gold); }
+ </style>
+</head>
+<body>
+ <header>
+ <div class="nav-wrap">
+ <a class="brand" href="index.html">
+ <div class="brand-icon">V</div>
+ <div>
+ <div class="brand-title">THE VEDORA</div>
+ <div class="brand-sub">Drik Panchang • Kundali • AI Astrologers</div>
+ </div>
+ </a>
+ <nav>
+ <a href="index.html">Home</a>
+ <a href="kundali.html">Kundali &amp; Matching</a>
+ <a href="ai-astrologers.html" class="active">AI Astrologers (10)</a>
+ <a href="graha-shanti.html">Graha Shanti</a>
+ <a href="vastu-pooja.html">Vastu Pooja</a>
+ <span class="status-pill"><span class="dot"></span> 10 AI Online • 24/7</span>
+ </nav>
+ </div>
+ </header>
+
+ <main>
+ <section class="hero">
+ <div>
+ <span class="badge">AI Astrologers (10)</span>
+ <h1>Consult 10 Specialized Vedic AI Astrologers</h1>
+ <p>Select an astrologer below for instant guidance on Kundali, Career, Marriage Yoga, Sade Sati, Muhurat, Vastu Shastra, or Graha Shanti remedies. Enter your birth details inside the chat for personalized insights.</p>
+ </div>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;">
+ <button class="btn btn-gold" onclick="selectAstrologer(0)">Start with Acharya Veda AI</button>
+ <a class="btn btn-outline" href="graha-shanti.html">Explore Graha Shanti</a>
+ </div>
+ </section>
+
+ <div class="layout">
+ <section>
+ <div class="filters" id="filters"></div>
+ <div class="grid" id="astroGrid"></div>
+ </section>
+
+ <aside class="chat-panel">
+ <div class="chat-head">
+ <div class="chat-head-info">
+ <div class="avatar" id="chatAvatar">AV</div>
+ <div>
+ <h2 id="chatName">Acharya Veda AI</h2>
+ <small id="chatSpec">Vedic Kundali &amp; General Guidance • Online</small>
+ </div>
+ </div>
+ <button class="btn btn-outline" style="padding:6px 12px;font-size:11px;" onclick="clearChat()">Clear</button>
+ </div>
+ <div class="birth-bar">
+ <input type="date" id="dob" title="Date of Birth" />
+ <input type="time" id="tob" title="Time of Birth" />
+ <input type="text" id="pob" placeholder="Birth City" />
+ </div>
+ <div class="messages" id="messages"></div>
+ <div class="quick-prompts" id="quickPrompts"></div>
+ <form class="chat-input" onsubmit="sendMessage(event)">
+ <input type="text" id="userInput" placeholder="Ask a Vedic astrology question..." autocomplete="off" />
+ <button type="submit" class="btn btn-gold">Ask</button>
+ </form>
+ </aside>
+ </div>
+ </main>
+
+ <script>
+ const astrologers = [
+ { id: 0, name: "Acharya Veda AI", initials: "AV", spec: "Vedic Kundali", cat: "Kundali", exp: "24/7 Core AI", rating: "4.9", lang: "EN / HI",
+ bio: "Master Vedic guide for birth charts, Mahadasha timelines, Sade Sati, and daily muhurat.",
+ greeting: "Namaste! Ask me anything about your career, marriage yoga, Sade Sati, or today's muhurat.",
+ prompts: ["Career outlook 2027", "Check my Sade Sati", "Today's Abhijit Muhurat"] },
+ { id: 1, name: "Pt. Raghav Shastri AI", initials: "RS", spec: "Marriage & Guna Milan", cat: "Marriage", exp: "Ashtakoot Expert", rating: "4.9", lang: "EN / HI",
+ bio: "Specializes in Kundali matching, Mangal Dosha analysis, and auspicious wedding muhurats.",
+ greeting: "Namaste! Share your marriage question or birth details for Guna Milan and timing insights.",
+ prompts: ["Marriage timing yoga", "Mangal Dosha remedies", "Ashtakoot compatibility"] },
+ { id: 2, name: "Meera Jyotish AI", initials: "MJ", spec: "Career & Wealth", cat: "Career", exp: "10th House Guide", rating: "4.8", lang: "EN / HI",
+ bio: "Focuses on job changes, business partnerships, Dhana Yoga, and planetary transits.",
+ greeting: "Namaste! Let's examine your 10th house, Dhana Yoga, and favorable career transitions.",
+ prompts: ["Good time for job switch?", "Business vs Job yoga", "Wealth prospects"] },
+ { id: 3, name: "Guru Shani Dev AI", initials: "SD", spec: "Sade Sati & Karma", cat: "Remedies", exp: "Saturn Transit AI", rating: "4.9", lang: "EN / HI",
+ bio: "Provides calm, practical guidance for Saturn transits, Dhaiya, and Shani Shanti remedies.",
+ greeting: "Om Sham Shanicharaya Namah. Tell me your Moon sign or concern about Saturn's transit.",
+ prompts: ["Am I in Sade Sati?", "Simple Saturday remedies", "Shani Dhaiya effects"] },
+ { id: 4, name: "Acharya Devendra AI", initials: "AD", spec: "Muhurat & Panchang", cat: "Muhurat", exp: "Drik Panchang AI", rating: "4.8", lang: "EN / HI",
+ bio: "Finds auspicious timings for Griha Pravesh, vehicle purchase, naming, and travel.",
+ greeting: "Namaste! What auspicious event are you planning? I can guide you on the best muhurat.",
+ prompts: ["Griha Pravesh muhurat", "New vehicle purchase", "Rahu Kaal timings"] },
+ { id: 5, name: "Vastu Vidya AI", initials: "VV", spec: "Vastu Shastra", cat: "Vastu", exp: "Space Harmony AI", rating: "4.7", lang: "EN / HI",
+ bio: "Balances home and office energy using classical Vastu directions and non-demolition remedies.",
+ greeting: "Namaste! Describe your home or office entrance and room directions for Vastu guidance.",
+ prompts: ["Main door direction", "Bedroom Vastu tips", "Work desk placement"] },
+ { id: 6, name: "Dr. Ananya Rishi AI", initials: "AR", spec: "Health & Well-being", cat: "Remedies", exp: "Ayur-Jyotish AI", rating: "4.8", lang: "EN / HI",
+ bio: "Explores planetary influences on vitality and suggests traditional lifestyle balance practices.",
+ greeting: "Namaste! I offer traditional Ayur-Jyotish insights alongside modern wellness care.",
+ prompts: ["6th house wellness", "Planetary stress balance", "Moon strengthening tips"] },
+ { id: 7, name: "Kundali Prashna AI", initials: "KP", spec: "Prashna (Horary)", cat: "Kundali", exp: "Instant Answers", rating: "4.8", lang: "EN / HI",
+ bio: "Answers urgent, specific questions when exact birth time is unknown using Prashna Kundali.",
+ greeting: "Namaste! Focus on one clear question. No birth time is required for Prashna guidance.",
+ prompts: ["Will my plan succeed?", "Lost item guidance", "Short-term decision"] },
+ { id: 8, name: "Sankhya Guru AI", initials: "SG", spec: "Vedic Numerology", cat: "Numerology", exp: "Lo Shu & Mulank", rating: "4.7", lang: "EN / HI",
+ bio: "Decodes your Mulank, Bhagyank, name vibration, and lucky dates for key milestones.",
+ greeting: "Namaste! Share your date of birth to uncover your Mulank, Bhagyank, and lucky numbers.",
+ prompts: ["Calculate my Mulank", "Lucky dates this month", "Name vibration check"] },
+ { id: 9, name: "Ratna & Mantra AI", initials: "RM", spec: "Gemstones & Pooja", cat: "Remedies", exp: "Graha Shanti AI", rating: "4.9", lang: "EN / HI",
+ bio: "Recommends appropriate mantras, daan (charity), gemstones, and Graha Shanti poojas.",
+ greeting: "Namaste! Ask me about Navagraha mantras, gemstone suitability, or Graha Shanti poojas.",
+ prompts: ["Which Graha Shanti pooja?", "Daily Navagraha mantra", "Gemstone safety tips"] }
+ ];
+
+ const categories = ["All", "Kundali", "Marriage", "Career", "Muhurat", "Vastu", "Numerology", "Remedies"];
+ let activeCat = "All";
+ let activeId = 0;
+ const histories = {};
+ astrologers.forEach(a => histories[a.id] = [{ role: "ai", text: a.greeting }]);
+
+ function renderFilters() {
+ const el = document.getElementById("filters");
+ el.innerHTML = categories.map(c =>
+ `<button class="chip ${c === activeCat ? 'active' : ''}" onclick="setFilter('${c}')">${c}</button>`
+ ).join("");
+ }
+ function setFilter(c) { activeCat = c; renderFilters(); renderGrid(); }
+
+ function renderGrid() {
+ const grid = document.getElementById("astroGrid");
+ const list = activeCat === "All" ? astrologers : astrologers.filter(a => a.cat === activeCat);
+ grid.innerHTML = list.map(a => `
+ <div class="card ${a.id === activeId ? 'selected' : ''}">
+ <div class="card-top">
+ <div class="avatar">${a.initials}</div>
+ <div>
+ <h3>${a.name}</h3>
+ <div class="spec">${a.spec}</div>
+ </div>
+ </div>
+ <div class="bio">${a.bio}</div>
+ <div class="meta">
+ <span>★ ${a.rating} • ${a.lang}</span>
+ <span style="color:var(--online)">● Online</span>
+ </div>
+ <button class="btn ${a.id === activeId ? 'btn-gold' : 'btn-outline'}" onclick="selectAstrologer(${a.id})">
+ ${a.id === activeId ? 'Consulting Now' : 'Consult Now'}
+ </button>
+ </div>
+ `).join("");
+ }
+
+ function selectAstrologer(id) {
+ activeId = id;
+ const a = astrologers[id];
+ document.getElementById("chatAvatar").textContent = a.initials;
+ document.getElementById("chatName").textContent = a.name;
+ document.getElementById("chatSpec").textContent = `${a.spec} • Online 24/7`;
+ renderGrid();
+ renderChat();
+ }
+
+ function renderChat() {
+ const a = astrologers[activeId];
+ const box = document.getElementById("messages");
+ box.innerHTML = histories[activeId].map(m => `
+ <div class="msg ${m.role}">
+ ${m.role === 'ai' ? `<div class="sender">${a.name}</div>` : ''}
+ ${m.text}
+ </div>
+ `).join("");
+ box.scrollTop = box.scrollHeight;
+
+ const qp = document.getElementById("quickPrompts");
+ qp.innerHTML = a.prompts.map(p =>
+ `<button type="button" class="quick" onclick="askQuick('${p.replace(/'/g, "\\'")}')">${p}</button>`
+ ).join("");
+ }
+
+ function askQuick(text) {
+ document.getElementById("userInput").value = text;
+ sendMessage(new Event("submit"));
+ }
+
+ function clearChat() {
+ histories[activeId] = [{ role: "ai", text: astrologers[activeId].greeting }];
+ renderChat();
+ }
+
+ function generateReply(a, q) {
+ const dob = document.getElementById("dob").value;
+ const tob = document.getElementById("tob").value;
+ const pob = document.getElementById("pob").value;
+ const ctx = dob ? `Based on your birth date (${dob}${tob ? ' at ' + tob : ''}${pob ? ', ' + pob : ''}), ` : "For an accurate chart reading, you can add your birth date, time, and city above. In general, ";
+ const low = q.toLowerCase();
+ if (low.includes("sade sati") || low.includes("shani") || low.includes("saturn")) {
+ return ctx + "Saturn rewards patience, discipline, and honest effort. Lighting a mustard oil diya on Saturday evenings, chanting 'Om Sham Shanicharaya Namah' 108 times, and helping the needy help harmonize Shani's influence. For a formal remedy, visit our Graha Shanti page.";
+ }
+ if (low.includes("career") || low.includes("job") || low.includes("business")) {
+ return ctx + "focus on strengthening your 10th house karma through consistency and clear skill-building. Avoid impulsive switches during Rahu Kaal; Tuesday and Thursday mornings are traditionally auspicious for important interviews or launches.";
+ }
+ if (low.includes("marriage") || low.includes("guna") || low.includes("mangal")) {
+ return ctx + "harmony in marriage blends Ashtakoot Guna Milan with mutual communication and timing (Jupiter/Venus dasha). If Mangal Dosha is present, traditional Kumbh Vivah or Mangal Shanti pooja can be explored with a qualified pandit.";
+ }
+ if (low.includes("muhurat") || low.includes("panchang")) {
+ return "Today's Panchang shows Shukla Saptami, Rohini Nakshatra, Siddha Yoga, and Vanija Karana. Abhijit Muhurat (12:04 PM – 12:47 PM) is generally favorable for starting new auspicious work.";
+ }
+ if (low.includes("vastu")) {
+ return "Ensure the north-east (Ishaan) corner stays clean, bright, and clutter-free, and avoid mirrors directly facing the bed. Sitting facing East or North while working supports focus and clarity.";
+ }
+ return ctx + `as ${a.spec} specialist, I recommend maintaining clarity in your intention and aligning key actions with favorable lunar tithis. You can also explore tailored rituals on our Graha Shanti page.`;
+ }
+
+ function sendMessage(e) {
+ e.preventDefault();
+ const input = document.getElementById("userInput");
+ const text = input.value.trim();
+ if (!text) return;
+ histories[activeId].push({ role: "user", text });
+ input.value = "";
+ renderChat();
+ const a = astrologers[activeId];
+ setTimeout(() => {
+ histories[activeId].push({ role: "ai", text: generateReply(a, text) });
+ renderChat();
+ }, 350);
+ }
+
+ renderFilters();
+ renderGrid();
+ renderChat();
+ </script>
+</body>
+</html>
