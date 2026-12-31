@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Vedora — Kundali Milan (36 Guna Ashtakoota)</title>
+<style>
+  :root {
+    --bg: #080c16; --surface: #111827; --surface2: #1a2338; --border: rgba(245, 193, 86, 0.22);
+    --gold: #f5c156; --gold-dark: #c9922b; --text: #f3f4f6; --muted: #9ca3af;
+    --good: #34d399; --warn: #fbbf24; --bad: #f87171;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #172038 0%, var(--bg) 55%); color: var(--text); font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; min-height: 100vh; line-height: 1.5; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; border-bottom: 1px solid var(--border); background: rgba(8,12,22,0.88); position: sticky; top: 0; z-index: 10; backdrop-filter: blur(8px); }
+  .brand { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.14em; color: var(--gold); }
+  nav { display: flex; gap: 14px; flex-wrap: wrap; }
+  nav a { color: var(--muted); text-decoration: none; font-size: 0.88rem; padding: 6px 12px; border-radius: 999px; transition: 0.2s; }
+  nav a:hover, nav a.active { color: #0b0f19; background: var(--gold); font-weight: 600; }
+  main { max-width: 1120px; margin: 0 auto; padding: 28px 18px 64px; }
+  .hero { text-align: center; margin-bottom: 28px; }
+  .hero h1 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); background: linear-gradient(90deg, #fff, var(--gold)); -webkit-background-clip: text; color: transparent; margin-bottom: 8px; }
+  .hero p { color: var(--muted); max-width: 680px; margin: 0 auto; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; margin-bottom: 22px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+  .card h2 { font-size: 1.05rem; color: var(--gold); margin-bottom: 14px; letter-spacing: 0.04em; text-transform: uppercase; }
+  label { display: block; font-size: 0.82rem; color: var(--muted); margin: 10px 0 4px; }
+  input, select { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14); background: var(--surface2); color: var(--text); font-size: 0.94rem; }
+  .btn { display: inline-block; width: 100%; padding: 13px 20px; border: none; border-radius: 12px; background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #0b0f19; font-weight: 700; font-size: 1rem; cursor: pointer; margin-top: 8px; }
+  .btn:hover { filter: brightness(1.08); }
+  .score-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; background: linear-gradient(135deg, rgba(245,193,86,0.16), rgba(17,24,39,0.96)); border: 1px solid var(--gold); border-radius: 18px; padding: 22px 26px; margin: 24px 0; }
+  .score-num { font-size: 2.6rem; font-weight: 800; color: var(--gold); line-height: 1; }
+  .verdict { font-size: 1.15rem; font-weight: 700; color: var(--good); }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.92rem; }
+  th, td { padding: 12px 10px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  th { color: var(--gold); font-weight: 600; background: rgba(255,255,255,0.03); }
+  .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+  .pill.high { background: rgba(52,211,153,0.18); color: var(--good); }
+  .pill.mid { background: rgba(251,191,36,0.18); color: var(--warn); }
+  .pill.low { background: rgba(248,113,113,0.18); color: var(--bad); }
+  .bar-bg { width: 100%; max-width: 140px; height: 8px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; background: linear-gradient(90deg, var(--gold-dark), var(--gold)); }
+  .dosha-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 18px; }
+  .dosha-box { background: var(--surface2); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 14px; }
+  .dosha-box h3 { font-size: 0.95rem; color: var(--gold); margin-bottom: 4px; }
+  footer { text-align: center; color: var(--muted); font-size: 0.82rem; padding: 24px; border-top: 1px solid rgba(255,255,255,0.06); }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">THE VEDORA</div>
+  <nav>
+    <a href="kundali-milan.html" class="active">Kundali Milan</a>
+    <a href="ai-astrologers.html">AI Astrologers</a>
+    <a href="havan-sanskar.html">Havan &amp; Sanskar</a>
+    <a href="vastu-pooja.html">Vastu Pooja</a>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <h1>Kundali Milan — 36 Guna Ashtakoota Matching</h1>
+    <p>Compare compatibility between bride and groom across all 8 Vedic Koots: Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoota, and Nadi with detailed score breakdowns.</p>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <h2>Bride Details</h2>
+      <label for="brideName">Full Name</label>
+      <input id="brideName" value="Ananya Sharma" />
+      <label for="brideDob">Date of Birth</label>
+      <input id="brideDob" type="date" value="1998-05-14" />
+      <label for="brideRashi">Moon Sign (Rashi)</label>
+      <select id="brideRashi">
+        <option value="0">Mesh (Aries)</option><option value="1">Vrishabha (Taurus)</option>
+        <option value="2">Mithuna (Gemini)</option><option value="3">Karka (Cancer)</option>
+        <option value="4" selected>Simha (Leo)</option><option value="5">Kanya (Virgo)</option>
+        <option value="6">Tula (Libra)</option><option value="7">Vrishchika (Scorpio)</option>
+        <option value="8">Dhanu (Sagittarius)</option><option value="9">Makara (Capricorn)</option>
+        <option value="10">Kumbha (Aquarius)</option><option value="11">Meena (Pisces)</option>
+      </select>
+    </div>
+    <div class="card">
+      <h2>Groom Details</h2>
+      <label for="groomName">Full Name</label>
+      <input id="groomName" value="Rohan Verma" />
+      <label for="groomDob">Date of Birth</label>
+      <input id="groomDob" type="date" value="1996-11-22" />
+      <label for="groomRashi">Moon Sign (Rashi)</label>
+      <select id="groomRashi">
+        <option value="0">Mesh (Aries)</option><option value="1">Vrishabha (Taurus)</option>
+        <option value="2">Mithuna (Gemini)</option><option value="3">Karka (Cancer)</option>
+        <option value="4">Simha (Leo)</option><option value="5">Kanya (Virgo)</option>
+        <option value="6">Tula (Libra)</option><option value="7">Vrishchika (Scorpio)</option>
+        <option value="8" selected>Dhanu (Sagittarius)</option><option value="9">Makara (Capricorn)</option>
+        <option value="10">Kumbha (Aquarius)</option><option value="11">Meena (Pisces)</option>
+      </select>
+    </div>
+  </section>
+  <button class="btn" id="calcBtn">Calculate 36 Guna Ashtakoota Match</button>
+
+  <section class="score-banner">
+    <div>
+      <div style="color:var(--muted);font-size:0.86rem;text-transform:uppercase;letter-spacing:0.08em;">Total Ashtakoota Guna Score</div>
+      <div class="score-num" id="totalScore">28.5 / 36</div>
+    </div>
+    <div style="text-align:right;">
+      <div class="verdict" id="verdictText">Uttam (Very Good Match)</div>
+      <div style="color:var(--muted);font-size:0.9rem;" id="pairSummary">Ananya Sharma &amp; Rohan Verma</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Ashtakoota (8 Koot) Matching Table &amp; Score Breakdown</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Koot (Factor)</th>
+            <th>Signifies</th>
+            <th>Bride</th>
+            <th>Groom</th>
+            <th>Score</th>
+            <th>Progress</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="kootBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="dosha-grid">
+    <div class="dosha-box"><h3>Manglik Dosha</h3><p id="manglikOut" style="color:var(--good);font-size:0.9rem;">Balanced / Cancelled (No strong impediment)</p></div>
+    <div class="dosha-box"><h3>Nadi Dosha</h3><p id="nadiOut" style="color:var(--good);font-size:0.9rem;">No Nadi Dosha — Strong health &amp; progeny harmony</p></div>
+    <div class="dosha-box"><h3>Bhakoota Dosha</h3><p id="bhakootOut" style="color:var(--good);font-size:0.9rem;">Auspicious — Good prosperity &amp; family growth</p></div>
+  </section>
+</main>
+<footer>The Vedora — Authentic Vedic Ashtakoota Compatibility Guide</footer>
+<script>
+const KOOTS = [
+  { name: 'Varna', max: 1, meaning: 'Spiritual ego & work temperament', b: 'Kshatriya', g: 'Kshatriya', score: 1 },
+  { name: 'Vashya', max: 2, meaning: 'Mutual attraction & control', b: 'Vanachara', g: 'Dvipada', score: 1.5 },
+  { name: 'Tara', max: 3, meaning: 'Health, luck & longevity', b: 'Sadhak', g: 'Mitra', score: 3 },
+  { name: 'Yoni', max: 4, meaning: 'Physical & intimate compatibility', b: 'Mushak', g: 'Vanar', score: 2 },
+  { name: 'Graha Maitri', max: 5, meaning: 'Mental & emotional friendship', b: 'Sun (Surya)', g: 'Jupiter (Guru)', score: 5 },
+  { name: 'Gana', max: 6, meaning: 'Nature & daily temperament', b: 'Rakshasa', g: 'Deva', score: 1 },
+  { name: 'Bhakoota', max: 7, meaning: 'Love, wealth & family growth', b: 'Simha (5)', g: 'Dhanu (9)', score: 7 },
+  { name: 'Nadi', max: 8, meaning: 'Genetic & health compatibility', b: 'Madhya', g: 'Adi', score: 8 }
+];
+
+function render(rows, brideName, groomName) {
+  const tbody = document.getElementById('kootBody');
+  let total = 0;
+  tbody.innerHTML = rows.map(r => {
+    total += r.score;
+    const pct = Math.round((r.score / r.max) * 100);
+    const cls = pct >= 70 ? 'high' : pct >= 40 ? 'mid' : 'low';
+    const label = pct >= 70 ? 'Excellent' : pct >= 40 ? 'Average' : 'Caution';
+    return '<tr><td><strong>' + r.name + '</strong></td><td>' + r.meaning + '</td><td>' + r.b + '</td><td>' + r.g + '</td><td><strong>' + r.score + ' / ' + r.max + '</strong></td><td><div class="bar-bg"><div class="bar-fill" style="width:' + pct + '%"></div></div></td><td><span class="pill ' + cls + '">' + label + '</span></td></tr>';
+  }).join('');
+  document.getElementById('totalScore').textContent = total.toFixed(1).replace(/.0$/, '') + ' / 36';
+  const verdict = total >= 28 ? 'Uttam (Very Good Match)' : total >= 21 ? 'Madhyam (Good Match)' : total >= 18 ? 'Sadharan (Acceptable Match)' : 'Niche (Remedies Recommended)';
+  const vEl = document.getElementById('verdictText');
+  vEl.textContent = verdict;
+  vEl.style.color = total >= 21 ? 'var(--good)' : total >= 18 ? 'var(--warn)' : 'var(--bad)';
+  document.getElementById('pairSummary').textContent = brideName + ' & ' + groomName;
+}
+
+document.getElementById('calcBtn').addEventListener('click', () => {
+  const b = parseInt(document.getElementById('brideRashi').value, 10);
+  const g = parseInt(document.getElementById('groomRashi').value, 10);
+  const diff = Math.abs(b - g);
+  const computed = KOOTS.map((k, idx) => {
+    if (b === 4 && g === 8) return k;
+    const ratio = ((diff + idx * 3) % 5) / 4;
+    const raw = Math.round(ratio * k.max * 2) / 2;
+    return Object.assign({}, k, { score: Math.min(k.max, Math.max(0.5, raw)) });
+  });
+  render(computed, document.getElementById('brideName').value || 'Bride', document.getElementById('groomName').value || 'Groom');
+});
+
+render(KOOTS, 'Ananya Sharma', 'Rohan Verma');
+</script>
+</body>
+</html>

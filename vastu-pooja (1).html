@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Vedora — Vastu Pooja</title>
+<style>
+  :root { --bg:#080c16; --surface:#111827; --border:rgba(245,193,86,0.22); --gold:#f5c156; --text:#f3f4f6; --muted:#9ca3af; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:radial-gradient(circle at top,#172038,var(--bg) 55%); color:var(--text); font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; min-height:100vh; }
+  header { display:flex; justify-content:space-between; align-items:center; padding:16px 24px; border-bottom:1px solid var(--border); background:rgba(8,12,22,0.88); position:sticky; top:0; }
+  .brand { font-size:1.25rem; font-weight:800; letter-spacing:0.14em; color:var(--gold); }
+  nav { display:flex; gap:14px; flex-wrap:wrap; }
+  nav a { color:var(--muted); text-decoration:none; font-size:0.88rem; padding:6px 12px; border-radius:999px; }
+  nav a:hover, nav a.active { color:#0b0f19; background:var(--gold); font-weight:600; }
+  main { max-width:1120px; margin:0 auto; padding:28px 18px 64px; }
+  .hero { text-align:center; margin-bottom:26px; }
+  .hero h1 { font-size:clamp(1.7rem,3vw,2.3rem); color:var(--gold); margin-bottom:8px; }
+  .compass { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; max-width:720px; margin:0 auto 28px; }
+  .dir { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:16px; text-align:center; }
+  .dir strong { display:block; color:var(--gold); margin-bottom:4px; }
+  .dir span { font-size:0.84rem; color:var(--muted); }
+  .btn { display:block; max-width:320px; margin:0 auto; padding:12px 20px; border:none; border-radius:12px; background:var(--gold); color:#0b0f19; font-weight:700; cursor:pointer; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">THE VEDORA</div>
+  <nav>
+    <a href="kundali-milan.html">Kundali Milan</a>
+    <a href="ai-astrologers.html">AI Astrologers</a>
+    <a href="havan-sanskar.html">Havan &amp; Sanskar</a>
+    <a href="vastu-pooja.html" class="active">Vastu Pooja</a>
+  </nav>
+</header>
+<main>
+  <div class="hero">
+    <h1>Vastu Pooja &amp; Directional Harmony</h1>
+    <p style="color:var(--muted);">Align your home and workspace with the 8 Vedic directions and the sacred Brahmasthan.</p>
+  </div>
+  <div class="compass">
+    <div class="dir"><strong>NW (Vayavya)</strong><span>Air • Guest Room &amp; Movement</span></div>
+    <div class="dir"><strong>North (Kuber)</strong><span>Wealth • Career &amp; Treasury</span></div>
+    <div class="dir"><strong>NE (Ishaan)</strong><span>Water • Pooja Room &amp; Clarity</span></div>
+    <div class="dir"><strong>West (Varuna)</strong><span>Gains • Dining &amp; Study</span></div>
+    <div class="dir" style="border-color:var(--gold);"><strong>Brahmasthan</strong><span>Space • Open Energy Center</span></div>
+    <div class="dir"><strong>East (Surya)</strong><span>Sun • Entrance &amp; Vitality</span></div>
+    <div class="dir"><strong>SW (Nairutya)</strong><span>Earth • Master Bedroom &amp; Stability</span></div>
+    <div class="dir"><strong>South (Yama)</strong><span>Strength • Rest &amp; Grounding</span></div>
+    <div class="dir"><strong>SE (Agni)</strong><span>Fire • Kitchen &amp; Energy</span></div>
+  </div>
+  <button class="btn" onclick="alert('Vastu Pooja consultation request noted!')">Book Vastu Pooja Consultation</button>
+</main>
+</body>
+</html>
