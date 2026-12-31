@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>गोचर एवं शुभ मुहूर्त | The Vedora</title>
+  <style>
+    :root {
+      --bg: #0b0a12; --card: #151324; --gold: #d4af37; --gold-soft: #f3dc8a;
+      --text: #f5f3ff; --muted: #b0a9c8; --border: rgba(212, 175, 55, 0.25);
+      --good: #22c55e; --warn: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: radial-gradient(circle at top, #1d1836 0%, var(--bg) 60%); color: var(--text); min-height: 100vh; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 6%; background: rgba(11, 10, 18, 0.85);
+      border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; backdrop-filter: blur(8px);
+    }
+    .brand { font-size: 1.4rem; font-weight: 700; color: var(--gold); text-decoration: none; letter-spacing: 0.5px; }
+    nav a { color: var(--text); text-decoration: none; margin-left: 18px; font-size: 0.95rem; opacity: 0.9; }
+    nav a:hover, nav a.active { color: var(--gold-soft); }
+    .container { max-width: 1100px; margin: 0 auto; padding: 36px 20px 60px; }
+    .hero { text-align: center; margin-bottom: 32px; }
+    .hero h1 { font-size: 2.2rem; color: var(--gold-soft); margin-bottom: 8px; }
+    .hero p { color: var(--muted); font-size: 1rem; }
+    .date-badge {
+      display: inline-block; margin-top: 12px; padding: 6px 16px;
+      border-radius: 999px; background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--border); color: var(--gold-soft); font-size: 0.9rem;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-bottom: 32px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    }
+    .card h3 { color: var(--gold); font-size: 1.1rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 0.95rem; }
+    .row:last-child { border-bottom: none; }
+    .label { color: var(--muted); }
+    .val { font-weight: 600; }
+    .val.good { color: var(--good); }
+    .val.warn { color: var(--warn); }
+    .section-title { font-size: 1.4rem; color: var(--gold-soft); margin: 24px 0 14px; }
+    table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+    th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 0.95rem; }
+    th { background: rgba(212, 175, 55, 0.12); color: var(--gold-soft); font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    .status-pill { padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; background: rgba(34, 197, 94, 0.15); color: #86efac; }
+    .status-pill.caution { background: rgba(239, 68, 68, 0.15); color: #fca5a5; }
+    .btn {
+      display: inline-block; margin-top: 22px; padding: 11px 22px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--gold), #b8911f); color: #111;
+      text-decoration: none; font-weight: 700;
+    }
+    footer { text-align: center; padding: 24px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); }
+    @media (max-width: 640px) { header { flex-direction: column; gap: 10px; } nav a { margin: 0 8px; font-size: 0.85rem; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="brand">✦ The Vedora</a>
+    <nav>
+      <a href="index.html">होम</a>
+      <a href="ai-astrologers.html">AI एस्ट्रोलॉजर</a>
+      <a href="graha-shanti.html">ग्रह शांति</a>
+      <a href="prosperity-career.html">प्रोस्पेरिटी & करियर</a>
+      <a href="gochar-muhurat.html" class="active">गोचर & मुहूर्त</a>
+    </nav>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <h1>दैनिक ग्रह गोचर एवं शुभ मुहूर्त</h1>
+      <p>आज का पंचांग, चौघड़िया, शुभ समय और प्रमुख ग्रहों की राशि स्थिति</p>
+      <div class="date-badge" id="todayDate">लोड हो रहा है...</div>
+    </section>
+    <section class="grid">
+      <div class="card">
+        <h3>🌅 आज का पंचांग</h3>
+        <div class="row"><span class="label">तिथि</span><span class="val">शुक्ल पक्ष / कृष्ण पक्ष (वैदिक गणना)</span></div>
+        <div class="row"><span class="label">नक्षत्र</span><span class="val">रोहिणी / मृगशिरा</span></div>
+        <div class="row"><span class="label">योग</span><span class="val">शुभ योग</span></div>
+        <div class="row"><span class="label">सूर्योदय / सूर्यास्त</span><span class="val">07:14 AM / 05:35 PM</span></div>
+      </div>
+      <div class="card">
+        <h3>✅ आज के शुभ मुहूर्त</h3>
+        <div class="row"><span class="label">अभिजीत मुहूर्त</span><span class="val good">12:03 PM – 12:45 PM</span></div>
+        <div class="row"><span class="label">ब्रह्म मुहूर्त</span><span class="val good">05:24 AM – 06:18 AM</span></div>
+        <div class="row"><span class="label">अमृत काल</span><span class="val good">09:30 AM – 11:05 AM</span></div>
+        <div class="row"><span class="label">गोधूलि मुहूर्त</span><span class="val good">05:32 PM – 05:58 PM</span></div>
+      </div>
+      <div class="card">
+        <h3>⚠️ अशुभ समय (बचें)</h3>
+        <div class="row"><span class="label">राहुकाल</span><span class="val warn">01:30 PM – 03:00 PM</span></div>
+        <div class="row"><span class="label">यमगण्ड</span><span class="val warn">06:00 AM – 07:30 AM</span></div>
+        <div class="row"><span class="label">गुलिक काल</span><span class="val warn">09:00 AM – 10:30 AM</span></div>
+        <div class="row"><span class="label">दिशा शूल</span><span class="val warn">दक्षिण</span></div>
+      </div>
+    </section>
+    <h2 class="section-title">🪐 प्रमुख ग्रह गोचर (Planetary Transits)</h2>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr><th>ग्रह</th><th>वर्तमान राशि</th><th>प्रभाव / क्षेत्र</th><th>स्थिति</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>सूर्य (Sun)</td><td>धनु राशि</td><td>आत्मविश्वास, करियर, पिता से संबंध</td><td><span class="status-pill">शुभ</span></td></tr>
+          <tr><td>गुरु (Jupiter)</td><td>मिथुन / वृषभ</td><td>ज्ञान, विवाह, आर्थिक विस्तार</td><td><span class="status-pill">अनुकूल</span></td></tr>
+          <tr><td>शनि (Saturn)</td><td>मीन राशि</td><td>कर्मफल, अनुशासन, दीर्घकालिक लाभ</td><td><span class="status-pill caution">धैर्य आवश्यक</span></td></tr>
+          <tr><td>बुध (Mercury)</td><td>धनु राशि</td><td>व्यापार, संवाद, शिक्षा</td><td><span class="status-pill">शुभ</span></td></tr>
+          <tr><td>मंगल (Mars)</td><td>धनु / मकर</td><td>ऊर्जा, साहस, भूमि-संपत्ति</td><td><span class="status-pill">सक्रिय</span></td></tr>
+          <tr><td>राहु – केतु</td><td>कुंभ – सिंह</td><td>अचानक परिवर्तन, आध्यात्मिक झुकाव</td><td><span class="status-pill caution">सावधानी</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="text-align:center;">
+      <a href="ai-astrologers.html" class="btn">व्यक्तिगत गोचर फल AI एस्ट्रोलॉजर से पूछें →</a>
+    </div>
+  </main>
+  <footer>© 2026 The Vedora | वैदिक ज्योतिष एवं आध्यात्मिक मार्गदर्शन</footer>
+  <script>
+    const d = new Date();
+    const opts = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    document.getElementById('todayDate').textContent = '📅 ' + d.toLocaleDateString('hi-IN', opts);
+  </script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>प्रोस्पेरिटी एवं करियर ज्योतिष | The Vedora</title>
+  <style>
+    :root {
+      --bg: #0b0a12; --card: #151324; --gold: #d4af37; --gold-soft: #f3dc8a;
+      --text: #f5f3ff; --muted: #b0a9c8; --border: rgba(212, 175, 55, 0.25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: radial-gradient(circle at top, #1d1836 0%, var(--bg) 60%); color: var(--text); min-height: 100vh; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 6%; background: rgba(11, 10, 18, 0.85);
+      border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; backdrop-filter: blur(8px);
+    }
+    .brand { font-size: 1.4rem; font-weight: 700; color: var(--gold); text-decoration: none; }
+    nav a { color: var(--text); text-decoration: none; margin-left: 18px; font-size: 0.95rem; }
+    nav a:hover, nav a.active { color: var(--gold-soft); }
+    .container { max-width: 1100px; margin: 0 auto; padding: 36px 20px 60px; }
+    .hero { text-align: center; margin-bottom: 34px; }
+    .hero h1 { font-size: 2.2rem; color: var(--gold-soft); margin-bottom: 8px; }
+    .hero p { color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+    .card h3 { color: var(--gold-soft); font-size: 1.2rem; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: 0.94rem; line-height: 1.55; margin-bottom: 14px; }
+    .card ul { margin-left: 18px; color: var(--text); font-size: 0.92rem; line-height: 1.65; margin-bottom: 16px; }
+    .btn {
+      display: inline-block; padding: 10px 18px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--gold), #b8911f); color: #111;
+      text-decoration: none; font-weight: 700;
+    }
+    footer { text-align: center; padding: 24px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); margin-top: 40px; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="brand">✦ The Vedora</a>
+    <nav>
+      <a href="index.html">होम</a>
+      <a href="ai-astrologers.html">AI एस्ट्रोलॉजर</a>
+      <a href="graha-shanti.html">ग्रह शांति</a>
+      <a href="prosperity-career.html" class="active">प्रोस्पेरिटी & करियर</a>
+      <a href="gochar-muhurat.html">गोचर & मुहूर्त</a>
+    </nav>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <h1>📈 प्रोस्पेरिटी एवं करियर मार्गदर्शन</h1>
+      <p>धन योग, व्यापार वृद्धि, नौकरी में प्रमोशन और आर्थिक स्थिरता के लिए वैदिक ज्योतिषीय उपाय</p>
+    </section>
+    <section class="grid">
+      <div class="card">
+        <h3>💼 करियर एवं नौकरी विश्लेषण</h3>
+        <p>दशम भाव (कर्म भाव) और ग्रह दशाओं के आधार पर सही करियर दिशा जानें।</p>
+        <ul>
+          <li>सरकारी या प्राइवेट नौकरी का योग</li>
+          <li>प्रमोशन और जॉब चेंज का सही समय</li>
+          <li>विदेश यात्रा एवं कार्यस्थल उन्नति</li>
+        </ul>
+        <a href="ai-astrologers.html" class="btn">AI गुरु से पूछें</a>
+      </div>
+      <div class="card">
+        <h3>🏢 व्यापार एवं स्टार्टअप वृद्धि</h3>
+        <p>व्यापार में लाभ बढ़ाने और नुकसान से बचने के लिए सटीक ज्योतिषीय रणनीति।</p>
+        <ul>
+          <li>नए व्यापार के लिए शुभ मुहूर्त</li>
+          <li>पार्टनरशिप अनुकूलता की जाँच</li>
+          <li>ऑफिस/दुकान वास्तु संतुलन</li>
+        </ul>
+        <a href="ai-astrologers.html" class="btn">व्यापार रिपोर्ट लें</a>
+      </div>
+      <div class="card">
+        <h3>💰 धन योग एवं समृद्धि उपाय</h3>
+        <p>द्वितीय और एकादश भाव की मजबूती तथा लक्ष्मी कृपा के लिए प्रमाणिक उपाय।</p>
+        <ul>
+          <li>कनकधारा एवं श्री सूक्त पाठ</li>
+          <li>कर्ज़ मुक्ति के वैदिक उपाय</li>
+          <li>संपत्ति एवं निवेश योग</li>
+        </ul>
+        <a href="graha-shanti.html" class="btn">उपाय एवं पूजा देखें</a>
+      </div>
+    </section>
+  </main>
+  <footer>© 2026 The Vedora | वैदिक ज्योतिष एवं आध्यात्मिक मार्गदर्शन</footer>
+</body>
+</html>
