@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="hi" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gochar & Muhurat | The Vedora</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0B0F19',
+                        charcoal: '#1E293B',
+                        ivory: '#F8FAFC',
+                        gold: { light: '#D4AF37', DEFAULT: '#AA771C', dark: '#7A5210' }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-obsidian text-ivory min-h-screen flex flex-col">
+    <header class="border-b border-white/10 p-4 sticky top-0 bg-obsidian/90 backdrop-blur-md z-50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold text-gold-light tracking-wider">THE VEDORA</h1>
+            <a href="index.html" class="text-sm text-ivory/70 hover:text-gold-light transition">← Back to Dashboard</a>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-5xl mx-auto p-6 w-full space-y-8">
+        <div class="text-center">
+            <h2 class="text-3xl font-bold text-ivory">गोचर एवं शुभ मुहूर्त (Gochar & Muhurat)</h2>
+            <p id="live-date" class="text-gold-light mt-2 text-sm font-medium">डेटा लोड हो रहा है...</p>
+        </div>
+
+        <section>
+            <h3 class="text-xl font-semibold text-gold-light mb-4 border-b border-white/10 pb-2">आज के शुभ मुहूर्त (Today's Muhurat)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="muhurat-container">
+                <div class="bg-charcoal/50 p-5 rounded-xl border border-white/10">
+                    <p class="text-xs text-ivory/60 uppercase">ब्रह्म मुहूर्त</p>
+                    <p class="text-lg font-semibold text-gold-light mt-1" id="brahma-muhurat">05:24 AM - 06:18 AM</p>
+                </div>
+                <div class="bg-charcoal/50 p-5 rounded-xl border border-white/10">
+                    <p class="text-xs text-ivory/60 uppercase">अभिजीत मुहूर्त</p>
+                    <p class="text-lg font-semibold text-gold-light mt-1" id="abhijeet-muhurat">12:04 PM - 12:46 PM</p>
+                </div>
+                <div class="bg-charcoal/50 p-5 rounded-xl border border-white/10">
+                    <p class="text-xs text-ivory/60 uppercase">राहुकाल (अशुभ)</p>
+                    <p class="text-lg font-semibold text-red-400 mt-1" id="rahu-kaal">04:30 PM - 06:00 PM</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h3 class="text-xl font-semibold text-gold-light mb-4 border-b border-white/10 pb-2">दिन का चौघड़िया (Day Choghadiya)</h3>
+            <div class="overflow-x-auto bg-charcoal/40 rounded-xl border border-white/10">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-white/10 text-gold-light text-sm">
+                            <th class="p-4">चौघड़िया</th>
+                            <th class="p-4">समय</th>
+                            <th class="p-4">प्रभाव</th>
+                        </tr>
+                    </thead>
+                    <tbody id="choghadiya-list" class="divide-y divide-white/5 text-sm">
+                        <tr><td class="p-4 font-medium">शुभ (Shubh)</td><td class="p-4">07:12 AM - 08:30 AM</td><td class="p-4 text-green-400">उत्तम</td></tr>
+                        <tr><td class="p-4 font-medium">रोग (Rog)</td><td class="p-4">08:30 AM - 09:48 AM</td><td class="p-4 text-red-400">अशुभ</td></tr>
+                        <tr><td class="p-4 font-medium">उद्वेग (Udveg)</td><td class="p-4">09:48 AM - 11:06 AM</td><td class="p-4 text-red-400">अशुभ</td></tr>
+                        <tr><td class="p-4 font-medium">चर (Char)</td><td class="p-4">11:06 AM - 12:24 PM</td><td class="p-4 text-yellow-300">सामान्य</td></tr>
+                        <tr><td class="p-4 font-medium">लाभ (Labh)</td><td class="p-4">12:24 PM - 01:42 PM</td><td class="p-4 text-green-400">अति उत्तम</td></tr>
+                        <tr><td class="p-4 font-medium">अमृत (Amrit)</td><td class="p-4">01:42 PM - 03:00 PM</td><td class="p-4 text-green-400">सर्वश्रेष्ठ</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h3 class="text-xl font-semibold text-gold-light mb-4 border-b border-white/10 pb-2">वर्तमान ग्रह गोचर (Planetary Transits)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="gochar-list">
+                <div class="bg-charcoal/50 p-4 rounded-xl border border-white/5 flex justify-between items-center">
+                    <div>
+                        <p class="font-semibold text-ivory">सूर्य (Sun)</p>
+                        <p class="text-xs text-ivory/60">धनु राशि में गोचर</p>
+                    </div>
+                    <span class="px-3 py-1 bg-gold/20 text-gold-light text-xs rounded-full">सक्रिय</span>
+                </div>
+                <div class="bg-charcoal/50 p-4 rounded-xl border border-white/5 flex justify-between items-center">
+                    <div>
+                        <p class="font-semibold text-ivory">गुरु (Jupiter)</p>
+                        <p class="text-xs text-ivory/60">वृषभ राशि में गोचर</p>
+                    </div>
+                    <span class="px-3 py-1 bg-gold/20 text-gold-light text-xs rounded-full">सक्रिय</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        async function fetchDailyMuhurat() {
+            const dateEl = document.getElementById('live-date');
+            try {
+                const response = await fetch(`data.json?v=${Date.now()}`);
+                if (!response.ok) throw new Error('Network response was not ok');
+                const data = await response.json();
+
+                if (data.lastUpdated) dateEl.innerText = `अंतिम अपडेट: ${data.lastUpdated}`;
+                if (data.brahmaMuhurat) document.getElementById('brahma-muhurat').innerText = data.brahmaMuhurat;
+                if (data.abhijeet) document.getElementById('abhijeet-muhurat').innerText = data.abhijeet;
+                if (data.rahuKaal) document.getElementById('rahu-kaal').innerText = data.rahuKaal;
+            } catch (error) {
+                console.warn('Using fallback daily data:', error);
+                const today = new Date();
+                dateEl.innerText = today.toLocaleDateString('hi-IN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            }
+        }
+        fetchDailyMuhurat();
+    </script>
+</body>
+</html>

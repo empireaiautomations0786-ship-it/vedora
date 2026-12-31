@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="hi" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Rashifal | The Vedora</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0B0F19',
+                        charcoal: '#1E293B',
+                        ivory: '#F8FAFC',
+                        gold: { light: '#D4AF37', DEFAULT: '#AA771C', dark: '#7A5210' }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-obsidian text-ivory min-h-screen flex flex-col">
+    <header class="border-b border-white/10 p-4 sticky top-0 bg-obsidian/90 backdrop-blur-md z-50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold text-gold-light tracking-wider">THE VEDORA</h1>
+            <a href="index.html" class="text-sm text-ivory/70 hover:text-gold-light transition">← Back to Dashboard</a>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-6xl mx-auto p-6 w-full space-y-6">
+        <div class="text-center">
+            <h2 class="text-3xl font-bold text-ivory">दैनिक राशिफल (Daily Horoscope)</h2>
+            <p id="horoscope-date" class="text-gold-light mt-2 text-sm"></p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" id="rashifal-grid"></div>
+    </main>
+
+    <script>
+        const today = new Date();
+        document.getElementById('horoscope-date').innerText = today.toLocaleDateString('hi-IN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+        const rashifalData = [
+            { name: "मेष (Aries)", text: "आज कार्यक्षेत्र में नई ऊर्जा और आत्मविश्वास रहेगा। रुके हुए काम पूरे होने के योग हैं।", lucky: "लाल / 9" },
+            { name: "वृषभ (Taurus)", text: "आर्थिक स्थिति मजबूत होगी। परिवार के साथ अच्छा समय बीतेगा और मानसिक शांति मिलेगी।", lucky: "सफेद / 6" },
+            { name: "मिथुन (Gemini)", text: "यात्रा के योग बन रहे हैं। नए लोगों से संपर्क आपके करियर में लाभदायक साबित होगा।", lucky: "हरा / 5" },
+            { name: "कर्क (Cancer)", text: "भावनाओं पर नियंत्रण रखें और बड़े फैसले सोच-समझकर लें। स्वास्थ्य का विशेष ध्यान रखें।", lucky: "सिल्वर / 2" },
+            { name: "सिंह (Leo)", text: "मान-सम्मान में वृद्धि होगी। नेतृत्व क्षमता की सराहना होगी और नया अवसर मिल सकता है।", lucky: "सुनहरा / 1" },
+            { name: "कन्या (Virgo)", text: "योजनाबद्ध तरीके से किए गए कार्य सफल होंगे। खर्चों पर थोड़ा नियंत्रण रखना बेहतर रहेगा।", lucky: "गहरा हरा / 5" },
+            { name: "तुला (Libra)", text: "संबंधों में मधुरता आएगी। कला और रचनात्मक कार्यों में रुचि बढ़ेगी।", lucky: "गुलाबी / 6" },
+            { name: "वृश्चिक (Scorpio)", text: "परिश्रम का पूरा फल मिलेगा। धैर्य बनाए रखें, शाम तक कोई शुभ समाचार मिल सकता है।", lucky: "मैरून / 9" },
+            { name: "धनु (Sagittarius)", text: "भाग्य का साथ मिलेगा। शिक्षा और प्रतियोगिता से जुड़े लोगों के लिए दिन अनुकूल है।", lucky: "पीला / 3" },
+            { name: "मकर (Capricorn)", text: "करियर में स्थिरता आएगी। वरिष्ठ अधिकारियों का सहयोग प्राप्त होगा।", lucky: "नीला / 8" },
+            { name: "कुंभ (Aquarius)", text: "नए विचार मन में आएंगे। सामाजिक कार्यों में भागीदारी बढ़ेगी और मित्रों से लाभ होगा।", lucky: "आसमानी / 8" },
+            { name: "मीन (Pisces)", text: "आध्यात्मिक रुचि बढ़ेगी। मन शांत रहेगा और धन लाभ के अच्छे संकेत हैं।", lucky: "हल्का पीला / 7" }
+        ];
+
+        const grid = document.getElementById('rashifal-grid');
+        rashifalData.forEach(rashi => {
+            grid.innerHTML += `
+                <div class="bg-charcoal/50 p-5 rounded-xl border border-white/10 hover:border-gold-light/50 transition">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="text-lg font-bold text-gold-light">${rashi.name}</h3>
+                        <span class="text-xs bg-white/10 px-2 py-1 rounded text-ivory/80">शुभ: ${rashi.lucky}</span>
+                    </div>
+                    <p class="text-sm text-ivory/80 leading-relaxed">${rashi.text}</p>
+                </div>
+            `;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="hi" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vrat & Tyohar | The Vedora</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0B0F19',
+                        charcoal: '#1E293B',
+                        ivory: '#F8FAFC',
+                        gold: { light: '#D4AF37', DEFAULT: '#AA771C', dark: '#7A5210' }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-obsidian text-ivory min-h-screen flex flex-col">
+    <header class="border-b border-white/10 p-4 sticky top-0 bg-obsidian/90 backdrop-blur-md z-50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold text-gold-light tracking-wider">THE VEDORA</h1>
+            <a href="index.html" class="text-sm text-ivory/70 hover:text-gold-light transition">← Back to Dashboard</a>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-5xl mx-auto p-6 w-full space-y-6">
+        <div class="text-center">
+            <h2 class="text-3xl font-bold text-ivory">व्रत एवं त्यौहार (Vrat & Tyohar)</h2>
+            <p class="text-sm text-gold-light mt-1">प्रमुख हिन्दू पर्व और उपवास सूची</p>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-3">
+            <button onclick="filterItems('all')" class="px-4 py-2 rounded-full bg-gold-light text-obsidian text-sm font-semibold">सभी</button>
+            <button onclick="filterItems('ekadashi')" class="px-4 py-2 rounded-full bg-charcoal border border-white/10 text-sm hover:border-gold-light">एकादशी</button>
+            <button onclick="filterItems('vrat')" class="px-4 py-2 rounded-full bg-charcoal border border-white/10 text-sm hover:border-gold-light">प्रमुख व्रत</button>
+            <button onclick="filterItems('festival')" class="px-4 py-2 rounded-full bg-charcoal border border-white/10 text-sm hover:border-gold-light">त्यौहार</button>
+        </div>
+
+        <div id="festival-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </main>
+
+    <script>
+        const festivals = [
+            { title: "पौष पुत्रदा एकादशी", date: "10 जनवरी 2027", type: "ekadashi", desc: "भगवान विष्णु को समर्पित शुभ एकादशी व्रत।" },
+            { title: "मकर संक्रांति", date: "14 जनवरी 2027", type: "festival", desc: "सूर्य का मकर राशि में प्रवेश, उत्तरायण प्रारंभ।" },
+            { title: "प्रदोष व्रत (शुक्ल पक्ष)", date: "12 जनवरी 2027", type: "vrat", desc: "भगवान शिव की आराधना और संध्या पूजन।" },
+            { title: "बसंत पंचमी", date: "11 फरवरी 2027", type: "festival", desc: "माँ सरस्वती की पूजा और बसंत ऋतु का आगमन।" },
+            { title: "महाशिवरात्रि", date: "6 मार्च 2027", type: "vrat", desc: "भगवान शिव और माता पार्वती के विवाह का महापर्व।" }
+        ];
+
+        function renderList(filter = 'all') {
+            const container = document.getElementById('festival-list');
+            container.innerHTML = '';
+            const items = filter === 'all' ? festivals : festivals.filter(f => f.type === filter);
+            items.forEach(item => {
+                container.innerHTML += `
+                    <div class="bg-charcoal/50 p-5 rounded-xl border border-white/10 flex justify-between items-start">
+                        <div>
+                            <h3 class="text-lg font-bold text-gold-light">${item.title}</h3>
+                            <p class="text-xs text-ivory/70 mt-1">${item.desc}</p>
+                        </div>
+                        <span class="text-xs bg-white/10 text-ivory px-3 py-1 rounded-full whitespace-nowrap ml-3">${item.date}</span>
+                    </div>
+                `;
+            });
+        }
+
+        function filterItems(type) { renderList(type); }
+        renderList();
+    </script>
+</body>
+</html>

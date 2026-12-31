@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="hi" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Panchang | The Vedora</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0B0F19',
+                        charcoal: '#1E293B',
+                        ivory: '#F8FAFC',
+                        gold: { light: '#D4AF37', DEFAULT: '#AA771C', dark: '#7A5210' }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-obsidian text-ivory min-h-screen flex flex-col">
+    <header class="border-b border-white/10 p-4 sticky top-0 bg-obsidian/90 backdrop-blur-md z-50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold text-gold-light tracking-wider">THE VEDORA</h1>
+            <a href="index.html" class="text-sm text-ivory/70 hover:text-gold-light transition">← Back to Dashboard</a>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-4xl mx-auto p-6 w-full">
+        <div class="text-center mb-8">
+            <h2 class="text-3xl font-bold text-ivory">दैनिक पंचांग (Daily Panchang)</h2>
+            <p id="panchang-date" class="text-gold-light text-sm mt-2">डेटा लोड हो रहा है...</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-charcoal/50 p-6 rounded-xl border border-white/5">
+                <h3 class="text-gold-light font-semibold mb-2">तिथि (Tithi)</h3>
+                <p id="panchang-tithi" class="text-xl text-ivory">शुक्ल पक्ष एकादशी</p>
+                <p class="text-xs text-ivory/50 mt-1">शुभ कार्यों के लिए उत्तम</p>
+            </div>
+            <div class="bg-charcoal/50 p-6 rounded-xl border border-white/5">
+                <h3 class="text-gold-light font-semibold mb-2">नक्षत्र (Nakshatra)</h3>
+                <p id="panchang-nakshatra" class="text-xl text-ivory">रोहिणी</p>
+                <p class="text-xs text-ivory/50 mt-1">स्थिर कार्यों हेतु</p>
+            </div>
+            <div class="bg-charcoal/50 p-6 rounded-xl border border-white/5">
+                <h3 class="text-gold-light font-semibold mb-2">अभिजीत मुहूर्त (Abhijeet Muhurat)</h3>
+                <p id="panchang-abhijeet" class="text-xl text-ivory">दोपहर 12:04 PM - 12:46 PM</p>
+                <p class="text-xs text-ivory/50 mt-1">सभी शुभ कार्यों के लिए सर्वश्रेष्ठ</p>
+            </div>
+            <div class="bg-charcoal/50 p-6 rounded-xl border border-white/5">
+                <h3 class="text-gold-light font-semibold mb-2">राहुकाल (Rahu Kaal)</h3>
+                <p id="panchang-rahukaal" class="text-xl text-ivory">शाम 04:30 PM - 06:00 PM</p>
+                <p class="text-xs text-ivory/50 mt-1">इस दौरान नया कार्य आरंभ न करें</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        async function loadDailyPanchang() {
+            const dateEl = document.getElementById('panchang-date');
+            try {
+                const response = await fetch(`data.json?v=${Date.now()}`);
+                if (!response.ok) throw new Error('Network response was not ok');
+                const data = await response.json();
+
+                if (data.lastUpdated) dateEl.innerText = `अंतिम अपडेट: ${data.lastUpdated}`;
+                if (data.tithi) document.getElementById('panchang-tithi').innerText = data.tithi;
+                if (data.nakshatra) document.getElementById('panchang-nakshatra').innerText = data.nakshatra;
+                if (data.abhijeet) document.getElementById('panchang-abhijeet').innerText = data.abhijeet;
+                if (data.rahuKaal) document.getElementById('panchang-rahukaal').innerText = data.rahuKaal;
+            } catch (error) {
+                console.warn('Could not load data.json, showing default values:', error);
+                const today = new Date();
+                dateEl.innerText = today.toLocaleDateString('hi-IN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            }
+        }
+        loadDailyPanchang();
+    </script>
+</body>
+</html>
